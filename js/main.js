@@ -38,7 +38,7 @@ function setLang(l) {
   app.t.has = (k) => base.has(k) || en.has(k);
   try { store?.setItem('argentiera.lang', JSON.stringify(l)); } catch { /* none */ }
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = app.t(el.dataset.t);
-  window.achText = (v) => (app.t.has(`ach.${v}`) ? app.t(`ach.${v}`) : null);
+  window.achText = (v) => (v && app.t.has(`ach.${v.id}.title`) ? { title: app.t(`ach.${v.id}.title`), description: app.t(`ach.${v.id}.desc`) } : null);
 }
 const T = (k, a) => app.t(k, a);
 /** A text for the mine's scenario: `scn.<scenario>.<key>` when it has its own, else the common one. */

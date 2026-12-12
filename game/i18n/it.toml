@@ -1077,3 +1077,55 @@ title = "Che cosa vogliono dire i colori"
 timber = "rune (più chiare se nuove)"
 water = "mana nei tuoi lavori"
 table = "il livello del mana: sotto di esso il mana filtra"
+
+[ach.FIRST_ORE]
+desc = "Entra nel minerale."
+title = "Il filone"
+
+[ach.FIRST_SILVER]
+desc = "Affina il primo marco d'argento."
+title = "Argento fino"
+
+[ach.DRAIN]
+desc = "Scava una galleria di scolo lunga 40 metri."
+title = "La galleria di scolo"
+
+[ach.DEEP]
+desc = "Lavora a 100 metri sotto la superficie."
+title = "Cento metri"
+
+[ach.SAFE]
+desc = "Lavora dieci anni senza un morto."
+title = "Tutti a casa"
+
+[ach.PARTNER]
+desc = "Tieni metà delle parti della tua fossa."
+title = "Metà delle trente"
+
+[ach.TO_1335]
+desc = "Tieni aperta la fossa fino alla fine dello scenario."
+title = "Fino al 1335"
+
+[ach.AGRICOLA]
+desc = "Finisci un'impresa al livello Agricola con un guadagno."
+title = "Come la vide Agricola"
+
+[ach.CODEX]
+desc = "Apri dieci xilografie nel codice."
+title = "Lettore di Agricola"
+
+[ach.DOWSER]
+desc = "Prova la bacchetta, che Agricola riteneva inutile."
+title = "Un ramo biforcuto"
+
+[ach.KNOCKERS]
+desc = "Placa le creature di una sala antica."
+title = "Pace coi coboldi"
+
+[ach.FROM_REALM]
+desc = "Apri una miniera da OpenDorf."
+title = "La montagna del reame"
+
+[ach.FROM_DELVE]
+desc = "Apri una miniera da OpenDelve."
+title = "Un turno più profondo"

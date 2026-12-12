@@ -1078,3 +1078,55 @@ title = "What the colours mean"
 timber = "rune-props (brighter is newer)"
 water = "mana in your workings"
 table = "the mana table: mana seeps in below it"
+
+[ach.FIRST_ORE]
+desc = "Break into ore."
+title = "The vein"
+
+[ach.FIRST_SILVER]
+desc = "Refine your first mark of silver."
+title = "Fine silver"
+
+[ach.DRAIN]
+desc = "Drive a drainage adit 40 metres long."
+title = "The drainage adit"
+
+[ach.DEEP]
+desc = "Work 100 metres below the surface."
+title = "A hundred metres"
+
+[ach.SAFE]
+desc = "Work ten years without a death."
+title = "All came home"
+
+[ach.PARTNER]
+desc = "Hold half the shares of your pit."
+title = "Half the trente"
+
+[ach.TO_1335]
+desc = "Keep your pit going to the end of the scenario."
+title = "To 1335"
+
+[ach.AGRICOLA]
+desc = "Finish a venture on the Agricola preset with a profit."
+title = "As Agricola saw it"
+
+[ach.CODEX]
+desc = "Open ten woodcuts in the codex."
+title = "Reader of Agricola"
+
+[ach.DOWSER]
+desc = "Try the dowsing rod, which Agricola thought worthless."
+title = "A forked stick"
+
+[ach.KNOCKERS]
+desc = "Calm the creatures of an old hall."
+title = "Peace with the knockers"
+
+[ach.FROM_REALM]
+desc = "Open a mine from OpenDorf."
+title = "The realm's mountain"
+
+[ach.FROM_DELVE]
+desc = "Open a mine from OpenDelve."
+title = "A deeper shift"
