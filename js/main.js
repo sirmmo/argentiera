@@ -237,8 +237,8 @@ function gauges() {
     ['purse', T('g.purse'), st.toggles.shares ? `${lire(st.purse)} · ${st.shares.mine}/${st.shares.total} ${TS('g.trente')}` : lire(st.purse), st.purse < 30 ? 'warn' : ''],
     ['silver', T(`product.${main}.name`), `${fmt(st.prices[main], 1)} ${TS('unit.per_mark')} ${trend > 0.01 ? '▲' : trend < -0.01 ? '▼' : ''}`, st.prices[main] < base * 0.85 ? 'warn' : st.prices[main] > base * 1.1 ? 'good' : ''],
     ['water', TS('g.water'), st.toggles.water === false ? T('g.off') : flooded ? T('g.flooded', { n: flooded }) : T('g.dry'), flooded ? (flooded > 4 ? 'bad' : 'warn') : '', open ? 1 - flooded / open : 1],
-    ['air', T('g.air'), st.toggles.bad_air === false ? T('g.off') : `${Math.round(airMin * 100)}%`, airMin < 0.4 ? 'bad' : airMin < 0.7 ? 'warn' : '', airMin],
-    ['timber', T('g.timber'), tim ? `${tim} · ${Math.round(timSum / tim)}%` : T('g.none'), weakBare > 3 && st.toggles.collapses !== false ? 'warn' : '', tim ? timSum / tim / 100 : 0],
+    ['air', TS('g.air'), st.toggles.bad_air === false ? T('g.off') : `${Math.round(airMin * 100)}%`, airMin < 0.4 ? 'bad' : airMin < 0.7 ? 'warn' : '', airMin],
+    ['timber', TS('g.timber'), tim ? `${tim} · ${Math.round(timSum / tim)}%` : T('g.none'), weakBare > 3 && st.toggles.collapses !== false ? 'warn' : '', tim ? timSum / tim / 100 : 0],
     ['people', T('g.people'), `${st.roster.length} · ${T('g.morale')} ${Math.round(st.morale * 100)}%`, st.morale < 0.35 ? 'bad' : st.morale < 0.5 ? 'warn' : ''],
   ];
   const S = E.M.scenarios[st.scenario];

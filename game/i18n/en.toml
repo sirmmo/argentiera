@@ -956,6 +956,7 @@ p1 = "This is the mountain cut open: the rock you know is bright, the rest dark.
 title = "The Hollow Mountain"
 
 [scn.kingdom.g]
+air = "Air (dream-damp)"
 treasury = "Council's chest"
 air_help = "The worst air at a working face: dream-damp makes the diggers drowsy and slow."
 timber_help = "Rune-propped cells, and how bright their runes still are. Runes fade, faster in mana."
@@ -988,6 +989,7 @@ text = "Ore must come up: a dwarven lift or a windlass on the shaft's collar, an
 text = "Works ▸ build the furnace and the rune-forge, and hire smiths."
 
 [scn.kingdom.guide.sell]
+name = "Sell the metals"
 text = "Works ▸ the market: sell moonsilver, adamant, star-metal and crystals when the price is good. The Mountain King takes his tithe as it is smelted."
 
 [scn.kingdom.guide.keep]
@@ -1155,3 +1157,6 @@ time = "The charter ran its course."
 
 [scn.kingdom.news]
 water_note = "Mana floods the workings: set a water-spirit or a pump-golem where it stands (Machines), or drive a drainage adit below it (Dig)."
+
+[scn.kingdom.guide.ore]
+name = "Reach the veins"

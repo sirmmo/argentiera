@@ -955,6 +955,7 @@ p1 = "Questa è la montagna tagliata in sezione: la roccia che conosci è chiara
 title = "La Montagna Cava"
 
 [scn.kingdom.g]
+air = "Aria (vapore)"
 treasury = "Cassa del consiglio"
 air_help = "L'aria peggiore a un fronte: il vapore dei sogni rende gli scavatori sonnolenti e lenti."
 timber_help = "Celle puntellate con le rune, e quanto brillano ancora. Le rune sbiadiscono, prima nel mana."
@@ -987,6 +988,7 @@ text = "Il minerale deve salire: un montacarichi dei nani o un argano sulla bocc
 text = "Opere ▸ costruisci il forno e la forgia delle rune, e prendi fabbri."
 
 [scn.kingdom.guide.sell]
+name = "Vendi i metalli"
 text = "Opere ▸ il mercato: vendi argento lunare, adamante, metallo stellare e cristalli quando il prezzo è buono. Il Re della Montagna prende la sua decima man mano che si fonde."
 
 [scn.kingdom.guide.keep]
@@ -1154,3 +1156,6 @@ time = "La carta è arrivata alla fine."
 
 [scn.kingdom.news]
 water_note = "Il mana allaga i lavori: metti uno spirito delle acque o un golem da pompa dove sta (Macchine), o scava una galleria di scolo più in basso (Scava)."
+
+[scn.kingdom.guide.ore]
+name = "Raggiungi i filoni"
