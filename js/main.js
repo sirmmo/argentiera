@@ -88,7 +88,9 @@ function sheet(o) {
   v.append(s); $('veils').append(v);
   const close = () => { v.remove(); o.onClose?.(); };
   x.onclick = close;
-  v.addEventListener('click', (e) => { if (e.target === v) close(); });
+  // A tap that opened the sheet must not close it: on a touch screen its click lands on the backdrop just made.
+  const born = performance.now();
+  v.addEventListener('click', (e) => { if (e.target === v && performance.now() - born > 450) close(); });
   return close;
 }
 const closeAll = () => { for (const v of [...$('veils').children]) v.remove(); };
