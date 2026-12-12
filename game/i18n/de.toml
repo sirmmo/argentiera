@@ -94,6 +94,8 @@ per_mark = "Lire/Mark"
 11 = "Dezember"
 
 [g]
+workings_flooded = "{n} Baue geflutet"
+workings_flooded_1 = "1 Bau geflutet"
 heat = "Hitze"
 awake = "Die Tiefe"
 treasury = "Grubenkasse"

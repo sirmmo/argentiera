@@ -122,6 +122,8 @@ p3 = "Prima, cerca: premi Cerca ▸ Esplora il pendio per trovare i segni, poi t
 go = "Comincia"
 
 [g]
+workings_flooded = "{n} lavori allagati"
+workings_flooded_1 = "1 lavoro allagato"
 heat_help = "Il calore peggiore a un fronte, dallo strato di fuoco e dalla profondità. Oltre il 55% nessuno ci lavora senza rune di gelo."
 heat = "Calore"
 awake_help = "Quanto è sveglio il profondo. Sale quanto più scavi a fondo e con avidità, e coi filoni maledetti; le offerte lo calmano; a 100 l'impresa finisce."
@@ -1032,6 +1034,8 @@ mine = "Tieni {n} pietre su {total}. La tua borsa: {purse} corone."
 intro = "La montagna è tenuta da un consiglio di {total} pietre sotto la carta del Re della Montagna. Ogni socio paga la sua parte delle spese e prende la sua parte del guadagno."
 
 [scn.kingdom.book]
+water_v = "filtrati {inflow} m³, tirati via {pumped} m³, scolati {drained} m³"
+water = "Mana il mese scorso"
 intro = "Il registro del consiglio."
 
 [scn.kingdom.act]

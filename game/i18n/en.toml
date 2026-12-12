@@ -122,6 +122,8 @@ p3 = "First, prospect: press Prospect ▸ Survey to look for signs on the hillsi
 go = "Begin"
 
 [g]
+workings_flooded = "{n} workings flooded"
+workings_flooded_1 = "1 working flooded"
 awake_help = "How awake the deep is. It rises the deeper and greedier you dig, and with cursed veins; offerings calm it; at 100 the venture ends."
 awake = "The deep"
 heat = "Heat"
@@ -1033,6 +1035,8 @@ mine = "You hold {n} of {total} stones. Your purse: {purse} crowns."
 intro = "The mountain is held by a council of {total} stones under the Mountain King's charter. Each holder pays his part of the costs and takes his part of the gain."
 
 [scn.kingdom.book]
+water_v = "{inflow} m³ seeped in, {pumped} m³ drawn off, {drained} m³ drained away"
+water = "Mana last month"
 intro = "The council's ledger."
 
 [scn.kingdom.act]

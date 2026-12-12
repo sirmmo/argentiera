@@ -9,6 +9,7 @@ import { createMineView } from './view.js';
 import * as L from './links.js';
 import { CODEX, MACHINE_CODEX } from './codex.js';
 import { trackAchievements } from './achievements.js';
+import { floodState } from './gauges.js';
 
 const $ = (id) => document.getElementById(id);
 const store = (() => { try { const k = '__t'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return localStorage; } catch { return null; } })();
@@ -216,17 +217,19 @@ function welcome() {
   sheet({ title: TS('welcome.title'), body: b, foot: [button(T('welcome.go'), 'primary', () => closeAll())] });
 }
 
+/** The water gauge's words: workings stopped by it first, then flooded cells, else dry. */
+function waterText(fl, st) {
+  if (st.toggles.water === false) return T('g.off');
+  if (fl.workings) return T(fl.workings === 1 ? 'g.workings_flooded_1' : 'g.workings_flooded', { n: fl.workings });
+  return fl.cells ? T('g.flooded', { n: fl.cells }) : T('g.dry');
+}
 // Gauges: labelled numbers, always shown.
 function gauges() {
   const st = app.st; const E = app.E; const g = $('gauges'); g.replaceChildren();
   let flooded = 0; let open = 0; let airMin = 1; let tim = 0; let timSum = 0; let weakBare = 0;
-  // Old workings count once the player's join them (their water is then the player's).
-  const joined = new Uint8Array(st.open.length); { const todo = []; for (let c = 0; c < st.open.length; c++) if (st.open[c] && E.KIND_OF[st.kind[c]] !== 'old') { joined[c] = 1; todo.push(c); } while (todo.length) { const c = todo.pop(); const x = c % st.g.nx; for (const q of [c - 1, c + 1, c - st.g.nx, c + st.g.nx]) { if (q < 0 || q >= st.open.length || joined[q] || !st.open[q]) continue; if ((q === c - 1 && x === 0) || (q === c + 1 && x === st.g.nx - 1)) continue; joined[q] = 1; todo.push(q); } } }
-  for (let c = 0; c < st.open.length; c++) {
-    if (!st.open[c] || !joined[c]) continue; open++;
-    if (st.water[c] > 0.5) flooded++;
-    if (st.timber[c] > 0) { tim++; timSum += st.timber[c]; }
-  }
+  // Water: the same facts as the guide's "what needs you" (js/gauges.js).
+  const fl = floodState(E, st); flooded = fl.cells; open = fl.open;
+  for (let c = 0; c < st.open.length; c++) { if (!st.open[c] || E.KIND_OF[st.kind[c]] === 'old') continue; if (st.timber[c] > 0) { tim++; timSum += st.timber[c]; } }
   for (const p of st.plans) if (p.state === 'active' && p.i > 0) airMin = Math.min(airMin, st.air[p.cells[p.i - 1]]);
   for (let c = 0; c < st.open.length; c++) { if (!st.open[c] || st.timber[c]) continue; const [x, z] = E.xzOf(st, c); const r = E.M.rocks[E.cell(st, x, z).rock]; if (r && r.strength < 0.5) weakBare++; }
   const main = st.fantasy ? 'moonsilver' : 'silver';
@@ -236,7 +239,7 @@ function gauges() {
     ['treasury', TS('g.treasury'), lire(st.treasury), st.treasury < 0 ? 'bad' : st.treasury < 60 ? 'warn' : ''],
     ['purse', T('g.purse'), st.toggles.shares ? `${lire(st.purse)} · ${st.shares.mine}/${st.shares.total} ${TS('g.trente')}` : lire(st.purse), st.purse < 30 ? 'warn' : ''],
     ['silver', T(`product.${main}.name`), `${fmt(st.prices[main], 1)} ${TS('unit.per_mark')} ${trend > 0.01 ? '▲' : trend < -0.01 ? '▼' : ''}`, st.prices[main] < base * 0.85 ? 'warn' : st.prices[main] > base * 1.1 ? 'good' : ''],
-    ['water', TS('g.water'), st.toggles.water === false ? T('g.off') : flooded ? T('g.flooded', { n: flooded }) : T('g.dry'), flooded ? (flooded > 4 ? 'bad' : 'warn') : '', open ? 1 - flooded / open : 1],
+    ['water', TS('g.water'), waterText(fl, st), fl.workings ? 'bad' : flooded ? (flooded > 4 ? 'bad' : 'warn') : '', open ? 1 - flooded / open : 1],
     ['air', TS('g.air'), st.toggles.bad_air === false ? T('g.off') : `${Math.round(airMin * 100)}%`, airMin < 0.4 ? 'bad' : airMin < 0.7 ? 'warn' : '', airMin],
     ['timber', TS('g.timber'), tim ? `${tim} · ${Math.round(timSum / tim)}%` : T('g.none'), weakBare > 3 && st.toggles.collapses !== false ? 'warn' : '', tim ? timSum / tim / 100 : 0],
     ['people', T('g.people'), `${st.roster.length} · ${T('g.morale')} ${Math.round(st.morale * 100)}%`, st.morale < 0.35 ? 'bad' : st.morale < 0.5 ? 'warn' : ''],
@@ -442,7 +445,7 @@ function cellCard(c) {
     add(T('cell.working'), T(`working.${E.KIND_OF[st.kind[c]]}.name`));
     add(TS('g.water'), `${Math.round(st.water[c] * 100)}%`);
     if (st.fantasy && st.heat[c] > 0.05) add(T('g.heat'), `${Math.round(st.heat[c] * 100)}%`);
-    add(T('g.air'), `${Math.round(st.air[c] * 100)}%`);
+    add(TS('g.air'), `${Math.round(st.air[c] * 100)}%`);
     add(TS('g.timber'), st.timber[c] ? `${st.timber[c]}%` : T('g.none'));
     const ms = st.machines.filter((m) => m.cell === c);
     if (ms.length) add(T('cell.machines'), ms.map((m) => T(`machine.${m.type}.name`)).join(', '));
@@ -673,13 +676,13 @@ function bookPanel() {
   const b = el('div', 'panel');
   b.append(el('p', 'muted', TS('book.intro')));
   const dl = el('dl', 'facts');
-  const add = (k, v) => dl.append(el('dt', '', T(k)), el('dd', '', v));
+  const add = (k, v) => dl.append(el('dt', '', TS(k)), el('dd', '', v));
   add('book.month', T('book.month_v', { wages: fmt(c.wages), food: fmt(c.food), fodder: fmt(c.fodder), upkeep: fmt(c.upkeep), charcoal: fmt(st.smeltLast?.charcoal || 0) }));
   add('book.revenue', lire(t.revenue)); add('book.costs', lire(t.costs)); add('book.wages', lire(t.wages));
   add('book.dividends', lire(t.dividends)); add('book.calls', lire(t.calls)); add('book.fines', lire(t.fines || 0));
   add('book.produced', Object.entries(t.produced).filter(([, v]) => v > 0).map(([p, v]) => `${T(`product.${p}.name`)} ${fmt(v, 1)}`).join(' · ') || '—');
   add('book.dug', T('book.dug_v', { n: t.cellsDug, deep: fmt(t.deepest, 0) }));
-  add('book.water', st.waterLast ? T('book.water_v', { inflow: fmt(st.waterLast.inflow, 0), pumped: fmt(st.waterLast.pumped, 0), drained: fmt(st.waterLast.drained, 0) }) : '—');
+  add('book.water', st.waterLast ? TS('book.water_v', { inflow: fmt(st.waterLast.inflow, 0), pumped: fmt(st.waterLast.pumped, 0), drained: fmt(st.waterLast.drained, 0) }) : '—');
   add('book.people', T('book.people_v', { deaths: t.deaths, injuries: t.injuries }));
   b.append(dl);
   const ol = el('ol', 'log full'); for (const e of [...st.log].reverse()) { const li = el('li', e.level, eventText(e)); li.prepend(el('small', '', dateOf(Math.max(0, e.m - 1)))); ol.append(li); }
