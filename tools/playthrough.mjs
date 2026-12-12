@@ -64,7 +64,9 @@ async function check(label, full = true) {
 let n = 0;
 const shot = async (name) => { await p.waitForTimeout(350); await check(name); await p.screenshot({ path: `${out}/${String(++n).padStart(2, '0')}-${name}.png` }); };
 const closeVeils = async (label) => { for (let k = 0; k < 6 && await p.$('.veil'); k++) { await check(label, false); await p.click('.veil:last-child .sheet-head .close'); await p.waitForTimeout(120); } };
-const tapCell = async (x, z) => { const s = await p.evaluate(([x, z]) => window.__argentiera.mv.cellScreen(x, z), [x, z]); if (phone) await p.touchscreen.tap(s[0], s[1]); else await p.mouse.click(s[0], s[1]); await p.waitForTimeout(250); };
+// Where a cell is on the screen, if the canvas shows it there (not under a panel, a card or a bar).
+const seen = (x, z) => p.evaluate(([x, z]) => { const s = window.__argentiera.mv.cellScreen(x, z); if (!s) return null; const e = document.elementFromPoint(s[0], s[1]); return e && e.id === 'scene' ? s : null; }, [x, z]);
+const tapCell = async (x, z) => { const s = await seen(x, z) || await p.evaluate(([x, z]) => window.__argentiera.mv.cellScreen(x, z), [x, z]); if (phone) await p.touchscreen.tap(s[0], s[1]); else await p.mouse.click(s[0], s[1]); await p.waitForTimeout(250); };
 const tool = async (id) => { const b = await p.$(`[data-tool="${id}"]`); await b.scrollIntoViewIfNeeded(); await b.click(); await p.waitForTimeout(200); };
 const state = () => p.evaluate(() => { const a = window.__argentiera; const st = a.st; let flooded = 0; for (let c = 0; c < st.open.length; c++) if (st.open[c] && st.water[c] > 0.5) flooded++; return { month: st.month, ended: st.ended, flooded, pumps: st.machines.filter((m) => a.E.M.machines[m.type].kind === 'pump').length, timber: st.timber.some((t) => t > 0), shares: st.toggles.shares, silver: st.totals.produced.silver }; });
 
@@ -83,7 +85,10 @@ await tool('prospect');
 await shot('prospect-panel');
 await p.click('.veil .option:first-of-type button.primary');
 await p.waitForTimeout(300);
-const outcrop = await p.evaluate(() => { const a = window.__argentiera; const st = a.st; const E = a.E; for (let x = 2; x < st.g.nx - 2; x++) { const z = E.topAt(st, x) - 1; const c = x + st.g.nx * z; if (st.known[c] && E.cell(st, x, z).ore && !st.open[c]) return [x, z]; } return [Math.floor(st.g.nx / 2), E.topAt(st, Math.floor(st.g.nx / 2)) - 1]; });
+// The outcrop to start on: a known ore cell at the surface that the screen shows (else the peak's).
+const cands = await p.evaluate(() => { const a = window.__argentiera; const st = a.st; const E = a.E; const out = []; for (let x = 2; x < st.g.nx - 2; x++) { const z = E.topAt(st, x) - 1; const c = x + st.g.nx * z; if (st.known[c] && E.cell(st, x, z).ore && !st.open[c]) out.push([x, z]); } let pk = 0; for (let x = 0; x < st.g.nx; x++) if (E.topAt(st, x) > E.topAt(st, pk)) pk = x; out.push([pk, E.topAt(st, pk) - 1]); return out; });
+let outcrop = cands[cands.length - 1];
+for (const c of cands) if (await seen(c[0], c[1] - 1)) { outcrop = c; break; }
 await tapCell(...outcrop);
 await p.waitForSelector('#cellcard:not([hidden])');
 await shot('cell-card');
@@ -96,7 +101,8 @@ await tool('dig');
 await shot('dig-panel');
 await p.click('.kind[data-kind="shaft"]');
 await tapCell(outcrop[0], outcrop[1]);
-await tapCell(outcrop[0], outcrop[1] - 9);
+let depth = 9; for (const d of [9, 7, 11, 5, 13]) if (await seen(outcrop[0], outcrop[1] - d)) { depth = d; break; }
+await tapCell(outcrop[0], outcrop[1] - depth);
 await p.waitForSelector('.veil .sheet-foot button.primary');
 await shot('plan-sheet');
 await p.click('.veil .sheet-foot button.primary');
@@ -123,7 +129,7 @@ await closeVeils('people');
 
 // 5. Run on to the end, the bot choosing, the page showing; screenshots of what happens.
 await p.evaluate(async () => { const { makeBot } = await import('./js/bot.js'); const a = window.__argentiera; a.bot = makeBot(a.E, a.st); a.bot.S.phase = 1; a.bot.S.x0 = 0; });
-const seen = new Set();
+const done = new Set();
 const BATCH = Number(process.env.BATCH || 5);
 for (let guard = 0; guard < 420; guard++) {
   const s = await state();
@@ -138,17 +144,17 @@ for (let guard = 0; guard < 420; guard++) {
   if (await p.$('.veil')) {
     const title = await p.$eval('.veil .sheet-head h2', (e) => e.textContent).catch(() => '');
     const grave = await p.$('.veil .news-line.grave');
-    if (grave && !seen.has('grave')) { seen.add('grave'); await shot('news-grave'); }
-    else if (!seen.has('news2') && s.month > 6) { seen.add('news2'); await shot('news-later'); }
+    if (grave && !done.has('grave')) { done.add('grave'); await shot('news-grave'); }
+    else if (!done.has('news2') && s.month > 6) { done.add('news2'); await shot('news-later'); }
     await closeVeils(title);
   }
   const t = await state();
-  if (t.flooded >= 2 && !seen.has('flood')) { seen.add('flood'); await tool('focus'); await shot('flooded'); }
-  if (t.pumps >= 1 && t.flooded < 2 && !seen.has('pumps') && t.month > 10) { seen.add('pumps'); await tool('focus'); await shot('water-pumps'); }
-  if (t.timber && !seen.has('timber') && t.month > 18) { seen.add('timber'); await tool('focus'); await shot('timbering'); }
-  if (t.month >= 60 && !seen.has('y5')) { seen.add('y5'); await tool('home'); await shot('year-5'); await tool('book'); await shot('book'); await closeVeils('book'); await tool('machines'); await shot('machines'); await closeVeils('machines'); }
-  if (t.shares && t.month >= 36 && !seen.has('shares')) { seen.add('shares'); await tool('shares'); await shot('shares'); await closeVeils('shares'); }
-  if (t.month >= 24 && !seen.has('market')) { seen.add('market'); await tool('works'); await shot('market'); await closeVeils('market'); }
+  if (t.flooded >= 2 && !done.has('flood')) { done.add('flood'); await tool('focus'); await shot('flooded'); }
+  if (t.pumps >= 1 && t.flooded < 2 && !done.has('pumps') && t.month > 10) { done.add('pumps'); await tool('focus'); await shot('water-pumps'); }
+  if (t.timber && !done.has('timber') && t.month > 18) { done.add('timber'); await tool('focus'); await shot('timbering'); }
+  if (t.month >= 60 && !done.has('y5')) { done.add('y5'); await tool('home'); await shot('year-5'); await tool('book'); await shot('book'); await closeVeils('book'); await tool('machines'); await shot('machines'); await closeVeils('machines'); }
+  if (t.shares && t.month >= 36 && !done.has('shares')) { done.add('shares'); await tool('shares'); await shot('shares'); await closeVeils('shares'); }
+  if (t.month >= 24 && !done.has('market')) { done.add('market'); await tool('works'); await shot('market'); await closeVeils('market'); }
 }
 // The codex, with a woodcut.
 if (await p.$('#mine:not([hidden])')) { await tool('codex'); await shot('codex'); const card = await p.$('.codex-card'); if (card) { await card.click(); await shot('codex-woodcut'); } await closeVeils('codex'); }
