@@ -1,0 +1,23 @@
+{
+ "game": "argentiera",
+ "stats": [
+  { "id": "ventures", "name": "Ventures finished" },
+  { "id": "silver", "name": "Marks of silver" },
+  { "id": "best_score", "name": "Best score", "kind": "best" }
+ ],
+ "achievements": [
+  { "id": "FIRST_ORE", "title": "The vein", "description": "Break into ore.", "icon": "icons/achievements/first-ore.png" },
+  { "id": "FIRST_SILVER", "title": "Fine silver", "description": "Refine your first mark of silver.", "icon": "icons/achievements/first-silver.png" },
+  { "id": "DRAIN", "title": "The drainage adit", "description": "Drive a drainage adit 40 metres long.", "icon": "icons/achievements/drain.png" },
+  { "id": "DEEP", "title": "A hundred metres", "description": "Work 100 metres below the surface.", "icon": "icons/achievements/deep.png" },
+  { "id": "SAFE", "title": "All came home", "description": "Work ten years without a death.", "icon": "icons/achievements/safe.png" },
+  { "id": "PARTNER", "title": "Half the trente", "description": "Hold half the shares of your pit.", "icon": "icons/achievements/partner.png" },
+  { "id": "TO_1335", "title": "To 1335", "description": "Keep your pit going to the end of the scenario.", "icon": "icons/achievements/to-1335.png" },
+  { "id": "AGRICOLA", "title": "As Agricola saw it", "description": "Finish a venture on the Agricola preset with a profit.", "icon": "icons/achievements/agricola.png" },
+  { "id": "CODEX", "title": "Reader of Agricola", "description": "Open ten woodcuts in the codex.", "icon": "icons/achievements/codex.png" },
+  { "id": "DOWSER", "title": "A forked stick", "description": "Try the dowsing rod, which Agricola thought worthless.", "icon": "icons/achievements/dowser.png", "secret": true },
+  { "id": "KNOCKERS", "title": "Peace with the knockers", "description": "Calm the creatures of an old hall.", "icon": "icons/achievements/knockers.png", "secret": true },
+  { "id": "FROM_REALM", "title": "The realm's mountain", "description": "Open a mine from OpenDorf.", "icon": "icons/achievements/from-realm.png", "secret": true },
+  { "id": "FROM_DELVE", "title": "A deeper shift", "description": "Open a mine from OpenDelve.", "icon": "icons/achievements/from-delve.png", "secret": true }
+ ]
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Argentiera</title>
+<meta name="description" content="Una miniera d'argento medievale da governare, sulle Colline Metallifere di Massa intorno al 1310: geologia simulata, acqua, aria, armature, soci e Ordinamenta. A medieval silver mine to manage, from the mining code of Massa and Agricola's De re metallica.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#231c17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="js/wavedash.js"></script>
+<!-- Achievements: achievements.json, kept and reported by openachievements (vendor/openachievements). -->
+<script src="vendor/openachievements/openachievements.js"></script>
+<script>
+  window.OpenAchievements && OpenAchievements.start({ manifest: 'achievements.json', wasm: 'vendor/openachievements/openachievements.wasm',
+    listTitle: 'Traguardi', unlockedText: 'Traguardo sbloccato', toastPosition: matchMedia('(max-width: 760px)').matches ? 'bottom' : 'top-right',
+    localize: (v) => (window.achText ? window.achText(v) : null) });
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <section id="title" class="screen">
+    <div class="title-art" aria-hidden="true"><img src="codex/book5-vertical-shafts-and-tunnel.jpg" alt=""></div>
+    <div class="title-wrap">
+      <div class="logo-card">
+        <p class="kicker">Open<span>Strata</span></p>
+        <h1 class="logo">Argentiera</h1>
+        <p class="tagline" data-t="ui.tagline"></p>
+      </div>
+      <div class="menu">
+        <button id="btn-new" class="primary big" data-act="new" data-t="ui.new"></button>
+        <button id="btn-resume" data-act="resume" data-t="ui.resume" hidden></button>
+        <div id="linked" class="linked" hidden><h3 data-t="ui.linked_mines"></h3><div id="linked-list" class="linked-list"></div></div>
+        <button data-act="codex" data-t="ui.codex"></button>
+        <div class="row">
+          <button data-act="achievements" data-t="ui.achievements"></button>
+          <button data-act="help" data-t="ui.help"></button>
+          <button data-act="lang" data-t="ui.lang"></button>
+        </div>
+        <div class="install-slot" data-button="ghost"></div>
+      </div>
+      <p class="credits">OpenStrata · three.js · Kenney · Agricola 1556 (Wikimedia Commons) · <a href="https://github.com/sirmmo/argentiera">GPL-3.0</a></p>
+    </div>
+  </section>
+
+  <section id="setup" class="screen" hidden>
+    <header class="bar"><button class="ghost" data-act="title" data-t="ui.back"></button><h2 data-t="ui.setup_title"></h2></header>
+    <div class="setup-body">
+      <article class="scenario-card">
+        <img src="codex/book6-windlass.jpg" alt="" class="scenario-img">
+        <div><h3 data-t="scenario.massa.name"></h3><p class="dates" data-t="scenario.massa.dates"></p><p data-t="scenario.massa.intro"></p><p id="link-note" class="note" hidden></p></div>
+      </article>
+      <h3 class="sub" data-t="ui.choose_preset"></h3>
+      <div id="presets" class="presets"></div>
+      <details id="toggles-box" class="toggles">
+        <summary data-t="ui.customize"></summary>
+        <div id="toggles"></div>
+      </details>
+      <div class="go-row">
+        <label class="seed"><span data-t="ui.seed"></span><input id="seed" autocomplete="off" spellcheck="false"><button id="reseed" type="button" class="ghost" data-t="ui.reseed"></button></label>
+        <button class="primary big" data-act="start" data-t="ui.start"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="mine" class="screen" hidden>
+    <canvas id="scene"></canvas>
+    <div id="labels" class="labels" aria-hidden="true"></div>
+    <header id="topbar" class="topbar">
+      <button class="chip place" data-act="menu" aria-label="Menu"><b id="mine-name"></b><small id="date"></small></button>
+      <div id="gauges" class="gauges"></div>
+      <a id="realm-link" class="chip realm-link" hidden target="_blank" rel="noopener"></a>
+    </header>
+    <aside id="side" class="side">
+      <section class="aim"><h3 data-t="ui.aim_title"></h3><p data-t="ui.aim"></p><ul id="goals" class="goals"></ul></section>
+      <section id="guide" class="guide"></section>
+      <section class="log-box"><h3 data-t="ui.log_title"></h3><ol id="log" class="log"></ol></section>
+    </aside>
+    <button id="guide-chip" class="guide-chip" data-act="guide-toggle"></button>
+    <div id="hint" class="hint" hidden></div>
+    <div id="cellcard" class="cellcard" hidden></div>
+    <footer class="dock">
+      <nav id="tools" class="tools"></nav>
+      <div class="time">
+        <button id="btn-month" class="primary" data-act="month"></button>
+        <button id="btn-run" data-act="run"></button>
+      </div>
+    </footer>
+  </section>
+
+  <section id="report" class="screen paper" hidden>
+    <div class="paper-wrap"><article id="report-body"></article></div>
+  </section>
+
+  <div id="veils"></div>
+  <div id="toast" class="toast" hidden></div>
+  <div id="loading" class="loading" hidden><div class="spinner"></div><p data-t="ui.loading"></p></div>
+</main>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+<script type="module" src="js/install.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

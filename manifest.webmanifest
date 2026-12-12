@@ -1,0 +1,19 @@
+{
+ "id": "./",
+ "name": "Argentiera",
+ "short_name": "Argentiera",
+ "description": "Una miniera d'argento medievale da governare: Massa, 1310. A medieval silver mine to manage.",
+ "lang": "it",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#231c17",
+ "theme_color": "#231c17",
+ "categories": ["games", "education"],
+ "icons": [
+  { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}
