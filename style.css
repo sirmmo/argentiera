@@ -246,3 +246,17 @@ body.fantasy-mode .side section { background: #efe9f7f2; }
 body.fantasy-mode .side h3 { color: #5b3f9a; }
 body.fantasy-mode button.primary { background: #a98be0; border-color: #c9b2f2; color: #1b1724; }
 .era.efantasy { background: #e6dcff; color: #4a2f8a; }
+
+/* The legend, the first instruction, a scroll cue on the tools. */
+.legend { margin-top: 0.4rem; font-size: 0.86rem; }
+.legend summary { cursor: pointer; font-family: var(--cond); font-weight: 600; color: var(--rust); }
+.legend ul { list-style: none; padding: 0; margin: 0.3rem 0 0; display: grid; gap: 0.15rem; }
+.legend li { display: flex; align-items: center; gap: 0.4rem; }
+.sw { display: inline-block; width: 1rem; height: 0.8rem; border-radius: 2px; border: 1px solid #0004; flex: none; }
+.sw-known { background: #c8c0ae; } .sw-unknown { background: #5a5650; } .sw-ore { background: #c47a3a; } .sw-table { background: linear-gradient(transparent 40%, #5ab0ff 40%, #5ab0ff 60%, transparent 60%); }
+.sw-claim { background: #c0392b; } .sw-water { background: #3d86c6; } .sw-water.f { background: #9466eb; } .sw-timber { background: #b07a3a; } .sw-timber.f { background: #8cbfff; } .sw-plan { background: #ffd24a; } .sw-flag { background: #f2c14e; }
+.sw-known.f { background: #b4aecb; } .sw-unknown.f { background: #4a4560; }
+.welcome .first { font-weight: 600; background: #fff3d0; padding: 0.4rem 0.6rem; border-radius: 6px; }
+.welcome .woodcut { max-height: 28vh; }
+.tools { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); padding-right: 2rem; }
+#btn-month:not(.primary) { background: #2c241de6; }

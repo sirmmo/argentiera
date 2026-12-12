@@ -121,7 +121,7 @@ function init(M, st) {
     for (let z = Math.max(0, zt - 1); z < zt; z++) st.known[x + g.nx * z] = 1;
   }
   for (const o of MS.olds) { const [x, z] = o.cells[0]; if (z >= topAt(st, x) - 2) st.known[x + g.nx * z] = 1; }
-  st.goals = (S.goal || []).map((gl) => ({ id: gl.id, kind: gl.kind, target: gl.target, met: false }));
+  st.goals = (S.goal || []).map((gl) => ({ id: gl.id, kind: gl.kind, target: gl.target, ...(gl.product ? { product: gl.product } : {}), met: false }));
   st.events = [];
   // Old workings are open from the start, but unknown: they open to the player when broken into.
   st.oldOpen = new Uint8Array(nc);
@@ -529,7 +529,7 @@ function prospect(M, st, c) {
     const q = cellOf(st, clamp(Math.round(c.x), 0, nx - 1), clamp(Math.round(c.z), 0, st.g.nz - 1));
     if (!st.known[q]) return { ok: false, why: 'unknown' };
     spend(M, st, P.assay ?? 1, 'prospectCost');
-    st.known[q] = 2;
+    st.known[q] = 2; st.flags.assayed = (st.flags.assayed || 0) + 1;
     const [x, z] = xzOf(st, q); const cr = cellRock(M, st, x, z);
     const L = cellLoad(M, st, q);
     const perT = {}; for (const [p, kg] of Object.entries(L.metals)) perT[p] = r2((kg * 1000) / L.t);   // g a tonne
@@ -1216,7 +1216,7 @@ export function mineFacts(M, st) {
   const winders = st.machines.filter((m) => M.machines[m.type].kind === 'winder').length;
   const pumps = st.machines.filter((m) => M.machines[m.type].kind === 'pump').length;
   const fans = st.machines.filter((m) => M.machines[m.type].kind === 'fan').length;
-  const assayed = st.known.some((k) => k === 2) && st.totals.prospects > 0;
+  const assayed = !!st.flags.assayed;
   const furnace = Object.keys(st.buildings).some((id) => M.buildings[id].stage === 'smelt');
   return {
     prospected: st.totals.prospects > 0, assayed, planned: st.plans.length > 0, opened,

@@ -16,8 +16,11 @@
 <!-- Achievements: achievements.json, kept and reported by openachievements (vendor/openachievements). -->
 <script src="vendor/openachievements/openachievements.js"></script>
 <script>
+  // The achievements' own words in the player's language (the game's choice, else the browser's).
+  var argLang = (function () { try { return JSON.parse(localStorage.getItem('argentiera.lang')) || ''; } catch (e) { return ''; } })() || (navigator.language || 'it').slice(0, 2);
+  var argAch = { it: ['Traguardi', 'Traguardo sbloccato'], de: ['Erfolge', 'Erfolg freigeschaltet'] }[argLang] || ['Achievements', 'Achievement unlocked'];
   window.OpenAchievements && OpenAchievements.start({ manifest: 'achievements.json', wasm: 'vendor/openachievements/openachievements.wasm',
-    listTitle: 'Traguardi', unlockedText: 'Traguardo sbloccato', toastPosition: matchMedia('(max-width: 760px)').matches ? 'bottom' : 'top-right',
+    listTitle: argAch[0], unlockedText: argAch[1], toastPosition: matchMedia('(max-width: 760px)').matches ? 'bottom' : 'top-right',
     localize: (v) => (window.achText ? window.achText(v) : null) });
 </script>
 <link rel="stylesheet" href="style.css">
@@ -80,7 +83,7 @@
       <a id="realm-link" class="chip realm-link" hidden target="_blank" rel="noopener"></a>
     </header>
     <aside id="side" class="side">
-      <section class="aim"><h3 data-t="ui.aim_title"></h3><p data-t="ui.aim"></p><ul id="goals" class="goals"></ul></section>
+      <section class="aim"><h3 data-t="ui.aim_title"></h3><p data-t="ui.aim"></p><h4 data-t="ui.goals_optional"></h4><ul id="goals" class="goals"></ul></section>
       <section id="guide" class="guide"></section>
       <section class="log-box"><h3 data-t="ui.log_title"></h3><ol id="log" class="log"></ol></section>
     </aside>

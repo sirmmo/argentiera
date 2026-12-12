@@ -201,6 +201,10 @@ export function createMineView(THREE, canvas, E, o = {}) {
     // Ley lines on the face (a fantasy's), faint.
     if (fantasy && st.massif.ley) { const ley = []; for (let z = 0; z < S.nz; z++) for (let x = 0; x < S.nx; x++) { const i = x + S.nx * (Y + S.ny * z); if (st.massif.ley[i] && st.known[x + nx * z]) ley.push({ x, y: Y - 0.05, z, w: 1, h: 1, d: 0.04, color: '#b98cff' }); } view.setBoxes('ley', ley, { opacity: 0.35 }); }
     if (selected !== null) view.highlight({ x: selected % nx, y: Y, z: Math.floor(selected / nx), box: [1, D, 1], color: 0xfff3c4 }); else view.highlight(null);
+    // The selected cell framed on the face, bright enough to find.
+    const sel = [];
+    if (selected !== null) { const sx = selected % nx; const sz = Math.floor(selected / nx); const t = 0.14; for (const [x, z, w, h] of [[sx - t, sz - t, 1 + 2 * t, t], [sx - t, sz + 1, 1 + 2 * t, t], [sx - t, sz, t, 1], [sx + 1, sz, t, 1]]) sel.push({ x, y: Y - 0.3, z, w, h, d: 0.12, color: '#ffe14a' }); }
+    view.setBoxes('sel', sel, { renderOrder: 9 });
     if (fantasy) fantasyProps();
   }
 

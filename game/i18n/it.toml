@@ -1,6 +1,7 @@
 # Argentiera: testi italiani. I segnaposto {nome} li riempie il gioco.
 
 [ui]
+goals_optional = "Obiettivi facoltativi"
 fantasy_badge_short = "Fantasy"
 fantasy_badge = "Modalità fantasy: niente nella Montagna Cava è storia. Le regole della miniera e della terra sono inventate per il gioco."
 new_fantasy_sub = "Sale dei nani, linee di forza, una stella caduta, e il profondo che si sveglia"
@@ -23,7 +24,7 @@ seed = "Seme"
 reseed = "Un altro"
 start = "Apri la fossa"
 aim_title = "Il tuo scopo"
-aim = "Produrre argento con profitto per te e i tuoi soci, tenere aperta la fossa fino al 1335, e riportare a casa vivi i tuoi uomini."
+aim = "Produrre argento con profitto per te e i tuoi soci, tenere aperta la fossa più a lungo che puoi (al massimo fino al 1335), e riportare a casa vivi i tuoi uomini."
 log_title = "Notizie dalla fossa"
 loading = "Carico la montagna…"
 close = "Chiudi"
@@ -113,10 +114,11 @@ g_t = "g/t"
 11 = "Dicembre"
 
 [welcome]
+p2_phone = "Tocca la barra gialla sopra i pulsanti per gli obiettivi, la guida e la legenda dei colori. Gli indicatori in alto sono la cassa, la tua borsa e le tue trente, il prezzo dell'argento, l'acqua, l'aria, le armature e la tua gente. Scorri la fila in basso per altri strumenti."
 title = "La tua fossa sul colle"
 p1 = "Questo è il colle tagliato in sezione, come un disegno nel libro di Agricola: la roccia che conosci è chiara, quella che nessuno ha ancora visto è scura. La linea azzurra è la falda: sotto di essa l'acqua entrerà nei tuoi lavori."
-p2 = "La guida a sinistra (o dietro la barra gialla sul telefono) ti dice cosa fare dopo, passo per passo. Gli indicatori in alto sono la cassa, la tua borsa e le tue trente, il prezzo dell'argento, l'acqua, l'aria, le armature e la tua gente."
-p3 = "Prima, cerca: Cerca ▸ Esplora il pendio per trovare i segni, poi tocca l'affioramento color ruggine o una bandierina gialla e fanne il saggio. Il tempo passa solo quando premi Mese seguente o Avanza."
+p2 = "La guida a sinistra ti dice cosa fare dopo, passo per passo, con gli obiettivi sopra e una legenda dei colori sotto. Gli indicatori in alto sono la cassa, la tua borsa e le tue trente, il prezzo dell'argento, l'acqua, l'aria, le armature e la tua gente."
+p3 = "Prima, cerca: premi Cerca ▸ Esplora il pendio per trovare i segni, poi tocca l'affioramento color ruggine o una bandierina gialla e fanne il saggio. Il tempo passa solo quando premi Mese seguente o Avanza."
 go = "Comincia"
 
 [g]
@@ -147,6 +149,7 @@ timber_help = "Celle armate, e il loro stato medio. Il legname marcisce, prima s
 people_help = "Persone a salario, e il loro morale."
 
 [guide]
+chip_more = "obiettivi, guida, legenda"
 title = "Passo {n} di {of}"
 chip = "Passo {n}:"
 attention = "Cosa ti aspetta"
@@ -197,6 +200,7 @@ no-crew = "senza squadra"
 creatures = "creature"
 
 [goal]
+limit = "massimo {n} (limite {max})"
 years_k = "Lavora la montagna per quindici anni"
 calm = "Non lasciare mai che il profondo superi 60"
 halls = "Apri due sale dei nani"
@@ -228,6 +232,7 @@ codex = "Codice"
 home = "Tutto il colle"
 
 [hint]
+inside = "Tocca dentro il colle."
 look = "Tocca un punto qualsiasi del colle per sapere cosa se ne conosce."
 dig_from_shaft = "Pozzo: tocca la superficie dove comincia."
 dig_from_air = "Pozzo d'aria: tocca la superficie sopra i lavori da raggiungere."
@@ -298,7 +303,7 @@ do = "Fallo ({cost} lire)"
 choose_place = "Scegli dove ({cost} lire)"
 
 [cell]
-place = "{east} m a est, {depth} m sotto"
+place = "{east} m dal piede ovest del colle, {depth} m sotto la superficie"
 rock = "Roccia"
 unknown = "Non ancora vista (si crede {rock})"
 ore = "Minerale"
@@ -489,13 +494,14 @@ name = "Coppella (forno d'affinazione)"
 text = "Separa l'argento dal piombo. Senza, ti pagano solo metà del valore dell'argento."
 
 [works]
+build_1 = "Costruisci ({cost} lire; serve 1 fonditore)"
 offer = "Fai un'offerta ({cost} corone)"
 offering_text = "I doni lasciati al fronte più profondo calmano il profondo di {n} (ora {now}/100)."
 offering = "Un'offerta al profondo"
 autosell = "Vendi il metallo appena fatto, a qualsiasi prezzo"
 intro = "Il minerale sale come roccia con un po' di metallo dentro. Cernita e lavaggio, poi fusione e affinazione, lo fanno diventare argento, piombo e rame da vendere."
 built = "Costruito."
-build = "Costruisci ({cost} lire, {staff} fonditori)"
+build = "Costruisci ({cost} lire; servono {staff} fonditori)"
 stock = "Minerale"
 ore_line = "Sottoterra: {under} t · in superficie: {surface} t · fuso il mese scorso: {smelted} t"
 sell_ore = "Vendi il minerale grezzo a un fonditore (a poco)"
@@ -939,6 +945,7 @@ text = "Una lanterna che mostra il minerale attraverso la roccia a pochi metri d
 name = "La lanterna dello scavatore"
 
 [scn.kingdom.welcome]
+p2_phone = "Tocca la barra gialla sopra i pulsanti per gli obiettivi, la guida e la legenda dei colori. Gli indicatori in alto sono la cassa del consiglio, la tua borsa e le tue pietre, il prezzo dell'argento lunare, il mana, l'aria, le rune, la gilda, il calore e quanto è sveglio il profondo."
 p3 = "Prima, cerca: Cerca ▸ Esplora i pendii, poi tocca un affioramento che luccica e fanne il saggio. Il tempo passa solo quando premi Mese seguente o Avanza. Scava a fondo e con avidità, e il profondo si sveglia."
 p2 = "La guida ti dice cosa fare dopo. Gli indicatori in alto sono la cassa del consiglio, la tua borsa e le tue pietre, il prezzo dell'argento lunare, il mana, l'aria, le rune, la gilda, il calore ai fronti e quanto è sveglio il profondo."
 p1 = "Questa è la montagna tagliata in sezione: la roccia che conosci è chiara, il resto scuro. La linea viola è il livello del mana: sotto di esso il mana filtra nei lavori. Molto in basso c'è lo strato di fuoco; da qualche parte nel buio, le sale antiche e un mare di mana."
@@ -1053,3 +1060,20 @@ aim = "Ricava argento lunare e metallo stellare per te e il consiglio, tieni la 
 
 [scn.kingdom.label2]
 outcrop = "affioramento che luccica"
+
+[legend]
+flag = "segni trovati dall'esplorazione"
+plan = "celle ancora da scavare"
+timber = "armature (più chiare se nuove)"
+water = "acqua nei tuoi lavori"
+claim = "la concessione di un vicino (stanne lontano)"
+table = "la falda: sotto di essa entra l'acqua"
+ore = "minerale che hai visto (colorato)"
+unknown = "roccia che nessuno ha ancora visto (più scura)"
+known = "roccia che hai visto"
+title = "Che cosa vogliono dire i colori"
+
+[scn.kingdom.legend]
+timber = "rune (più chiare se nuove)"
+water = "mana nei tuoi lavori"
+table = "il livello del mana: sotto di esso il mana filtra"

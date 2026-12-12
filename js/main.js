@@ -31,7 +31,10 @@ function setLang(l) {
   const en = app.E.texts('en');
   // German falls back to English, not to the game's own Italian.
   const own = app.E.M.texts[l] || {};
-  app.t = (k, a, s) => (l !== 'de' || k in own ? base(k, a, s) : en(k, a, s));
+  const raw = (k, a, s) => (l !== 'de' || k in own ? base(k, a, s) : en(k, a, s));
+  // In the fantasy mode the money is crowns, wherever a text says lire.
+  const money = { it: [/\blire\b/g, 'corone'], en: [/\blire\b/g, 'crowns'], de: [/\bLire\b/g, 'Kronen'] }[l];
+  app.t = (k, a, s) => { const v = raw(k, a, s); return app.st?.fantasy && money && typeof v === 'string' ? v.replace(money[0], money[1]) : v; };
   app.t.has = (k) => base.has(k) || en.has(k);
   try { store?.setItem('argentiera.lang', JSON.stringify(l)); } catch { /* none */ }
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = app.t(el.dataset.t);
@@ -41,7 +44,7 @@ const T = (k, a) => app.t(k, a);
 /** A text for the mine's scenario: `scn.<scenario>.<key>` when it has its own, else the common one. */
 const TS = (k, a, scn = app.st?.scenario || setupScenario) => (app.t.has(`scn.${scn}.${k}`) ? app.t(`scn.${scn}.${k}`, a) : app.t(k, a));
 const fmt = (n, d = 1) => (Number.isFinite(n) ? n.toLocaleString(app.lang, { maximumFractionDigits: d, minimumFractionDigits: 0 }) : '—');
-const lire = (n) => `${fmt(n, 1)} ${TS('unit.lire')}`;
+const lire = (n) => `${fmt(n, Math.abs(n) >= 100 ? 0 : 1)} ${TS('unit.lire')}`;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 function dateOf(m) {
   const S = app.E.M.scenarios[app.st.scenario];
@@ -203,7 +206,9 @@ function fitPad() {
 }
 function welcome() {
   const b = el('div', 'welcome');
-  for (const k of ['welcome.p1', 'welcome.p2', 'welcome.p3']) b.append(el('p', '', TS(k)));
+  const narrow = matchMedia('(max-width: 900px)').matches;
+  b.append(el('p', 'first', TS('welcome.p3')));
+  for (const k of ['welcome.p1', narrow ? 'welcome.p2_phone' : 'welcome.p2']) b.append(el('p', '', TS(k)));
   if (!app.st.fantasy) { const img = el('img', 'woodcut'); img.src = 'codex/book5-vertical-shafts-and-tunnel.jpg'; img.alt = T('codex.shafts.title'); b.prepend(img); b.append(el('p', 'credit', T('codex.credit'))); } else b.prepend(el('p', 'fantasy-badge', T('ui.fantasy_badge')));
   sheet({ title: TS('welcome.title'), body: b, foot: [button(T('welcome.go'), 'primary', () => closeAll())] });
 }
@@ -225,7 +230,7 @@ function gauges() {
   const items = [
     ['treasury', TS('g.treasury'), lire(st.treasury), st.treasury < 0 ? 'bad' : st.treasury < 60 ? 'warn' : ''],
     ['purse', T('g.purse'), st.toggles.shares ? `${lire(st.purse)} · ${st.shares.mine}/${st.shares.total} ${TS('g.trente')}` : lire(st.purse), st.purse < 30 ? 'warn' : ''],
-    ['silver', T(`product.${main}.name`), `${fmt(st.prices[main], 1)} ${TS('unit.per_mark')} ${trend > 0.01 ? '▲' : trend < -0.01 ? '▼' : '·'}`, st.prices[main] < base * 0.85 ? 'warn' : st.prices[main] > base * 1.1 ? 'good' : ''],
+    ['silver', T(`product.${main}.name`), `${fmt(st.prices[main], 1)} ${TS('unit.per_mark')} ${trend > 0.01 ? '▲' : trend < -0.01 ? '▼' : ''}`, st.prices[main] < base * 0.85 ? 'warn' : st.prices[main] > base * 1.1 ? 'good' : ''],
     ['water', TS('g.water'), st.toggles.water === false ? T('g.off') : flooded ? T('g.flooded', { n: flooded }) : T('g.dry'), flooded ? (flooded > 4 ? 'bad' : 'warn') : '', open ? 1 - flooded / open : 1],
     ['air', T('g.air'), st.toggles.bad_air === false ? T('g.off') : `${Math.round(airMin * 100)}%`, airMin < 0.4 ? 'bad' : airMin < 0.7 ? 'warn' : '', airMin],
     ['timber', T('g.timber'), tim ? `${tim} · ${Math.round(timSum / tim)}%` : T('g.none'), weakBare > 3 && st.toggles.collapses !== false ? 'warn' : '', tim ? timSum / tim / 100 : 0],
@@ -276,7 +281,10 @@ function guide() {
   if (st.owed?.length) why.push(T('why.owed'));
   if (why.length) { const ul = el('ul', 'whys'); for (const w of why.slice(0, 4)) ul.append(el('li', '', w)); box.append(el('h4', '', T('guide.attention')), ul); }
   box.hidden = !on && !why.length;
-  $('guide-chip').textContent = `${T('guide.chip', { n: k + 1 })} ${TS(`guide.${id}.name`)}`;
+  $('guide-chip').textContent = `${document.body.classList.contains('guide-open') ? '▼' : '▲'} ${T('guide.chip', { n: k + 1 })} ${TS(`guide.${id}.name`)} · ${T('guide.chip_more')}`;
+  const lg = el('details', 'legend'); lg.append(el('summary', '', T('legend.title')));
+  const ul = el('ul'); for (const k2 of ['known', 'unknown', 'ore', 'table', 'claim', 'water', 'timber', 'plan', 'flag']) { const li = el('li'); li.append(el('i', `sw sw-${k2}${st.fantasy ? ' f' : ''}`), document.createTextNode(TS(`legend.${k2}`))); ul.append(li); }
+  lg.append(ul); box.append(lg);
 }
 const E0 = () => app.E;
 function goals() {
@@ -286,12 +294,12 @@ function goals() {
     let prog = '';
     if (g.kind === 'silver') prog = `${fmt(st.totals.produced.silver || 0, 0)}/${g.target}`;
     else if (g.kind === 'drain_adit') prog = `${fmt(st.totals.drainCells * app.E.M.game.voxel, 0)}/${g.target} m`;
-    else if (g.kind === 'years') prog = `${fmt(sc.years, 1)}/${g.target}`;
+    else if (g.kind === 'years') prog = `${fmt(Math.floor(sc.years), 0)}/${g.target}`;
     else if (g.kind === 'no_deaths') prog = st.totals.deaths ? T('goal.failed') : `${fmt(st.month / 12, 1)}/${g.target}`;
     else if (g.kind === 'shares') prog = st.toggles.shares ? `${st.shares.mine}/${Math.ceil(st.shares.total * g.target)}` : T('g.off');
     else if (g.kind === 'product') { const P = app.E.M.scenarios[st.scenario].goal.find((x) => x.id === g.id)?.product; prog = `${fmt(st.totals.produced[P] || 0, 0)}/${g.target}`; }
     else if (g.kind === 'halls') prog = `${st.massif.olds.filter((o) => o.kind === 'hall' && o.cells.some(([x, z]) => st.open[x + st.g.nx * z])).length}/${g.target}`;
-    else if (g.kind === 'calm') prog = `${Math.round(st.awakeMax)}/${g.target}`;
+    else if (g.kind === 'calm') prog = T('goal.limit', { n: Math.round(st.awakeMax), max: g.target });
     const li = el('li', g.met ? 'met' : '', `${g.met ? '✓ ' : ''}${T(`goal.${g.id}`)}`);
     li.append(el('small', '', prog));
     ul.append(li);
@@ -308,7 +316,8 @@ function labels() {
   for (const cl of E.claims(st)) list.push({ key: `claim-${cl.name}`, text: T('label.claim', { name: cl.name }), x: Math.max(1, Math.min(nx - 2, Math.round((cl.from + cl.to) / 2))), z: E.topAt(st, Math.max(0, Math.min(nx - 1, cl.from))) + 1.5, cls: 'claim' });
   for (const p of st.plans) if (p.state === 'active') { const c = p.cells[Math.min(p.i, p.cells.length - 1)]; list.push({ key: `plan-${p.id}`, text: `${T(`working.${p.kind}.name`)} ${p.id}${p.why ? ' · ' + T(`whyshort.${p.why}`) : ''}`, x: c % nx, z: Math.floor(c / nx) + 1.1, cls: p.why ? 'stopped' : 'plan' }); }
   // A few of the survey's flags named, so the reader knows what the flags are.
-  (st.flags.surveySigns || []).forEach((x, k) => { if (k % 4 === 0) list.push({ key: `sign-${x}`, text: T('label.sign'), x, z: E.topAt(st, x) + 2.2, cls: 'sign' }); });
+  const outs = []; for (let x = 1; x < nx - 1; x++) { const z = E.topAt(st, x) - 1; const c = x + nx * z; if (st.known[c] && E.cell(st, x, z).ore && !st.open[c]) outs.push(x); }
+  if (st.totals.cellsDug < 12) (st.flags.surveySigns || []).forEach((x, k) => { if (k % 4 === 0 && !outs.some((o) => Math.abs(o - x) < 5)) list.push({ key: `sign-${x}`, text: T('label.sign'), x, z: E.topAt(st, x) + 2.2, cls: 'sign' }); });
   // The outcrops (ore seen at the surface) and the old pits' mouths, named once each.
   let lastOut = -9;
   for (let x = 1; x < nx - 1; x++) { const z = E.topAt(st, x) - 1; const c = x + nx * z; if (st.known[c] && E.cell(st, x, z).ore && !st.open[c] && x - lastOut > 4) { list.push({ key: `out-${x}`, text: TS('label2.outcrop'), x, z: z + 3.2, cls: 'sign' }); lastOut = x; } }
@@ -324,6 +333,8 @@ function renderAll() {
   app.mv?.refresh();
   labels();
   $('btn-month').textContent = T('ui.next_month');
+  // Time is not the first thing to reach for: the month button glows once there is work planned.
+  $('btn-month').classList.toggle('primary', app.st.plans.length > 0);
   $('btn-run').textContent = app.running ? T('ui.pause') : T('ui.run');
   $('btn-run').classList.toggle('on', app.running);
   app.ach?.check(app.st, { codex: app.codexSeen.size });
@@ -360,7 +371,7 @@ function act(c, quiet) {
 function onTap(cx, cy) {
   if (!app.st || app.st.ended) return;
   const hit = app.mv.pickCell(cx, cy);
-  if (!hit) { if (app.tool === 'look') { $('cellcard').hidden = true; app.mv.select(null); } return; }
+  if (!hit) { if (app.tool === 'look') { $('cellcard').hidden = true; app.mv.select(null); } else if (app.pick) toast(T('hint.inside')); return; }
   const st = app.st; const E = app.E;
   const P = app.pick;
   if (app.tool === 'dig' && P) {
@@ -396,6 +407,7 @@ function onTap(cx, cy) {
 }
 
 function cellCard(c) {
+  closeAll();
   const st = app.st; const E = app.E; const M = E.M;
   const [x, z] = E.xzOf(st, c);
   app.sel = c; app.mv.select(c);
@@ -599,7 +611,7 @@ function worksPanel() {
     const o = el('div', 'option');
     o.append(el('h4', '', T(`building.${id}.name`)), el('p', '', T(`building.${id}.text`)));
     if (st.buildings[id]) o.append(el('p', 'okline', T('works.built')));
-    else { const bt = button(T('works.build', { cost: d.cost, staff: d.staff }), 'primary', () => { const r = act({ t: 'build', id }); if (r.ok) refreshPanel(); }); o.append(bt); }
+    else { const bt = button(T(d.staff === 1 ? 'works.build_1' : 'works.build', { cost: d.cost, staff: d.staff }), 'primary', () => { const r = act({ t: 'build', id }); if (r.ok) refreshPanel(); }); o.append(bt); }
     b.append(o);
   }
   const s = st.stock;
@@ -804,7 +816,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'menu') menu();
   else if (a === 'month') month();
   else if (a === 'run') toggleRun();
-  else if (a === 'guide-toggle') document.body.classList.toggle('guide-open');
+  else if (a === 'guide-toggle') { document.body.classList.toggle('guide-open'); renderAll(); }
 });
 $('reseed').onclick = () => { $('seed').value = randomSeed(); };
 addEventListener('keydown', (e) => {

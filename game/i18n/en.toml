@@ -1,6 +1,7 @@
 # Argentiera: English texts. {name} placeholders are filled in by the game.
 
 [ui]
+goals_optional = "Optional goals"
 fantasy_badge_short = "Fantasy"
 fantasy_badge = "Fantasy mode: nothing in the Hollow Mountain is history. The rules of the mine and of the earth are invented for play."
 new_fantasy_sub = "Dwarven halls, ley lines, a fallen star, and the deep that wakes"
@@ -23,7 +24,7 @@ seed = "Seed"
 reseed = "Another"
 start = "Open the pit"
 aim_title = "Your aim"
-aim = "Produce silver at a profit for you and your partners, keep the pit going until 1335, and bring the men home alive."
+aim = "Produce silver at a profit for you and your partners, keep the pit going as long as you can (until 1335 at most), and bring the men home alive."
 log_title = "News from the pit"
 loading = "Loading the mountain…"
 close = "Close"
@@ -113,10 +114,11 @@ g_t = "g/t"
 11 = "December"
 
 [welcome]
+p2_phone = "Tap the yellow bar above the buttons for the goals, the step guide and a legend of the colours. The gauges at the top are your treasury, your purse and shares, the silver price, the water, the air, the timber and your people. Swipe the bottom row for more tools."
 title = "Your pit on the hill"
 p1 = "This is the hill cut open, like a drawing in Agricola's book: the rock you know is bright, the rock nobody has seen yet is dark. The blue line is the water table: below it, water will come into your workings."
-p2 = "The guide on the left (or behind the yellow bar on a phone) tells you what to do next, step by step. The gauges along the top are your treasury, your purse and shares, the silver price, the water, the air, the timber and your people."
-p3 = "First, prospect: use Prospect ▸ Survey to look for signs on the hillside, then tap the rusty outcrop or a yellow flag and assay it. Time passes only when you press Next month or Run."
+p2 = "The guide on the left tells you what to do next, step by step, with the goals above it and a legend of the colours below. The gauges along the top are your treasury, your purse and shares, the silver price, the water, the air, the timber and your people."
+p3 = "First, prospect: press Prospect ▸ Survey to look for signs on the hillside, then tap the rusty outcrop or a yellow flag and assay it. Time passes only when you press Next month or Run."
 go = "Begin"
 
 [g]
@@ -126,7 +128,7 @@ heat = "Heat"
 heat_help = "The worst heat at a working face, from the fire layer and the depth. Past 55% nobody can work there without frost runes."
 treasury = "Pit's chest"
 purse = "Your purse"
-trente = "trente"
+trente = "shares (trente)"
 silver = "Silver"
 water = "Water"
 air = "Air at faces"
@@ -147,6 +149,7 @@ timber_help = "Timbered cells, and their average condition. Timber rots, faster 
 people_help = "People on the payroll, and their morale."
 
 [guide]
+chip_more = "goals, guide, legend"
 title = "Step {n} of {of}"
 chip = "Step {n}:"
 attention = "What needs you"
@@ -197,6 +200,7 @@ no-crew = "no crew"
 creatures = "creatures"
 
 [goal]
+limit = "max {n} (limit {max})"
 years_k = "Work the mountain for fifteen years"
 calm = "Never let the deep pass 60"
 halls = "Open two of the dwarves' halls"
@@ -228,6 +232,7 @@ codex = "Codex"
 home = "Whole hill"
 
 [hint]
+inside = "Tap inside the hill."
 look = "Tap any part of the hill to see what is known about it."
 dig_from_shaft = "Shaft: tap the surface where it starts."
 dig_from_air = "Air shaft: tap the surface over the workings it should reach."
@@ -298,7 +303,7 @@ do = "Do it ({cost} lire)"
 choose_place = "Choose where ({cost} lire)"
 
 [cell]
-place = "{east} m east, {depth} m deep"
+place = "{east} m from the hill's west foot, {depth} m below the surface"
 rock = "Rock"
 unknown = "Not yet seen (it is thought to be {rock})"
 ore = "Ore"
@@ -489,13 +494,14 @@ name = "Cupel (refining hearth)"
 text = "Refines silver out of the lead. Without it, only half the silver's worth is paid."
 
 [works]
+build_1 = "Build ({cost} lire; needs 1 smelter)"
 offer = "Make an offering ({cost} crowns)"
 offering_text = "Gifts left at the deepest face calm the deep by {n} (now {now}/100)."
 offering = "An offering to the deep"
 autosell = "Sell the metal as soon as it is made, whatever the price"
 intro = "Ore comes up as rock with a little metal in it. Sorting and washing it, then smelting and refining, turn it into silver, lead and copper to sell."
 built = "Built."
-build = "Build ({cost} lire, {staff} smelters)"
+build = "Build ({cost} lire; needs {staff} smelters)"
 stock = "Ore"
 ore_line = "Underground: {under} t · at the surface: {surface} t · smelted last month: {smelted} t"
 sell_ore = "Sell the raw ore to a smelter (cheaply)"
@@ -940,6 +946,7 @@ text = "A lantern that shows ore through the rock within a few metres of your wo
 name = "The delver's lantern"
 
 [scn.kingdom.welcome]
+p2_phone = "Tap the yellow bar above the buttons for the goals, the step guide and a legend of the colours. The gauges at the top are the council's chest, your purse and stones, the moonsilver price, the mana, the air, the runes, your guild, the heat and how awake the deep is."
 p3 = "First, prospect: Prospect ▸ Survey the slopes, then tap a glinting outcrop and assay it. Time passes only when you press Next month or Run. Dig greedily and deep, and the deep wakes."
 p2 = "The guide tells you what to do next. The gauges along the top are the council's chest, your purse and stones, the moonsilver price, the mana, the air, the runes, your guild, the heat at the faces and how awake the deep is."
 p1 = "This is the mountain cut open: the rock you know is bright, the rest dark. The violet line is the mana table: below it, mana seeps into the workings. Far below lies the fire layer; somewhere in the dark, the old halls and a sea of mana."
@@ -1054,3 +1061,20 @@ aim = "Win moonsilver and star-metal for you and the council, keep the mountain 
 
 [scn.kingdom.label2]
 outcrop = "glinting outcrop"
+
+[legend]
+flag = "signs found by the survey"
+plan = "cells still to dig"
+timber = "timber (brighter is newer)"
+water = "water in your workings"
+claim = "a neighbour's claim (keep away)"
+table = "the water table: water comes in below it"
+ore = "ore you have seen (coloured)"
+unknown = "rock nobody has seen yet (darker)"
+known = "rock you have seen"
+title = "What the colours mean"
+
+[scn.kingdom.legend]
+timber = "rune-props (brighter is newer)"
+water = "mana in your workings"
+table = "the mana table: mana seeps in below it"

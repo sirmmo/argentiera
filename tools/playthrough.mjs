@@ -103,7 +103,13 @@ await p.click('.kind[data-kind="shaft"]');
 await tapCell(outcrop[0], outcrop[1]);
 let depth = 9; for (const d of [9, 7, 11, 5, 13]) if (await seen(outcrop[0], outcrop[1] - d)) { depth = d; break; }
 await tapCell(outcrop[0], outcrop[1] - depth);
-await p.waitForSelector('.veil .sheet-foot button.primary');
+// A tap that did not land (software WebGL can be slow to answer) is tapped again, as a person would.
+for (let k = 0; k < 3 && !await p.waitForSelector('.veil .sheet-foot button.primary', { timeout: 3000 }).catch(() => null); k++) await tapCell(outcrop[0], outcrop[1] - depth - k);
+if (!await p.waitForSelector('.veil .sheet-foot button.primary', { timeout: 3000 }).catch(() => null)) {
+  const why = await p.evaluate(() => [document.getElementById('toast').textContent, document.getElementById('hint').textContent, JSON.stringify(window.__argentiera.pick)]);
+  await shot('plan-failed');
+  throw new Error(`no plan sheet after two taps: ${why.join(' | ')}`);
+}
 await shot('plan-sheet');
 await p.click('.veil .sheet-foot button.primary');
 // 3. The months: Next month, three times.
