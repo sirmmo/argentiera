@@ -14,6 +14,12 @@ export function makeBot(E, st, opts = {}) {
   const xz = (c) => [c % nx, Math.floor(c / nx)];
   const act = (c) => E.act(st, c);
   const later = st.toggles.later_machines !== false;
+  const fantasy = !!st.fantasy;
+  const offered = (kind, id) => E.offered(st, kind, id);
+  // The trades by their work (the first the scenario offers): dwarves before kobolds for digging.
+  const roleOf = (work) => Object.keys(M.roles).filter((id) => offered('roles', id) && E.workOf(id) === work).sort((a, b) => (M.roles[b].hard ?? 1) - (M.roles[a].hard ?? 1))[0];
+  const R = { dig: roleOf('dig'), carry: roleOf('carry'), machines: roleOf('machines'), smelt: roleOf('smelt') };
+  const firstOffered = (ids) => ids.find((id) => offered('machines', id) && !(M.machines[id].toggle && st.toggles[M.machines[id].toggle] === false));
   const S = { phase: 0, x0: null, aditZ: null, shaft: null, tries: 0, explore: 0, avoid: new Set() };
   const known = (c) => st.known[c] > 0;
   const oreAt = (c) => { const [x, z] = xz(c); return !!E.cell(st, x, z).ore; };
@@ -48,24 +54,27 @@ export function makeBot(E, st, opts = {}) {
       if (best) break;
     }
     if (best && !opts.noAdit) { const r2 = act({ t: 'plan', kind: 'drain', from: [best.mouth, best.z], to: [S.x0, best.z], crew: 3, timber: true }); if (r2.ok) S.aditZ = best.z; }
-    act({ t: 'hire', role: 'miner', n: 4 });
-    act({ t: 'hire', role: 'carrier', n: 2 });
+    act({ t: 'hire', role: R.dig, n: 4 });
+    act({ t: 'hire', role: R.carry, n: fantasy ? 1 : 2 });
   }
 
   function staff() {
     const want = Math.min(16, Math.max(active().length ? 4 : 2, active().filter((p) => !p.why || p.why === 'no-crew').reduce((s, p) => s + p.crew, 0)));
-    if ((st.staff.miner || 0) < want && st.treasury > 40) act({ t: 'hire', role: 'miner', n: Math.min(3, want - st.staff.miner) });
-    if ((st.staff.miner || 0) > want + 3) act({ t: 'fire', role: 'miner', n: 2 });
-    const carriers = Math.ceil((st.staff.miner || 0) / 2);
-    if ((st.staff.carrier || 0) < carriers && st.treasury > 30) act({ t: 'hire', role: 'carrier', n: 1 });
+    const diggers = E.staffOf(st, 'dig');
+    if (diggers < want && st.treasury > 40) act({ t: 'hire', role: R.dig, n: Math.min(3, want - diggers) });
+    if ((st.staff[R.dig] || 0) > want + 3) act({ t: 'fire', role: R.dig, n: 2 });
+    const carriers = Math.ceil(diggers / (2 * (M.roles[R.carry].skill ?? 1)));
+    if ((st.staff[R.carry] || 0) < carriers && st.treasury > 30) act({ t: 'hire', role: R.carry, n: 1 });
     let men = 0; let horses = 0;
     for (const m of st.machines) { men += M.machines[m.type].staff; horses += M.machines[m.type].horses; }
-    if ((st.staff.pumpman || 0) < men) act({ t: 'hire', role: 'pumpman', n: men - st.staff.pumpman });
-    if ((st.staff.pumpman || 0) > men + 1) act({ t: 'fire', role: 'pumpman', n: st.staff.pumpman - men });
+    const skill = M.roles[R.machines].skill ?? 1; const needMen = Math.ceil(men / skill);
+    if ((st.staff[R.machines] || 0) < needMen) act({ t: 'hire', role: R.machines, n: needMen - (st.staff[R.machines] || 0) });
+    if ((st.staff[R.machines] || 0) > needMen + 1) act({ t: 'fire', role: R.machines, n: st.staff[R.machines] - needMen });
     if (st.horses < horses && st.treasury > 40) act({ t: 'horses', n: horses });
     let sm = 0; if (st.stock.surface.t > 5 || st.smeltLast?.smelted) for (const id of Object.keys(st.buildings)) sm += M.buildings[id].staff;
-    if ((st.staff.smelter || 0) < sm) act({ t: 'hire', role: 'smelter', n: sm - st.staff.smelter });
-    if (st.morale < 0.45 && st.food < 2 && st.treasury > 100) act({ t: 'food', level: st.food + 1 });
+    const smNeed = Math.ceil(sm / (M.roles[R.smelt].skill ?? 1));
+    if ((st.staff[R.smelt] || 0) < smNeed) act({ t: 'hire', role: R.smelt, n: smNeed - (st.staff[R.smelt] || 0) });
+    if ((st.morale < 0.45 || (fantasy && st.food < 2)) && st.food < 2 && st.treasury > 100) act({ t: 'food', level: st.food + 1 });
     if (st.treasury < -50 && st.food > 1) act({ t: 'food', level: 1 });
   }
 
@@ -79,34 +88,41 @@ export function makeBot(E, st, opts = {}) {
         const pumps = st.machines.filter((m) => seen.has(m.cell) && M.machines[m.type].kind === 'pump').length;
         if (pumps < 3 && st.machines.filter((m) => M.machines[m.type].kind === 'pump').length < 6) {
           const shaft = ['shaft', 'air', 'raise'].includes(E.KIND_OF[st.kind[low]]);
-          const types = later && shaft ? ['horsepump', 'ragchain', 'suction', 'bailing'] : ['bailing'];
+          const types = (fantasy ? (shaft ? ['golem', 'undine', 'bailing'] : ['undine', 'bailing']) : later && shaft ? ['horsepump', 'ragchain', 'suction', 'bailing'] : ['bailing']).filter((t) => offered('machines', t));
           for (const t of types) if ((st.treasury >= M.machines[t].cost + 20 || t === 'bailing') && act({ t: 'machine', type: t, cell: low }).ok) break;
           if (pumps >= 1 && st.machines.filter((m) => m.cell === low).length) for (const c of seen) if (!st.machines.some((m) => m.cell === c) && act({ t: 'machine', type: 'bailing', cell: c }).ok) break;
         }
       }
       if (p.why === 'bad-air' && at !== null) {
         const fans = machinesOf('fan');
-        if (later && fans.length < 3 && !fans.some((m) => m.cell === at)) act({ t: 'machine', type: 'bellows', cell: at });
+        const bel = firstOffered(['runebellows', 'bellows']);
+        if (bel && fans.length < 3 && !fans.some((m) => m.cell === at)) act({ t: 'machine', type: bel, cell: at });
         const portal = E.portals(st).find((c) => !st.machines.some((m) => m.cell === c && M.machines[m.type].kind === 'fan'));
-        if (later && portal !== undefined && !fans.some((m) => m.type === 'fan')) act({ t: 'machine', type: 'fan', cell: portal });
+        if (firstOffered(['fan']) && portal !== undefined && !fans.some((m) => m.type === 'fan')) act({ t: 'machine', type: 'fan', cell: portal });
         // Bellows left at faces that are done: moved on.
-        for (const m of fans) if (m.type === 'bellows' && !active().some((q) => q.i > 0 && q.cells[q.i - 1] === m.cell)) act({ t: 'unmachine', n: m.n });
-        if (!later) {
+        for (const m of fans) if (m.type === bel && !active().some((q) => q.i > 0 && q.cells[q.i - 1] === m.cell)) act({ t: 'unmachine', n: m.n });
+        if (!bel) {
           // An air shaft from the surface over the face.
           const [x] = xz(at); if (!st.plans.some((q) => q.kind === 'air' && q.state === 'active')) act({ t: 'plan', kind: 'air', from: [x, E.topAt(st, x) - 1], to: [x, xz(at)[1] + 1], crew: 2, timber: true });
         }
       }
+      if (p.why === 'hot' && at !== null && firstOffered(['frostrune'])) act({ t: 'machine', type: 'frostrune', cell: at });
       if (p.why === 'creatures' && at !== null) {
-        for (let c = 0; c < st.open.length; c++) if (st.open[c] && st.massif.creature[c % nx + st.massif.nx * (st.Y + st.massif.ny * Math.floor(c / nx))] && !st.warded[c]) { act({ t: 'ward', cell: c }); break; }
+        let warded = false;
+        for (let c = 0; c < st.open.length && !warded; c++) if (st.open[c] && st.massif.creature[c % nx + st.massif.nx * (st.Y + st.massif.ny * Math.floor(c / nx))] && !st.warded[c]) warded = act({ t: 'ward', cell: c }).ok;
+        if (!warded && offered('roles', 'kobold')) act({ t: 'hire', role: 'kobold', n: 3 });
       }
     }
     if (st.haulLast?.limit === 'winding' || (!machinesOf('winder').length && st.stock.under.t > 5)) {
       const collar = E.portals(st).find((c) => ['shaft', 'air'].includes(E.KIND_OF[st.kind[c]]) && !st.machines.some((m) => m.cell === c && M.machines[m.type].kind === 'winder'));
       const old = machinesOf('winder')[0];
-      if (collar !== undefined) act({ t: 'machine', type: later && st.treasury > 120 ? 'whim' : 'windlass', cell: collar });
-      else if (old && later && M.machines[old.type].id === 'windlass' && st.treasury > 120) { act({ t: 'unmachine', n: old.n }); act({ t: 'machine', type: 'whim', cell: old.cell }); }
+      const big = firstOffered(['dwarvenlift', 'whim']);
+      if (collar !== undefined) act({ t: 'machine', type: big && st.treasury > 120 ? big : 'windlass', cell: collar });
+      else if (old && big && old.type === 'windlass' && st.treasury > 120) { act({ t: 'unmachine', n: old.n }); act({ t: 'machine', type: big, cell: old.cell }); }
     }
-    if (st.haulLast?.limit === 'carriers' && st.treasury > 20) act({ t: 'hire', role: 'carrier', n: 1 });
+    if (st.haulLast?.limit === 'carriers' && st.treasury > 20) act({ t: 'hire', role: R.carry, n: 1 });
+    // The waking deep: offerings when it climbs.
+    if (st.awake > 45 && st.treasury > 60) act({ t: 'offering' });
     // Retimber what has rotted in weak ground.
     if (!opts.careless) {
       const cells = [];
@@ -154,11 +170,11 @@ export function makeBot(E, st, opts = {}) {
   function surface() {
     const sf = st.stock.surface.t;
     if (sf > 1 || st.stock.under.t > 10) {
-      for (const id of ['furnace', 'sorting', 'cupel', 'washing']) if (!st.buildings[id] && st.treasury > M.buildings[id].cost + 30) { act({ t: 'build', id }); break; }
+      for (const id of ['furnace', 'sorting', 'cupel', 'runeforge', 'washing']) if (offered('buildings', id) && !st.buildings[id] && st.treasury > M.buildings[id].cost + 30) { act({ t: 'build', id }); break; }
     }
     if (!st.buildings.furnace && sf > 60 && st.treasury < 50) act({ t: 'sell', product: 'ore' });
     for (const [p, n] of Object.entries(st.stock.products)) {
-      if (n <= 0) continue;
+      if (n <= 0 || !offered('products', p)) continue;
       const base = M.products[p].price * (st.scales.price || 1);
       if (st.prices[p] >= base * 0.95 || st.treasury < 80 || st.month % 12 === 11) act({ t: 'sell', product: p, qty: 'all' });
     }

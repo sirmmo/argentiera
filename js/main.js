@@ -16,7 +16,7 @@ const LANGS = ['it', 'en', 'de'];
 const app = { E: null, st: null, mv: null, t: null, lang: 'it', link: null, tool: 'look', pick: null, running: false, timer: null, seen: 0, sel: null, ach: null, codexSeen: new Set() };
 window.__argentiera = app;
 // For the play-through tool and the tests in a browser: redraw after a command sent from outside.
-app.refresh = () => renderAll();
+app.refresh = () => { saveNow(); afterEvents(); renderAll(); };
 
 // ---------------------------------------------------------------------------------------------
 // Words.
@@ -38,13 +38,15 @@ function setLang(l) {
   window.achText = (v) => (app.t.has(`ach.${v}`) ? app.t(`ach.${v}`) : null);
 }
 const T = (k, a) => app.t(k, a);
+/** A text for the mine's scenario: `scn.<scenario>.<key>` when it has its own, else the common one. */
+const TS = (k, a, scn = app.st?.scenario || setupScenario) => (app.t.has(`scn.${scn}.${k}`) ? app.t(`scn.${scn}.${k}`, a) : app.t(k, a));
 const fmt = (n, d = 1) => (Number.isFinite(n) ? n.toLocaleString(app.lang, { maximumFractionDigits: d, minimumFractionDigits: 0 }) : '—');
-const lire = (n) => `${fmt(n, 1)} ${T('unit.lire')}`;
+const lire = (n) => `${fmt(n, 1)} ${TS('unit.lire')}`;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 function dateOf(m) {
   const S = app.E.M.scenarios[app.st.scenario];
   const y = S.start_year + Math.floor(m / 12); const mo = m % 12;
-  return `${T(`month.${mo}`)} ${y}`;
+  return app.st?.fantasy ? T('date.fantasy', { month: T(`month.${mo}`), n: y }) : `${T(`month.${mo}`)} ${y}`;
 }
 const depthOf = (c) => { const [x, z] = app.E.xzOf(app.st, c); return (app.E.topAt(app.st, x) - z) * app.E.M.game.voxel; };
 const eastOf = (c) => (c % app.st.g.nx) * app.E.M.game.voxel;
@@ -54,13 +56,14 @@ const placeText = (c) => T('cell.place', { east: fmt(eastOf(c), 0), depth: fmt(d
 function eventText(e) {
   const a = { ...e.a };
   if (a.ore) a.ore = T(`ore.${a.ore}.name`);
+  if (a.metres !== undefined) a.metres = fmt(a.metres, 0);
   if (a.role) a.role = T(`role.${a.role}.name`);
   if (a.product) { a.unit = T(`product.${a.product}.unit`); a.product = T(`product.${a.product}.name`); }
   if (a.kind) a.kind = T(`working.${a.kind}.name`);
   if (a.where !== undefined && a.where !== null) a.where = placeText(a.where);
   if (a.lire !== undefined) a.lire = fmt(a.lire);
   if (a.id && e.k === 'goal.met') a.id = T(`goal.${a.id}`);
-  return T(`ev.${e.k}`, a);
+  return TS(`ev.${e.k}`, a);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -124,24 +127,30 @@ function openLinked(from, seed) {
   if (!s || app.E.canLoad(s)) { L.dropMine(store, from, seed); toast(T('ui.save_unreadable')); renderTitle(); return; }
   enterMine(app.E.load(s));
 }
-let setupPreset = 'master'; let setupToggles = {};
+let setupScenario = 'massa'; let setupPreset = 'master'; let setupToggles = {};
+const DEFAULT_PRESET = { massa: 'master', kingdom: 'delver' };
 function renderSetup() {
   const M = app.E.M;
   const link = app.link;
-  if (link) { setupPreset = link.from === 'opendelve' ? 'deep' : setupPreset; }
+  if (link) { const sc = link.from === 'opendelve' ? 'kingdom' : 'massa'; if (setupScenario !== sc) { setupScenario = sc; setupPreset = DEFAULT_PRESET[sc]; } }
+  const scn = setupScenario;
+  document.body.classList.toggle('fantasy-mode', scn === 'kingdom');
+  $('scenario-name').textContent = T(`scenario.${scn}.name`); $('scenario-dates').textContent = T(`scenario.${scn}.dates`); $('scenario-intro').textContent = T(`scenario.${scn}.intro`);
+  $('scenario-img').hidden = scn !== 'massa'; $('scenario-badge').hidden = scn !== 'kingdom';
   const note = $('link-note');
   note.hidden = !link;
   if (link) note.textContent = link.from === 'opendorf' ? T('link.opendorf.note', { name: link.name || '—', realm: link.realmName || link.realm, mountains: link.mountains, peaks: link.peaks }) : T('link.opendelve.note', { name: link.name || '—', depth: link.depth });
   const pr = $('presets'); pr.replaceChildren();
-  for (const id of Object.keys(M.presets)) {
+  for (const id of Object.keys(M.presets).filter((p) => (M.presets[p].scenario || 'massa') === scn)) {
     const b = el('button', `preset${id === setupPreset ? ' on' : ''}`); b.type = 'button'; b.dataset.preset = id;
     b.append(el('b', '', T(`preset.${id}.name`)), el('span', '', T(`preset.${id}.desc`)));
     b.onclick = () => { setupPreset = id; setupToggles = {}; renderSetup(); };
     pr.append(b);
   }
-  const res = app.E.toggles(setupPreset, { ...(link?.from === 'opendelve' ? { fantasy: true } : {}), ...setupToggles });
+  const res = app.E.toggles(setupPreset, setupToggles);
   const tg = $('toggles'); tg.replaceChildren();
   for (const id of Object.keys(M.toggles)) {
+    if (M.toggles[id].scenarios && !M.toggles[id].scenarios.includes(scn)) continue;
     const lab = el('label', 'toggle');
     const cb = el('input'); cb.type = 'checkbox'; cb.checked = !!res.toggles[id]; cb.dataset.toggle = id;
     cb.onchange = () => { setupToggles[id] = cb.checked; };
@@ -155,9 +164,9 @@ function renderSetup() {
 const randomSeed = () => `fossa-${Math.floor(Math.random() * 1e6).toString(36)}`;
 function startMine() {
   const link = app.link;
-  const over = { ...(link?.from === 'opendelve' ? { fantasy: true } : {}), ...setupToggles };
+  const over = { ...setupToggles };
   let opts;
-  if (link) { opts = L.mineOptions(link, setupPreset); opts.preset = setupPreset; opts.toggles = { ...opts.toggles, ...over }; } else opts = { scenario: 'massa', seed: $('seed').value.trim() || randomSeed(), preset: setupPreset, toggles: over };
+  if (link) { opts = L.mineOptions(link, setupPreset); opts.preset = setupPreset; opts.toggles = { ...opts.toggles, ...over }; } else opts = { scenario: setupScenario, seed: $('seed').value.trim() || randomSeed(), preset: setupPreset, toggles: over };
   const st = app.E.newMine(opts);
   enterMine(st, true);
   saveNow();
@@ -178,7 +187,8 @@ async function enterMine(st, fresh = false) {
   show('mine');
   fitPad();
   app.mv.setMine(st);
-  $('mine-name').textContent = st.meta?.name || T('scenario.massa.name');
+  $('mine-name').textContent = st.meta?.name || T(`scenario.${st.scenario}.name`);
+  document.body.classList.toggle('fantasy-mode', !!st.fantasy);
   const back = st.meta?.back ? L.safeBack(st.meta.back) : '';
   const rl = $('realm-link'); rl.hidden = !back; if (back) { rl.href = back; rl.textContent = T(`link.${st.meta.from}.back`); }
   renderTools(); renderAll();
@@ -189,14 +199,13 @@ async function enterMine(st, fresh = false) {
 function fitPad() {
   const r = $('scene').getBoundingClientRect(); const side = $('side').getBoundingClientRect(); const tb = $('topbar').getBoundingClientRect(); const dock = document.querySelector('.dock').getBoundingClientRect();
   const wide = getComputedStyle($('side')).display !== 'none';
-  app.mv.setPad({ left: wide ? side.right - r.left + 8 : 8, top: tb.bottom - r.top + 4, bottom: r.bottom - dock.top + (wide ? 4 : 48), right: 8 });
+  app.mv.setPad({ left: wide ? side.right - r.left + 8 : 8, top: tb.bottom - r.top + 4, bottom: r.bottom - dock.top + (wide ? 4 : 44), right: 8 });
 }
 function welcome() {
   const b = el('div', 'welcome');
-  for (const k of ['welcome.p1', 'welcome.p2', 'welcome.p3']) b.append(el('p', '', T(k)));
-  const img = el('img', 'woodcut'); img.src = 'codex/book5-vertical-shafts-and-tunnel.jpg'; img.alt = T('codex.shafts.title'); b.prepend(img);
-  b.append(el('p', 'credit', T('codex.credit')));
-  sheet({ title: T('welcome.title'), body: b, foot: [button(T('welcome.go'), 'primary', () => closeAll())] });
+  for (const k of ['welcome.p1', 'welcome.p2', 'welcome.p3']) b.append(el('p', '', TS(k)));
+  if (!app.st.fantasy) { const img = el('img', 'woodcut'); img.src = 'codex/book5-vertical-shafts-and-tunnel.jpg'; img.alt = T('codex.shafts.title'); b.prepend(img); b.append(el('p', 'credit', T('codex.credit'))); } else b.prepend(el('p', 'fantasy-badge', T('ui.fantasy_badge')));
+  sheet({ title: TS('welcome.title'), body: b, foot: [button(T('welcome.go'), 'primary', () => closeAll())] });
 }
 
 // Gauges: labelled numbers, always shown.
@@ -204,31 +213,35 @@ function gauges() {
   const st = app.st; const E = app.E; const g = $('gauges'); g.replaceChildren();
   let flooded = 0; let open = 0; let airMin = 1; let tim = 0; let timSum = 0; let weakBare = 0;
   for (let c = 0; c < st.open.length; c++) {
-    if (!st.open[c]) continue; open++;
+    if (!st.open[c] || E.KIND_OF[st.kind[c]] === 'old') continue; open++;
     if (st.water[c] > 0.5) flooded++;
     if (st.timber[c] > 0) { tim++; timSum += st.timber[c]; }
   }
   for (const p of st.plans) if (p.state === 'active' && p.i > 0) airMin = Math.min(airMin, st.air[p.cells[p.i - 1]]);
   for (let c = 0; c < st.open.length; c++) { if (!st.open[c] || st.timber[c]) continue; const [x, z] = E.xzOf(st, c); const r = E.M.rocks[E.cell(st, x, z).rock]; if (r && r.strength < 0.5) weakBare++; }
-  const base = E.M.products.silver.price * (st.scales.price || 1);
-  const trend = st.priceLog.length > 1 ? st.prices.silver - st.priceLog[st.priceLog.length - 2].silver : 0;
+  const main = st.fantasy ? 'moonsilver' : 'silver';
+  const base = E.M.products[main].price * (st.scales.price || 1);
+  const trend = st.priceLog.length > 1 ? st.prices[main] - st.priceLog[st.priceLog.length - 2][main] : 0;
   const items = [
-    ['treasury', T('g.treasury'), lire(st.treasury), st.treasury < 0 ? 'bad' : st.treasury < 60 ? 'warn' : ''],
-    ['purse', T('g.purse'), st.toggles.shares ? `${lire(st.purse)} · ${st.shares.mine}/${st.shares.total} ${T('g.trente')}` : lire(st.purse), st.purse < 30 ? 'warn' : ''],
-    ['silver', T('g.silver'), `${fmt(st.prices.silver, 1)} ${T('unit.per_mark')} ${trend > 0.01 ? '▲' : trend < -0.01 ? '▼' : '·'}`, st.prices.silver < base * 0.85 ? 'warn' : st.prices.silver > base * 1.1 ? 'good' : ''],
-    ['water', T('g.water'), st.toggles.water === false ? T('g.off') : flooded ? T('g.flooded', { n: flooded }) : T('g.dry'), flooded ? (flooded > 4 ? 'bad' : 'warn') : '', open ? 1 - flooded / open : 1],
+    ['treasury', TS('g.treasury'), lire(st.treasury), st.treasury < 0 ? 'bad' : st.treasury < 60 ? 'warn' : ''],
+    ['purse', T('g.purse'), st.toggles.shares ? `${lire(st.purse)} · ${st.shares.mine}/${st.shares.total} ${TS('g.trente')}` : lire(st.purse), st.purse < 30 ? 'warn' : ''],
+    ['silver', T(`product.${main}.name`), `${fmt(st.prices[main], 1)} ${TS('unit.per_mark')} ${trend > 0.01 ? '▲' : trend < -0.01 ? '▼' : '·'}`, st.prices[main] < base * 0.85 ? 'warn' : st.prices[main] > base * 1.1 ? 'good' : ''],
+    ['water', TS('g.water'), st.toggles.water === false ? T('g.off') : flooded ? T('g.flooded', { n: flooded }) : T('g.dry'), flooded ? (flooded > 4 ? 'bad' : 'warn') : '', open ? 1 - flooded / open : 1],
     ['air', T('g.air'), st.toggles.bad_air === false ? T('g.off') : `${Math.round(airMin * 100)}%`, airMin < 0.4 ? 'bad' : airMin < 0.7 ? 'warn' : '', airMin],
     ['timber', T('g.timber'), tim ? `${tim} · ${Math.round(timSum / tim)}%` : T('g.none'), weakBare > 3 && st.toggles.collapses !== false ? 'warn' : '', tim ? timSum / tim / 100 : 0],
     ['people', T('g.people'), `${st.roster.length} · ${T('g.morale')} ${Math.round(st.morale * 100)}%`, st.morale < 0.35 ? 'bad' : st.morale < 0.5 ? 'warn' : ''],
   ];
+  const S = E.M.scenarios[st.scenario];
+  if (S.awakening && st.toggles.awakening !== false) items.push(['awake', T('g.awake'), `${Math.round(st.awake)}/100`, st.awake > 70 ? 'bad' : st.awake > 40 ? 'warn' : '', 1 - st.awake / 100]);
+  if (st.fantasy && st.toggles.heat !== false) { let hm = 0; for (const p of st.plans) if (p.state === 'active' && p.i > 0) hm = Math.max(hm, st.heat[p.cells[p.i - 1]]); items.push(['heat', T('g.heat'), `${Math.round(hm * 100)}%`, hm > 0.5 ? 'bad' : hm > 0.3 ? 'warn' : '', 1 - hm]); }
   for (const [id, label, value, cls, bar] of items) {
     const d = el('div', `gauge ${cls}`); d.dataset.gauge = id;
     d.append(el('span', 'g-label', label), el('b', 'g-value', value));
     if (bar !== undefined) { const m = el('i', 'g-bar'); m.style.setProperty('--v', `${Math.max(0, Math.min(1, bar)) * 100}%`); d.append(m); }
-    d.title = T(`g.${id}_help`);
+    d.title = TS(`g.${id}_help`);
     g.append(d);
   }
-  $('date').textContent = `${dateOf(st.month)} · ${T('g.month_of', { n: st.month + 1, of: (E.M.scenarios[st.scenario].end - E.M.scenarios[st.scenario].start_year) * 12 })}`;
+  $('date').textContent = `${dateOf(st.month)} · ${TS('g.month_of', { n: st.month + 1, of: (E.M.scenarios[st.scenario].end - E.M.scenarios[st.scenario].start_year) * 12 })}`;
 }
 
 // The guide: the step the player is on, in words, and what to do next.
@@ -250,20 +263,22 @@ function guide() {
   const on = st.toggles.guide !== false;
   box.append(el('h3', '', T('guide.title', { n: k + 1, of: STEPS.length })));
   const ol = el('ol', 'steps');
-  STEPS.forEach(([sid], i) => { const li = el('li', i < k ? 'done' : i === k ? 'now' : '', T(`guide.${sid}.name`)); ol.append(li); });
+  STEPS.forEach(([sid], i) => { const li = el('li', i < k ? 'done' : i === k ? 'now' : '', TS(`guide.${sid}.name`)); ol.append(li); });
   box.append(ol);
-  box.append(el('p', 'now-text', T(`guide.${id}.text`)));
+  box.append(el('p', 'now-text', TS(`guide.${id}.text`)));
   // What stops the work now, plainly.
   const why = [];
-  for (const p of st.plans) if (p.state === 'active' && p.why) why.push(T(`why.${p.why}`, { kind: T(`working.${p.kind}.name`), id: p.id }));
+  for (const p of st.plans) if (p.state === 'active' && p.why) why.push(TS(`why.${p.why}`, { kind: T(`working.${p.kind}.name`), id: p.id }));
+  if (E0().M.scenarios[st.scenario].awakening && st.toggles.awakening !== false && st.awake > 40) why.push(T('why.awake', { n: Math.round(st.awake) }));
   if (st.haulLast?.limit) why.push(T(`why.haul_${st.haulLast.limit}`));
   if (!st.plans.some((p) => p.state === 'active') && f.planned) why.push(T('why.no_plans'));
   if (st.toggles.shares && st.purse < st.shares.price * 2) why.push(T('why.purse'));
   if (st.owed?.length) why.push(T('why.owed'));
   if (why.length) { const ul = el('ul', 'whys'); for (const w of why.slice(0, 4)) ul.append(el('li', '', w)); box.append(el('h4', '', T('guide.attention')), ul); }
   box.hidden = !on && !why.length;
-  $('guide-chip').textContent = `${T('guide.chip', { n: k + 1 })} ${T(`guide.${id}.name`)}`;
+  $('guide-chip').textContent = `${T('guide.chip', { n: k + 1 })} ${TS(`guide.${id}.name`)}`;
 }
+const E0 = () => app.E;
 function goals() {
   const st = app.st; const ul = $('goals'); ul.replaceChildren();
   const sc = app.E.score(st);
@@ -274,6 +289,9 @@ function goals() {
     else if (g.kind === 'years') prog = `${fmt(sc.years, 1)}/${g.target}`;
     else if (g.kind === 'no_deaths') prog = st.totals.deaths ? T('goal.failed') : `${fmt(st.month / 12, 1)}/${g.target}`;
     else if (g.kind === 'shares') prog = st.toggles.shares ? `${st.shares.mine}/${Math.ceil(st.shares.total * g.target)}` : T('g.off');
+    else if (g.kind === 'product') { const P = app.E.M.scenarios[st.scenario].goal.find((x) => x.id === g.id)?.product; prog = `${fmt(st.totals.produced[P] || 0, 0)}/${g.target}`; }
+    else if (g.kind === 'halls') prog = `${st.massif.olds.filter((o) => o.kind === 'hall' && o.cells.some(([x, z]) => st.open[x + st.g.nx * z])).length}/${g.target}`;
+    else if (g.kind === 'calm') prog = `${Math.round(st.awakeMax)}/${g.target}`;
     const li = el('li', g.met ? 'met' : '', `${g.met ? '✓ ' : ''}${T(`goal.${g.id}`)}`);
     li.append(el('small', '', prog));
     ul.append(li);
@@ -286,18 +304,22 @@ function log() {
 function labels() {
   const st = app.st; const E = app.E; const list = [];
   const nx = st.g.nx;
-  if (st.toggles.water !== false) { let x = nx - 4; while (x > 0 && E.tableAt(st, x) > E.topAt(st, x) - 1) x--; list.push({ key: 'table', text: T('label.table'), x, z: E.tableAt(st, x) + 0.3, cls: 'water' }); }
+  if (st.toggles.water !== false) { let x = nx - 4; while (x > 0 && E.tableAt(st, x) > E.topAt(st, x) - 1) x--; list.push({ key: 'table', text: TS('label.table'), x, z: E.tableAt(st, x) + 0.3, cls: 'water' }); }
   for (const cl of E.claims(st)) list.push({ key: `claim-${cl.name}`, text: T('label.claim', { name: cl.name }), x: Math.max(1, Math.min(nx - 2, Math.round((cl.from + cl.to) / 2))), z: E.topAt(st, Math.max(0, Math.min(nx - 1, cl.from))) + 1.5, cls: 'claim' });
   for (const p of st.plans) if (p.state === 'active') { const c = p.cells[Math.min(p.i, p.cells.length - 1)]; list.push({ key: `plan-${p.id}`, text: `${T(`working.${p.kind}.name`)} ${p.id}${p.why ? ' · ' + T(`whyshort.${p.why}`) : ''}`, x: c % nx, z: Math.floor(c / nx) + 1.1, cls: p.why ? 'stopped' : 'plan' }); }
-  for (const x of st.flags.surveySigns || []) list.push({ key: `sign-${x}`, text: T('label.sign'), x, z: E.topAt(st, x) + 2.2, cls: 'sign' });
+  // A few of the survey's flags named, so the reader knows what the flags are.
+  (st.flags.surveySigns || []).forEach((x, k) => { if (k % 4 === 0) list.push({ key: `sign-${x}`, text: T('label.sign'), x, z: E.topAt(st, x) + 2.2, cls: 'sign' }); });
   // The outcrops (ore seen at the surface) and the old pits' mouths, named once each.
   let lastOut = -9;
-  for (let x = 1; x < nx - 1; x++) { const z = E.topAt(st, x) - 1; const c = x + nx * z; if (st.known[c] && E.cell(st, x, z).ore && !st.open[c] && x - lastOut > 4) { list.push({ key: `out-${x}`, text: T('label2.outcrop'), x, z: z + 3.2, cls: 'sign' }); lastOut = x; } }
+  for (let x = 1; x < nx - 1; x++) { const z = E.topAt(st, x) - 1; const c = x + nx * z; if (st.known[c] && E.cell(st, x, z).ore && !st.open[c] && x - lastOut > 4) { list.push({ key: `out-${x}`, text: TS('label2.outcrop'), x, z: z + 3.2, cls: 'sign' }); lastOut = x; } }
   for (const o of st.massif.olds) if (o.seen) { const [x, z] = o.cells[0]; list.push({ key: `old-${o.id}`, text: T('label2.old'), x, z: z + 4.3, cls: 'claim' }); }
   app.mv.placeLabels(list);
 }
 function renderAll() {
   if (!app.st) return;
+  document.querySelector('.aim p').textContent = TS('ui.aim');
+  // The side panel starts below the gauges, however many rows they take.
+  const tb = $('topbar').getBoundingClientRect(); if (tb.height) $('side').style.top = `${tb.bottom + 6}px`;
   gauges(); guide(); goals(); log();
   app.mv?.refresh();
   labels();
@@ -398,29 +420,30 @@ function cellCard(c) {
   }
   const rd = M.rocks[cr.rock];
   if (rd && st.known[c]) add(T('cell.ground'), T('cell.ground_v', { hard: fmt(rd.hardness, 1), stand: T(rd.strength < 0.4 ? 'cell.weak' : rd.strength < 0.7 ? 'cell.fair' : 'cell.sound'), wet: T(rd.permeability > 0.5 ? 'cell.wet' : rd.permeability > 0.2 ? 'cell.damp' : 'cell.tight') }));
-  if (z < E.tableAt(st, x)) add(T('cell.table'), T('cell.below_table', { m: fmt((E.tableAt(st, x) - z) * M.game.voxel, 0) }));
+  if (z < E.tableAt(st, x)) add(TS('cell.table'), TS('cell.below_table', { m: fmt((E.tableAt(st, x) - z) * M.game.voxel, 0) }));
   if (st.open[c]) {
     add(T('cell.working'), T(`working.${E.KIND_OF[st.kind[c]]}.name`));
-    add(T('g.water'), `${Math.round(st.water[c] * 100)}%`);
+    add(TS('g.water'), `${Math.round(st.water[c] * 100)}%`);
+    if (st.fantasy && st.heat[c] > 0.05) add(T('g.heat'), `${Math.round(st.heat[c] * 100)}%`);
     add(T('g.air'), `${Math.round(st.air[c] * 100)}%`);
-    add(T('g.timber'), st.timber[c] ? `${st.timber[c]}%` : T('g.none'));
+    add(TS('g.timber'), st.timber[c] ? `${st.timber[c]}%` : T('g.none'));
     const ms = st.machines.filter((m) => m.cell === c);
     if (ms.length) add(T('cell.machines'), ms.map((m) => T(`machine.${m.type}.name`)).join(', '));
   }
   card.append(dl);
   const acts = el('div', 'card-acts');
-  if (st.known[c] && st.known[c] < 2 && cr.rock) acts.append(button(T('act.assay', { cost: fmt(M.economy.prospect.assay) }), '', () => { act({ t: 'prospect', kind: 'assay', x, z }); cellCard(c); }));
-  if (z >= E.topAt(st, x) - 1 && !st.open[c]) acts.append(button(T('act.pit', { cost: fmt(M.economy.prospect.pit) }), '', () => { const r = act({ t: 'prospect', kind: 'pit', x }); if (r.ok) toast(T('ok.pit', { n: r.found })); cellCard(c); }));
-  if (st.open[c] && st.timber[c] < 60 && E.KIND_OF[st.kind[c]] !== 'old') acts.append(button(T('act.timber', { cost: fmt(M.economy.timber_cost) }), '', () => { act({ t: 'timber', cells: [c] }); cellCard(c); }));
+  if (st.known[c] && st.known[c] < 2 && cr.rock) acts.append(button(T('act.assay', { cost: fmt(E.economy(st).prospect.assay) }), '', () => { act({ t: 'prospect', kind: 'assay', x, z }); cellCard(c); }));
+  if (z >= E.topAt(st, x) - 1 && !st.open[c]) acts.append(button(T('act.pit', { cost: fmt(E.economy(st).prospect.pit) }), '', () => { const r = act({ t: 'prospect', kind: 'pit', x }); if (r.ok) toast(T('ok.pit', { n: r.found })); cellCard(c); }));
+  if (st.open[c] && st.timber[c] < 60 && E.KIND_OF[st.kind[c]] !== 'old') acts.append(button(TS('act.timber', { cost: fmt(E.economy(st).timber_cost) }), '', () => { act({ t: 'timber', cells: [c] }); cellCard(c); }));
   if (st.open[c]) {
     for (const [id, d] of Object.entries(M.machines)) {
-      if (d.fantasy === true && !st.toggles.fantasy) continue;
+      if (!E.offered(st, 'machines', id)) continue;
       if (d.toggle && st.toggles[d.toggle] === false) continue;
       if (E.placeProblem(st, id, c)) continue;
       acts.append(button(T('act.machine', { name: T(`machine.${id}.name`), cost: fmt(d.cost) }), 'ghost', () => { const r = act({ t: 'machine', type: id, cell: c }); if (r.ok) toast(T('ok.machine', { name: T(`machine.${id}.name`) })); cellCard(c); }));
     }
     for (const m of st.machines.filter((q) => q.cell === c)) acts.append(button(T('act.unmachine', { name: T(`machine.${m.type}.name`) }), 'ghost', () => { act({ t: 'unmachine', n: m.n }); cellCard(c); }));
-    if (st.toggles.fantasy && st.massif.creature[x + st.massif.nx * (st.Y + st.massif.ny * z)] && !st.warded[c]) acts.append(button(T('act.ward', { cost: fmt(M.economy.ward) }), 'primary', () => { act({ t: 'ward', cell: c }); cellCard(c); }));
+    if ((st.toggles.fantasy || st.fantasy) && st.massif.creature[x + st.massif.nx * (st.Y + st.massif.ny * z)] && !st.warded[c]) acts.append(button(T('act.ward', { cost: fmt(E.economy(st).ward) }), 'primary', () => { act({ t: 'ward', cell: c }); cellCard(c); }));
   }
   if (acts.children.length) card.append(acts);
   card.hidden = false;
@@ -428,15 +451,19 @@ function cellCard(c) {
 
 // Prospecting.
 function prospectPanel() {
-  const st = app.st; const P = app.E.M.economy.prospect;
+  const st = app.st; const P = app.E.economy(st).prospect;
   const b = el('div', 'panel');
-  b.append(el('p', '', T('prospect.intro')));
+  b.append(el('p', '', TS('prospect.intro')));
   const row = (title, text, label, on, done) => { const d = el('div', 'option'); d.append(el('h4', '', title), el('p', '', text)); const bt = button(label, 'primary', on); bt.disabled = !!done; d.append(bt); b.append(d); };
-  row(T('prospect.survey.name'), T('prospect.survey.text'), T('act.do', { cost: fmt(P.survey) }), () => { const r = act({ t: 'prospect', kind: 'survey' }); if (r.ok) { closeAll(); toast(T('ok.survey', { n: r.signs.length })); } }, st.flags.survey);
-  row(T('prospect.dowse.name'), T('prospect.dowse.text'), T('act.do', { cost: fmt(P.dowse) }), () => { const r = act({ t: 'prospect', kind: 'dowse' }); if (r.ok) { closeAll(); toast(T('ok.dowse', { n: r.signs.length })); app.ach?.unlockOnce('DOWSER'); } }, st.flags.dowse);
-  row(T('prospect.pit.name'), T('prospect.pit.text'), T('act.choose_place', { cost: fmt(P.pit) }), () => { closeAll(); setMode('prospect', { pick: { kind: 'pit' } }); hint(T('hint.pit')); });
-  row(T('prospect.assay.name'), T('prospect.assay.text'), T('act.choose_place', { cost: fmt(P.assay) }), () => { closeAll(); setMode('prospect', { pick: { kind: 'assay' } }); hint(T('hint.assay')); });
-  b.append(woodcut('dowsing'));
+  const kinds = app.E.M.scenarios[st.scenario].prospect || ['survey', 'dowse', 'pit', 'assay'];
+  for (const k of kinds) {
+    if (k === 'survey') row(TS('prospect.survey.name'), TS('prospect.survey.text'), T('act.do', { cost: fmt(P.survey) }), () => { const r = act({ t: 'prospect', kind: 'survey' }); if (r.ok) { closeAll(); toast(T('ok.survey', { n: r.signs.length })); } }, st.flags.survey);
+    if (k === 'dowse') row(T('prospect.dowse.name'), T('prospect.dowse.text'), T('act.do', { cost: fmt(P.dowse) }), () => { const r = act({ t: 'prospect', kind: 'dowse' }); if (r.ok) { closeAll(); toast(T('ok.dowse', { n: r.signs.length })); app.ach?.unlockOnce('DOWSER'); } }, st.flags.dowse);
+    if (k === 'lantern') row(T('prospect.lantern.name'), T('prospect.lantern.text'), T('act.do', { cost: fmt(P.lantern) }), () => { const r = act({ t: 'prospect', kind: 'lantern' }); if (r.ok) { closeAll(); toast(T('ok.lantern', { n: r.found })); } }, !st.totals.cellsDug);
+    if (k === 'pit') row(T('prospect.pit.name'), T('prospect.pit.text'), T('act.choose_place', { cost: fmt(P.pit) }), () => { closeAll(); setMode('prospect', { pick: { kind: 'pit' } }); hint(T('hint.pit')); });
+    if (k === 'assay') row(TS('prospect.assay.name'), TS('prospect.assay.text'), T('act.choose_place', { cost: fmt(P.assay) }), () => { closeAll(); setMode('prospect', { pick: { kind: 'assay' } }); hint(T('hint.assay')); });
+  }
+  if (!st.fantasy) b.append(woodcut('dowsing'));
   sheet({ title: T('tool.prospect'), body: b, onClose: () => { if (!app.pick) setMode('look'); } });
 }
 
@@ -458,7 +485,7 @@ function digPanel() {
   b.append(el('h4', '', T('dig.plans', { n: plans.length })));
   if (!plans.length) b.append(el('p', 'muted', T('dig.none')));
   for (const p of plans) b.append(planRow(p));
-  b.append(el('p', 'muted', T('dig.miners', { n: st.staff.miner || 0, want: plans.reduce((s, p) => s + p.crew, 0) })));
+  b.append(el('p', 'muted', T('dig.miners', { n: app.E.staffOf(st, 'dig'), want: plans.reduce((s, p) => s + p.crew, 0) })));
   sheet({ title: T('tool.dig'), body: b, onClose: () => { if (!app.pick) setMode('look'); } });
 }
 function planRow(p) {
@@ -470,7 +497,7 @@ function planRow(p) {
   const crew = el('span', 'stepper');
   crew.append(button('−', 'small', () => { act({ t: 'crew', plan: p.id, n: p.crew - 1 }); refreshPanel(); }), el('span', '', T('dig.crew', { n: p.crew })), button('+', 'small', () => { act({ t: 'crew', plan: p.id, n: p.crew + 1 }); refreshPanel(); }));
   d.append(crew);
-  const tl = el('label', 'check'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = p.timber; cb.onchange = () => act({ t: 'autotimber', plan: p.id, on: cb.checked }); tl.append(cb, el('span', '', T('dig.timber'))); d.append(tl);
+  const tl = el('label', 'check'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = p.timber; cb.onchange = () => act({ t: 'autotimber', plan: p.id, on: cb.checked }); tl.append(cb, el('span', '', TS('dig.timber'))); d.append(tl);
   const fl = el('label', 'check'); const fb = el('input'); fb.type = 'checkbox'; fb.checked = !!p.fire; fb.onchange = () => act({ t: 'fire', plan: p.id, on: fb.checked }); fl.append(fb, el('span', '', T('dig.fire'))); d.append(fl);
   d.append(button(T('dig.cancel'), 'ghost small', () => { act({ t: 'cancel', plan: p.id }); refreshPanel(); }));
   return d;
@@ -486,9 +513,9 @@ function planSheet(kind, from, to, cells) {
   const st2 = el('div', 'stepper'); const cv = el('span');
   st2.append(button('−', 'small', () => { crew = Math.max(1, crew - 1); upd(); }), cv, button('+', 'small', () => { crew = Math.min(12, crew + 1); upd(); }));
   b.append(st2);
-  const tl = el('label', 'check'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = true; cb.onchange = () => { timber = cb.checked; upd(); }; tl.append(cb, el('span', '', T('plan.timber'))); b.append(tl);
+  const tl = el('label', 'check'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = true; cb.onchange = () => { timber = cb.checked; upd(); }; tl.append(cb, el('span', '', TS('plan.timber'))); b.append(tl);
   const fl = el('label', 'check'); const fb = el('input'); fb.type = 'checkbox'; fb.onchange = () => { fire = fb.checked; }; fl.append(fb, el('span', '', T(E.rule(st, 'fire_setting') ? 'plan.fire_code' : 'plan.fire'))); b.append(fl);
-  if ((st.staff.miner || 0) < crew + st.plans.filter((p) => p.state === 'active').reduce((s, p) => s + p.crew, 0)) b.append(el('p', 'warnline', T('plan.few_miners')));
+  if (E.staffOf(st, 'dig') < crew + st.plans.filter((p) => p.state === 'active').reduce((s, p) => s + p.crew, 0)) b.append(el('p', 'warnline', T('plan.few_miners')));
   upd();
   const close = sheet({
     title: T('plan.title', { kind: T(`working.${kind}.name`) }), body: b, cls: 'side-sheet',
@@ -501,14 +528,14 @@ function planSheet(kind, from, to, cells) {
 function machinePanel() {
   const st = app.st; const M = app.E.M;
   const b = el('div', 'panel');
-  b.append(el('p', '', T('machines.intro')));
+  b.append(el('p', '', TS('machines.intro')));
   for (const [id, d] of Object.entries(M.machines)) {
-    if (d.fantasy === true && !st.toggles.fantasy) continue;
+    if (!app.E.offered(st, 'machines', id)) continue;
     const off = d.toggle && st.toggles[d.toggle] === false;
     const o = el('div', `option${off ? ' off' : ''}`);
-    const h = el('h4', '', T(`machine.${id}.name`)); h.append(el('small', `era e${d.era}`, T(d.era === 1310 ? 'machines.era_1310' : 'machines.era_1556')));
+    const h = el('h4', '', T(`machine.${id}.name`)); h.append(el('small', `era e${d.era}`, T(d.era === 1310 ? 'machines.era_1310' : d.era === 'fantasy' ? 'machines.era_fantasy' : 'machines.era_1556')));
     o.append(h, el('p', '', T(`machine.${id}.text`)));
-    const nums = d.kind === 'winder' ? T('machines.winder_nums', { cap: d.capacity, depth: d.depth }) : d.kind === 'pump' ? T('machines.pump_nums', { rate: d.rate, lift: d.lift }) : T('machines.fan_nums', { reach: d.reach });
+    const nums = d.kind === 'winder' ? T('machines.winder_nums', { cap: d.capacity, depth: d.depth }) : d.kind === 'pump' ? T('machines.pump_nums', { rate: d.rate, lift: d.lift }) : d.kind === 'cooler' ? T('machines.cooler_nums', { reach: d.reach }) : T('machines.fan_nums', { reach: d.reach });
     o.append(el('p', 'nums', `${nums} · ${T('machines.cost', { cost: d.cost, staff: d.staff, horses: d.horses, upkeep: d.upkeep })} · ${T(`machines.at_${d.at}`)}`));
     const bt = button(T('machines.place'), 'primary', () => { closeAll(); setMode('machine', { pick: { type: id } }); hint(T('hint.machine', { name: T(`machine.${id}.name`), at: T(`machines.at_${d.at}`) })); });
     bt.disabled = off; o.append(bt);
@@ -525,8 +552,9 @@ function machinePanel() {
 function peoplePanel() {
   const st = app.st; const M = app.E.M;
   const b = el('div', 'panel');
-  b.append(el('p', '', T('people.intro')));
+  b.append(el('p', '', TS('people.intro')));
   for (const [id, d] of Object.entries(M.roles)) {
+    if (!app.E.offered(st, 'roles', id)) continue;
     const r = el('div', 'role-row');
     r.append(el('b', '', T(`role.${id}.name`)), el('span', '', T('people.wage', { w: fmt(d.wage * st.pay), n: st.staff[id] || 0 })));
     const s = el('span', 'stepper');
@@ -534,11 +562,11 @@ function peoplePanel() {
     r.append(s, el('small', 'muted', T(`role.${id}.text`)));
     b.append(r);
   }
-  const hr = el('div', 'role-row'); hr.append(el('b', '', T('people.horses')), el('span', '', T('people.horse_cost', { cost: M.economy.horse, fodder: M.economy.fodder })));
-  const hs = el('span', 'stepper'); hs.append(button('−', 'small', () => { act({ t: 'horses', n: st.horses - 1 }); refreshPanel(); }), el('span', '', String(st.horses)), button('+', 'small', () => { act({ t: 'horses', n: st.horses + 1 }); refreshPanel(); })); hr.append(hs); b.append(hr);
+  if (!st.fantasy) { const hr = el('div', 'role-row'); hr.append(el('b', '', T('people.horses')), el('span', '', T('people.horse_cost', { cost: M.economy.horse, fodder: M.economy.fodder })));
+  const hs = el('span', 'stepper'); hs.append(button('−', 'small', () => { act({ t: 'horses', n: st.horses - 1 }); refreshPanel(); }), el('span', '', String(st.horses)), button('+', 'small', () => { act({ t: 'horses', n: st.horses + 1 }); refreshPanel(); })); hr.append(hs); b.append(hr); }
   const choice = (title, cur, opts, cmd) => { const d = el('div', 'choice'); d.append(el('h4', '', title)); for (const [v, label] of opts) { const bt = button(label, v === cur ? 'on' : '', () => { act(cmd(v)); refreshPanel(); }); d.append(bt); } b.append(d); };
   choice(T('people.pay'), st.pay, [[0.8, T('people.pay_low')], [1, T('people.pay_std')], [1.25, T('people.pay_high')]], (v) => ({ t: 'pay', level: v }));
-  choice(T('people.food'), st.food, [[0, T('people.food_0')], [1, T('people.food_1')], [2, T('people.food_2')]], (v) => ({ t: 'food', level: v }));
+  choice(T('people.food'), st.food, [[0, T('people.food_0')], [1, T('people.food_1')], [2, TS('people.food_2')]], (v) => ({ t: 'food', level: v }));
   choice(T('people.shifts'), st.shifts, [[1, T('people.shift_1')], [2, T('people.shift_2')]], (v) => ({ t: 'shifts', n: v }));
   if (app.E.rule(st, 'two_shifts')) b.append(el('p', 'muted', T('people.shifts_code')));
   b.append(el('p', '', T('people.morale', { m: Math.round(st.morale * 100) })));
@@ -564,9 +592,9 @@ function sparkline(series, w = 220, h = 40) {
 function worksPanel() {
   const st = app.st; const M = app.E.M;
   const b = el('div', 'panel');
-  b.append(el('p', '', T('works.intro')));
+  b.append(el('p', '', TS('works.intro')));
   for (const [id, d] of Object.entries(M.buildings)) {
-    if (d.fantasy === true && !st.toggles.fantasy) continue;
+    if (!app.E.offered(st, 'buildings', id)) continue;
     if (id === 'house' && !(st.toggles.shares && app.E.rule(st, 'pit_house') && (st.flags.houseOrdered || st.buildings.house))) continue;
     const o = el('div', 'option');
     o.append(el('h4', '', T(`building.${id}.name`)), el('p', '', T(`building.${id}.text`)));
@@ -581,7 +609,7 @@ function worksPanel() {
   if (s.surface.t > 0.5) b.append(button(T('works.sell_ore'), 'ghost', () => { act({ t: 'sell', product: 'ore' }); refreshPanel(); }));
   b.append(el('h4', '', T('works.market')));
   for (const [p, d] of Object.entries(M.products)) {
-    if (d.fantasy === true && !st.toggles.fantasy) continue;
+    if (!app.E.offered(st, 'products', p)) continue;
     const r = el('div', 'market-row');
     const series = st.priceLog.slice(-36).map((x) => x[p]);
     r.append(el('b', '', T(`product.${p}.name`)), el('span', '', T('works.price', { p: fmt(st.prices[p], 2), unit: T(`product.${p}.unit`), have: fmt(st.stock.products[p], 1) })), sparkline(series));
@@ -590,8 +618,13 @@ function worksPanel() {
     b.append(r);
   }
   const al = el('label', 'check'); const ab = el('input'); ab.type = 'checkbox'; ab.checked = !!st.flags.autosell; ab.onchange = () => act({ t: 'autosell', on: ab.checked }); al.append(ab, el('span', '', T('works.autosell'))); b.append(al);
-  b.append(el('p', 'muted', T('works.units')));
-  b.append(woodcut('smelting'));
+  b.append(el('p', 'muted', TS('works.units')));
+  const A = app.E.M.scenarios[st.scenario].awakening;
+  if (A && st.toggles.awakening !== false) {
+    const o = el('div', 'option'); o.append(el('h4', '', T('works.offering')), el('p', '', T('works.offering_text', { n: A.offering, now: Math.round(st.awake) })));
+    o.append(button(T('works.offer', { cost: A.offering_cost }), 'primary', () => { act({ t: 'offering' }); refreshPanel(); })); b.append(o);
+  }
+  if (!st.fantasy) b.append(woodcut('smelting'));
   sheet({ title: T('tool.works'), body: b, onClose: () => setMode('look') });
 }
 
@@ -599,9 +632,9 @@ function worksPanel() {
 function sharesPanel() {
   const st = app.st; const E = app.E; const S = E.M.scenarios[st.scenario].shares;
   const b = el('div', 'panel');
-  b.append(el('p', '', T('shares.intro', { total: st.shares.total })));
-  b.append(el('p', 'big', T('shares.mine', { n: st.shares.mine, total: st.shares.total, purse: fmt(st.purse) })));
-  b.append(el('p', '', T('shares.how', { period: S.period, reserve: S.reserve, days: E.rule(st, 'call_deadline')?.days ?? 8 })));
+  b.append(el('p', '', TS('shares.intro', { total: st.shares.total })));
+  b.append(el('p', 'big', TS('shares.mine', { n: st.shares.mine, total: st.shares.total, purse: fmt(st.purse) })));
+  b.append(el('p', '', TS('shares.how', { period: S.period, reserve: S.reserve, days: E.rule(st, 'call_deadline')?.days ?? 8 })));
   const tb = el('table', 'partners'); const hd = el('tr'); for (const k of ['shares.name', 'shares.held', 'shares.trust']) hd.append(el('th', '', T(k))); tb.append(hd);
   tb.append((() => { const r = el('tr', 'me'); r.append(el('td', '', T('shares.you')), el('td', '', String(st.shares.mine)), el('td', '', '—')); return r; })());
   for (const p of st.shares.partners) { const r = el('tr', p.shares ? '' : 'gone'); r.append(el('td', '', p.name), el('td', '', String(p.shares)), el('td', '', p.shares ? `${Math.round(p.reliability * 100)}%` : T('shares.forfeited'))); tb.append(r); }
@@ -613,7 +646,7 @@ function sharesPanel() {
   }
   const calls = st.shares.calls.slice(-5).reverse();
   if (calls.length) { b.append(el('h4', '', T('shares.calls'))); for (const c of calls) b.append(el('p', '', T('shares.call_line', { date: dateOf(Math.max(0, c.m - 1)), per: c.per, failed: c.failed.map((f) => f.name).join(', ') || '—' }))); }
-  b.append(el('p', 'muted', T('shares.code')));
+  b.append(el('p', 'muted', TS('shares.code')));
   sheet({ title: T('tool.shares'), body: b, onClose: () => setMode('look') });
 }
 
@@ -621,7 +654,7 @@ function sharesPanel() {
 function bookPanel() {
   const st = app.st; const t = st.totals; const c = st.costLast || {};
   const b = el('div', 'panel');
-  b.append(el('p', 'muted', T('book.intro')));
+  b.append(el('p', 'muted', TS('book.intro')));
   const dl = el('dl', 'facts');
   const add = (k, v) => dl.append(el('dt', '', T(k)), el('dd', '', v));
   add('book.month', T('book.month_v', { wages: fmt(c.wages), food: fmt(c.food), fodder: fmt(c.fodder), upkeep: fmt(c.upkeep), charcoal: fmt(st.smeltLast?.charcoal || 0) }));
@@ -648,6 +681,7 @@ function woodcut(id, small = false) {
 }
 function codexPanel() {
   const b = el('div', 'panel codex');
+  if (app.st?.fantasy) b.append(el('p', 'fantasy-badge', T('codex.fantasy_note')));
   b.append(el('p', '', T('codex.intro')));
   const grid = el('div', 'codex-grid');
   for (const e of CODEX) { const c = button('', 'codex-card', () => openCodexEntry(e.id)); c.dataset.codex = e.id; const img = el('img'); img.src = `codex/${e.file}`; img.alt = ''; img.loading = 'lazy'; c.append(img, el('span', '', T(`codex.${e.id}.title`))); grid.append(c); }
@@ -702,13 +736,15 @@ function toggleRun() {
 function showReport() {
   const st = app.st; const E = app.E; const sc = E.score(st);
   const b = $('report-body'); b.replaceChildren();
-  b.append(el('p', 'kicker', T('scenario.massa.name')));
+  b.append(el('p', 'kicker', T(`scenario.${st.scenario}.name`)));
   b.append(el('h1', '', T(`report.end.${st.ended?.why || 'closed'}`)));
   b.append(el('p', 'lede', T('report.lede', { from: dateOf(0), to: dateOf(Math.max(0, st.month - 1)), years: fmt(st.month / 12, 1) })));
   const dl = el('dl', 'facts big');
   const add = (k, v) => dl.append(el('dt', '', T(k)), el('dd', '', v));
-  add('report.silver', `${fmt(sc.silver, 1)} ${T('product.silver.unit')}`);
-  add('report.products', Object.entries(sc.products).filter(([p, v]) => p !== 'silver' && v > 0).map(([p, v]) => `${T(`product.${p}.name`)} ${fmt(v, 1)} ${T(`product.${p}.unit`)}`).join(' · ') || '—');
+  const mainP = st.fantasy ? 'moonsilver' : 'silver';
+  add(st.fantasy ? 'report.moonsilver' : 'report.silver', `${fmt(sc.products[mainP] || 0, 1)} ${T(`product.${mainP}.unit`)}`);
+  if (st.fantasy) add('report.awake', `${Math.round(st.awakeMax)}/100`);
+  add('report.products', Object.entries(sc.products).filter(([p, v]) => p !== mainP && v > 0).map(([p, v]) => `${T(`product.${p}.name`)} ${fmt(v, 1)} ${T(`product.${p}.unit`)}`).join(' · ') || '—');
   add('report.profit', lire(sc.profit));
   add('report.years', fmt(sc.years, 1));
   add('report.deaths', String(sc.deaths)); add('report.injuries', String(sc.injuries));
@@ -719,7 +755,7 @@ function showReport() {
   b.append(el('h3', '', T('report.memorial')));
   if (st.memorial.length) for (const m of st.memorial) b.append(el('p', 'memorial-line', T('people.memorial_line', { name: m.name, role: T(`role.${m.role}.name`), date: dateOf(Math.max(0, m.month - 1)), cause: T(`cause.${m.cause}`) })));
   else b.append(el('p', '', T(st.toggles.deaths === false ? 'report.deaths_off' : 'report.no_deaths')));
-  b.append(el('p', 'muted', T('report.cost_note')));
+  b.append(el('p', 'muted', TS('report.cost_note')));
   const acts = el('div', 'report-acts');
   acts.append(button(T('report.new'), 'primary', () => { app.link = null; $('seed').value = ''; renderSetup(); }), button(T('report.title'), '', () => renderTitle()), button(T('tool.codex'), 'ghost', () => codexPanel()));
   const back = st.meta?.back ? L.safeBack(st.meta.back) : '';
@@ -747,7 +783,7 @@ function menu() {
 }
 function help() {
   const b = el('div', 'panel');
-  for (const k of ['help.p1', 'help.p2', 'help.p3', 'help.p4', 'help.p5']) b.append(el('p', '', T(k)));
+  for (const k of ['help.p1', 'help.p2', 'help.p3', 'help.p4', 'help.p5']) b.append(el('p', '', TS(k)));
   sheet({ title: T('ui.help'), body: b });
 }
 function cycleLang() { setLang(LANGS[(LANGS.indexOf(app.lang) + 1) % LANGS.length]); if (app.st && !$('mine').hidden) { renderTools(); renderAll(); } else if (!$('setup').hidden) renderSetup(); else if (!$('title').hidden) renderTitle(); }
@@ -757,7 +793,7 @@ function cycleLang() { setLang(LANGS[(LANGS.indexOf(app.lang) + 1) % LANGS.lengt
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
-  if (a === 'new') { app.link = null; $('seed').value = ''; renderSetup(); }
+  if (a === 'new') { app.link = null; $('seed').value = ''; setupScenario = b.dataset.scenario || 'massa'; setupPreset = DEFAULT_PRESET[setupScenario]; setupToggles = {}; renderSetup(); }
   else if (a === 'resume') { const s = ownSave(); if (s && !app.E.canLoad(s)) enterMine(app.E.load(s)); }
   else if (a === 'codex') codexPanel();
   else if (a === 'achievements') window.openachievements?.showList?.() ?? window.OpenAchievements?.showList?.() ?? toast(T('ui.no_achievements'));

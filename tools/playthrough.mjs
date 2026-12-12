@@ -8,6 +8,7 @@
 // an ad blocker's generic rules would hide. (After Plenipotentiaries' and Not As Advertised's.)
 // Run in the Playwright image, with the game served at URL:
 //   node tools/playthrough.mjs <phone|desktop> [it|en|de] [outdir] [preset] [link query]
+// (a fantasy preset, wanderer, delver or deepking, plays the Hollow Mountain)
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync } from 'node:fs';
 
@@ -67,7 +68,8 @@ const tapCell = async (x, z) => { const s = await p.evaluate(([x, z]) => window.
 const tool = async (id) => { const b = await p.$(`[data-tool="${id}"]`); await b.scrollIntoViewIfNeeded(); await b.click(); await p.waitForTimeout(200); };
 const state = () => p.evaluate(() => { const a = window.__argentiera; const st = a.st; let flooded = 0; for (let c = 0; c < st.open.length; c++) if (st.open[c] && st.water[c] > 0.5) flooded++; return { month: st.month, ended: st.ended, flooded, pumps: st.machines.filter((m) => a.E.M.machines[m.type].kind === 'pump').length, timber: st.timber.some((t) => t > 0), shares: st.toggles.shares, silver: st.totals.produced.silver }; });
 
-if (!link) { await shot('title'); await p.click('[data-act="new"]'); }
+const FANTASY = ['wanderer', 'delver', 'deepking'].includes(preset);
+if (!link) { await shot('title'); await p.click(`[data-act="new"][data-scenario="${FANTASY ? 'kingdom' : 'massa'}"]`); }
 await p.click(`[data-preset="${preset}"]`);
 await shot('setup');
 await p.click('[data-act="start"]');
@@ -122,11 +124,15 @@ await closeVeils('people');
 // 5. Run on to the end, the bot choosing, the page showing; screenshots of what happens.
 await p.evaluate(async () => { const { makeBot } = await import('./js/bot.js'); const a = window.__argentiera; a.bot = makeBot(a.E, a.st); a.bot.S.phase = 1; a.bot.S.x0 = 0; });
 const seen = new Set();
+const BATCH = Number(process.env.BATCH || 5);
 for (let guard = 0; guard < 420; guard++) {
   const s = await state();
   if (s.ended) break;
-  await p.evaluate(() => { const a = window.__argentiera; a.bot.turn(); a.refresh(); });
+  // The bot's orders for a few months (software WebGL is slow: the page is redrawn once a batch),
+  // then the month button, as a person presses it, which shows the news of the batch.
+  await p.evaluate((k) => { const a = window.__argentiera; for (let j = 0; j < k && !a.st.ended; j++) { a.bot.turn(); a.E.act(a.st, { t: 'month' }); } if (!a.st.ended) a.bot.turn(); }, BATCH);
   if (await p.$('.veil')) await closeVeils(`month ${s.month}`);
+  if ((await state()).ended) { await p.evaluate(() => window.__argentiera.refresh()); break; }
   await p.click('#btn-month');
   await p.waitForTimeout(phone ? 40 : 25);
   if (await p.$('.veil')) {
@@ -140,9 +146,9 @@ for (let guard = 0; guard < 420; guard++) {
   if (t.flooded >= 2 && !seen.has('flood')) { seen.add('flood'); await tool('focus'); await shot('flooded'); }
   if (t.pumps >= 1 && t.flooded < 2 && !seen.has('pumps') && t.month > 10) { seen.add('pumps'); await tool('focus'); await shot('water-pumps'); }
   if (t.timber && !seen.has('timber') && t.month > 18) { seen.add('timber'); await tool('focus'); await shot('timbering'); }
-  if (t.month === 60 && !seen.has('y5')) { seen.add('y5'); await tool('home'); await shot('year-5'); await tool('book'); await shot('book'); await closeVeils('book'); await tool('machines'); await shot('machines'); await closeVeils('machines'); }
-  if (t.shares && t.month === 36 && !seen.has('shares')) { seen.add('shares'); await tool('shares'); await shot('shares'); await closeVeils('shares'); }
-  if (t.month === 24 && !seen.has('market')) { seen.add('market'); await tool('works'); await shot('market'); await closeVeils('market'); }
+  if (t.month >= 60 && !seen.has('y5')) { seen.add('y5'); await tool('home'); await shot('year-5'); await tool('book'); await shot('book'); await closeVeils('book'); await tool('machines'); await shot('machines'); await closeVeils('machines'); }
+  if (t.shares && t.month >= 36 && !seen.has('shares')) { seen.add('shares'); await tool('shares'); await shot('shares'); await closeVeils('shares'); }
+  if (t.month >= 24 && !seen.has('market')) { seen.add('market'); await tool('works'); await shot('market'); await closeVeils('market'); }
 }
 // The codex, with a woodcut.
 if (await p.$('#mine:not([hidden])')) { await tool('codex'); await shot('codex'); const card = await p.$('.codex-card'); if (card) { await card.click(); await shot('codex-woodcut'); } await closeVeils('codex'); }

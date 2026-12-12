@@ -34,7 +34,8 @@
         <p class="tagline" data-t="ui.tagline"></p>
       </div>
       <div class="menu">
-        <button id="btn-new" class="primary big" data-act="new" data-t="ui.new"></button>
+        <button id="btn-new" class="primary big mode-button" data-act="new" data-scenario="massa"><b data-t="ui.new_history"></b><small data-t="ui.new_history_sub"></small></button>
+        <button id="btn-new-fantasy" class="big mode-button fantasy" data-act="new" data-scenario="kingdom"><b data-t="ui.new_fantasy"></b><small data-t="ui.new_fantasy_sub"></small></button>
         <button id="btn-resume" data-act="resume" data-t="ui.resume" hidden></button>
         <div id="linked" class="linked" hidden><h3 data-t="ui.linked_mines"></h3><div id="linked-list" class="linked-list"></div></div>
         <button data-act="codex" data-t="ui.codex"></button>
@@ -53,8 +54,9 @@
     <header class="bar"><button class="ghost" data-act="title" data-t="ui.back"></button><h2 data-t="ui.setup_title"></h2></header>
     <div class="setup-body">
       <article class="scenario-card">
-        <img src="codex/book6-windlass.jpg" alt="" class="scenario-img">
-        <div><h3 data-t="scenario.massa.name"></h3><p class="dates" data-t="scenario.massa.dates"></p><p data-t="scenario.massa.intro"></p><p id="link-note" class="note" hidden></p></div>
+        <img src="codex/book6-windlass.jpg" alt="" class="scenario-img" id="scenario-img">
+        <div class="scenario-badge" id="scenario-badge" hidden><span data-t="ui.fantasy_badge_short"></span></div>
+        <div><h3 id="scenario-name"></h3><p class="dates" id="scenario-dates"></p><p id="scenario-intro"></p><p id="link-note" class="note" hidden></p></div>
       </article>
       <h3 class="sub" data-t="ui.choose_preset"></h3>
       <div id="presets" class="presets"></div>

@@ -14,17 +14,18 @@ test('the OpenDorf link', () => {
   assert.equal(l.back, 'https://ingmmo.com/opendorf/?seed=realm1');
   const o = L.mineOptions(l);
   assert.equal(o.seed, 'opendorf:realm1--3-4'); assert.deepEqual(o.opts, { mountains: 4, peaks: 2 }); assert.equal(o.meta.from, 'opendorf');
+  assert.equal(o.scenario, 'massa', 'OpenDorf opens the historical mode');
   assert.equal(L.parseLink('?from=opendorf&seed=x&mountains=99&peaks=-3').mountains, 6);
   assert.equal(L.parseLink('?from=opendorf&seed=x&mountains=99&peaks=-3').peaks, 0);
 });
 
-test('the OpenDelve link: a fantasy mine, deeper', () => {
+test('the OpenDelve link: the fantasy mode, deeper', () => {
   const l = L.parseLink(new URLSearchParams({ from: 'opendelve', seed: 'dun-5-7', name: 'Mine (5, 7)', depth: '9', back: 'https://ingmmo.com/opendelve/?seed=dun' }));
   assert.equal(l.from, 'opendelve'); assert.equal(l.depth, 9);
   const o = L.mineOptions(l);
-  assert.equal(o.toggles.fantasy, true); assert.equal(o.preset, 'deep');
+  assert.equal(o.scenario, 'kingdom'); assert.equal(o.preset, 'delver');
   const st = E.newMine(o);
-  assert.equal(st.toggles.fantasy, true);
+  assert.equal(st.fantasy, true);
   assert.equal(st.meta.from, 'opendelve');
 });
 

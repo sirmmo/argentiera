@@ -53,7 +53,7 @@ export function createMineView(THREE, canvas, E, o = {}) {
   }
 
   function setMine(mine, opts = {}) {
-    st = mine; fantasy = !!st.toggles.fantasy;
+    st = mine; fantasy = !!st.toggles.fantasy || !!st.fantasy;
     Y = st.Y; D = M.game.depth ?? 2;
     const MS = st.massif;
     const N = MS.nx * MS.ny * MS.nz;
@@ -76,11 +76,15 @@ export function createMineView(THREE, canvas, E, o = {}) {
     let top = 0; for (let x = 0; x < S.nx; x++) top = Math.max(top, st.massif.top[x + S.nx * Y]);
     const k = 2 * Math.tan((45 / 2) * Math.PI / 180);   // visible height per metre of distance
     const fw = Math.max(80, W - pad.left - pad.right); const fh = Math.max(80, H - pad.top - pad.bottom);
-    const wM = S.nx * v * 1.04; const hM = top * v * 1.1;
-    const dist = Math.max(wM / (k * (W / H) * (fw / W)), hM / (k * (fh / H)));
+    // On a narrow screen the whole hill would leave its cells too small to tap: the upper part of
+    // it, around the peak, fills the width instead (pinch to see more, or drag).
+    const narrow = W < 600;
+    let peak = 0; for (let x = 0; x < S.nx; x++) if (st.massif.top[x + S.nx * Y] > st.massif.top[peak + S.nx * Y]) peak = x;
+    const wM = (narrow ? S.nx * 0.5 : S.nx * 1.04) * v; const hM = (narrow ? top * 0.6 : top * 1.1) * v;
+    const dist = narrow ? wM / (k * (W / H) * (fw / W)) : Math.max(wM / (k * (W / H) * (fw / W)), hM / (k * (fh / H)));
     const perPx = (k * dist) / H;
-    const cx = S.nx * v / 2 - ((pad.left - pad.right) / 2) * perPx;
-    const cz = top * v * 0.5 + ((pad.bottom - pad.top) / 2) * perPx;
+    const cx = (narrow ? (peak + 0.5) * v : S.nx * v / 2) - ((pad.left - pad.right) / 2) * perPx;
+    const cz = (narrow ? top * v * 0.72 : top * v * 0.5) + ((pad.bottom - pad.top) / 2) * perPx;
     view.view({ yaw: 0, pitch: 0.04, dist, target: [cx, Y * v, cz] });
   }
 
@@ -113,16 +117,17 @@ export function createMineView(THREE, canvas, E, o = {}) {
   // ---------------------------------------------------------------------------------------------
   // Boxes: water, timber, machines, people, works, plans, signs, claims, the water table.
   let preview = null; let selected = null;
-  const WOOD = [0.69, 0.48, 0.23]; const ROT = [0.3, 0.24, 0.18];
+  const WOOD = [0.69, 0.48, 0.23]; const ROT = [0.3, 0.24, 0.18]; const RUNE = [0.55, 0.75, 1.0]; const DULL = [0.3, 0.3, 0.4];
   function boxes() {
     const nx = st.g.nx; const nz = st.g.nz;
+    const liquid = '#' + hex(E.liquid(st).rgb);
     const water = []; const timber = []; const mach = []; const people = []; const works = []; const plans = []; const marks = [];
     for (let c = 0; c < st.open.length; c++) {
       if (!st.open[c]) continue;
       const x = c % nx; const z = Math.floor(c / nx); const d = depthOf(c);
-      if (st.water[c] > 0.02) water.push({ x: x + 0.02, y: Y, z, w: 0.96, h: Math.min(1, st.water[c]), d: d - 0.02, color: fantasy ? '#4fa9d9' : '#3d86c6' });
+      if (st.water[c] > 0.02) water.push({ x: x + 0.02, y: Y, z, w: 0.96, h: Math.min(1, st.water[c]), d: d - 0.02, color: liquid });
       if (st.timber[c] > 0) {
-        const col = '#' + hex(mix(ROT, WOOD, st.timber[c] / 100));
+        const col = '#' + hex(fantasy ? mix(DULL, RUNE, st.timber[c] / 100) : mix(ROT, WOOD, st.timber[c] / 100));
         timber.push({ x: x + 0.04, y: Y + 0.15, z, w: 0.14, h: 0.92, d: 0.14, color: col }, { x: x + 0.82, y: Y + 0.15, z, w: 0.14, h: 0.92, d: 0.14, color: col }, { x, y: Y + 0.12, z: z + 0.84, w: 1, h: 0.16, d: 0.2, color: col });
       }
     }
@@ -137,6 +142,8 @@ export function createMineView(THREE, canvas, E, o = {}) {
       } else if (d.kind === 'pump') {
         const col = d.power === 'water' ? '#3f6f9a' : d.horses ? '#6b4a2e' : '#6f7f8a';
         mach.push({ x: x + 0.4, y: Y + 0.55, z, w: 0.22, h: 1, d: 0.22, color: col }, { x: x + 0.25, y: Y + 0.45, z: z + 0.75, w: 0.5, h: 0.25, d: 0.4, color: on ? '#c9b37a' : '#5a5650' });
+      } else if (d.kind === 'cooler') {
+        mach.push({ x: x + 0.3, y: Y + 0.3, z: z + 0.1, w: 0.4, h: 0.7, d: 0.3, color: on ? '#9fdcff' : '#55606a' });
       } else {
         mach.push({ x: x + 0.2, y: Y + 0.3, z: z + 0.1, w: 0.6, h: 0.55, d: 0.5, color: on ? '#c9a26b' : '#6a5a48' });
       }
@@ -191,6 +198,8 @@ export function createMineView(THREE, canvas, E, o = {}) {
     view.setBoxes('plans', plans, { opacity: 0.4 });
     view.setBoxes('preview', pv, { opacity: 0.7, renderOrder: 7 });
     view.setBoxes('water', water, { opacity: 0.6, renderOrder: 6 });
+    // Ley lines on the face (a fantasy's), faint.
+    if (fantasy && st.massif.ley) { const ley = []; for (let z = 0; z < S.nz; z++) for (let x = 0; x < S.nx; x++) { const i = x + S.nx * (Y + S.ny * z); if (st.massif.ley[i] && st.known[x + nx * z]) ley.push({ x, y: Y - 0.05, z, w: 1, h: 1, d: 0.04, color: '#b98cff' }); } view.setBoxes('ley', ley, { opacity: 0.35 }); }
     if (selected !== null) view.highlight({ x: selected % nx, y: Y, z: Math.floor(selected / nx), box: [1, D, 1], color: 0xfff3c4 }); else view.highlight(null);
     if (fantasy) fantasyProps();
   }
@@ -248,7 +257,10 @@ export function createMineView(THREE, canvas, E, o = {}) {
       el.className = `tag ${L.cls || ''}`; el.textContent = L.text;
       const s = view.toScreen((L.x + 0.5) * v, Y * v, (L.z + 0.5) * v);
       if (!s) { el.hidden = true; continue; }
-      el.hidden = false; el.style.left = `${s[0] - r.left}px`; el.style.top = `${s[1] - r.top}px`;
+      // Kept inside the canvas: a label at the edge is pulled in, one far outside is hidden.
+      const lx = s[0] - r.left; const ly = s[1] - r.top;
+      if (lx < -40 || lx > r.width + 40 || ly < 0 || ly > r.height) { el.hidden = true; continue; }
+      el.hidden = false; const hw = (el.offsetWidth || 120) / 2 + 4; el.style.left = `${Math.max(hw, Math.min(r.width - hw, lx))}px`; el.style.top = `${ly}px`;
     }
     for (const el of have.values()) el.remove();
   }

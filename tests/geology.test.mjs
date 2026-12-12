@@ -27,15 +27,12 @@ test('the hill holds galena, its gossan near the surface, copper in the skarn, f
   }
 });
 
-test('the fantasy hill: dwarven halls with creatures, crystals, starsilver', () => {
-  let halls = 0; let creatures = 0; let star = 0; let cry = 0;
+test('the historical hill has no fantasy in it: no halls, crystals, or creatures', () => {
   for (const seed of ['a', 'b', 'c']) {
-    const M = E.massif.generate(S.massif, seed, { fantasy: true });
-    const vol = E.massif.oreVolume(M);
-    star += vol.starsilver || 0; cry += vol.crystal || 0;
-    halls += M.olds.filter((o) => o.kind === 'hall').length; creatures += M.olds.filter((o) => o.creatures).length;
+    const M = E.massif.generate(S.massif, seed);
+    assert.ok(!M.olds.some((o) => o.kind === 'hall' || o.creatures));
+    assert.ok(!E.massif.oreVolume(M).crystal);
   }
-  assert.ok(halls >= 3 && creatures >= 1 && star > 0 && cry > 0);
 });
 
 test("OpenDorf's mountains and snowy peaks make a bigger, harder massif", () => {
@@ -44,7 +41,8 @@ test("OpenDorf's mountains and snowy peaks make a bigger, harder massif", () => 
   assert.ok(high.massif.nz > plain.massif.nz && high.massif.nx > plain.massif.nx);
   const est = (st) => { const x = Math.floor(st.g.nx / 2); const top = E.topAt(st, x); return E.estimate(st, E.plan(st, 'shaft', [x, top - 1], [x, top - 6]).cells, 3, 'shaft').months; };
   assert.ok(est(high) > est(plain), 'harder rock digs slower');
-  const deep = E.newMine({ seed: 'delve', preset: 'deep', opts: { depth: 12 } });
-  assert.equal(deep.toggles.fantasy, true);
-  assert.ok(deep.massif.nz > plain.massif.nz);
+  const deep = E.newMine({ scenario: 'kingdom', seed: 'delve', preset: 'delver', opts: { depth: 12 } });
+  const shallow = E.newMine({ scenario: 'kingdom', seed: 'delve', preset: 'delver' });
+  assert.equal(deep.fantasy, true);
+  assert.ok(deep.massif.nz > shallow.massif.nz, 'a deeper room, a deeper mountain');
 });

@@ -6,7 +6,7 @@
 //
 // OpenDorf's mine building gives a mountain seeded by the realm and the tile, its size and
 // hardness from the mountains and snowy peaks around it; OpenDelve's mine room gives a deeper
-// shift: the fantasy massif (dwarven halls, glowing crystals), deeper the deeper the room. This
+// shift in the fantasy mode (the Hollow Mountain), deeper the deeper the room. This
 // module is the rules of both, with no page in it, so the tests run it in Node: reading the link
 // (what is accepted, what is ignored), the mine it opens, and the save slots. Copied in its shape
 // from ArchaeoDig's js/opendorf.js: the player's own mine (`argentiera.save`) is never written by a
@@ -65,12 +65,13 @@ export function hash(s) {
 
 /**
  * What a link opens: the engine's newMine options. The seed is prefixed by where it came from, so
- * a realm's mine and a dungeon's never share a mountain; OpenDelve's is always the fantasy massif.
+ * a realm's mine and a dungeon's never share a mountain. OpenDorf opens the historical mode (Massa);
+ * OpenDelve the fantasy mode (the Hollow Mountain).
  */
-export function mineOptions(link, preset = 'master') {
-  const toggles = link.from === 'opendelve' ? { fantasy: true } : {};
+export function mineOptions(link, preset) {
+  const fantasy = link.from === 'opendelve';
   const opts = link.from === 'opendorf' ? { mountains: link.mountains, peaks: link.peaks } : { depth: link.depth };
-  return { scenario: 'massa', seed: `${link.from}:${link.seed}`, preset: link.from === 'opendelve' && preset === 'master' ? 'deep' : preset, toggles, opts, meta: metaOf(link) };
+  return { scenario: fantasy ? 'kingdom' : 'massa', seed: `${link.from}:${link.seed}`, preset: preset || (fantasy ? 'delver' : 'master'), toggles: {}, opts, meta: metaOf(link) };
 }
 
 /** The mine's metadata (kept in the save): where it came from, its name, the way back. */

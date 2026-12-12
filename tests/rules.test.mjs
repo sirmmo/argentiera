@@ -11,6 +11,10 @@ const S = E.M.scenarios.massa;
 const DATA = readFileSync(`${root}DATA.md`, 'utf8');
 const months = (st, n) => { for (let k = 0; k < n && !st.ended; k++) E.act(st, { t: 'month' }); };
 
+test("the fantasy charter's rules are cited too, in DATA.md's fantasy part", () => {
+  for (const r of E.M.scenarios.kingdom.rule) { assert.ok(RULE_KINDS.includes(r.kind)); assert.ok(DATA.includes(`{#${r.cite}}`), r.cite); }
+});
+
 test('every rule is a known kind and is cited in DATA.md, with its rubric', () => {
   assert.ok(S.rule.length >= 10);
   for (const r of S.rule) {

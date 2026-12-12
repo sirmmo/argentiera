@@ -28,10 +28,13 @@ test('every literal text key the page uses exists in Italian and English', () =>
   for (const id of Object.keys(M.products)) keys.add(`product.${id}.name`).add(`product.${id}.unit`);
   for (const id of Object.keys(M.rocks)) keys.add(`rock.${id}.name`);
   for (const id of Object.keys(M.ores)) keys.add(`ore.${id}.name`);
+  for (const k of ['survey', 'dowse', 'lantern', 'pit', 'assay']) if (k !== 'survey' && k !== 'assay') keys.add(`prospect.${k}.name`).add(`prospect.${k}.text`);
   for (const id of ['shaft', 'adit', 'drain', 'drift', 'raise', 'stope', 'air', 'old']) keys.add(`working.${id}.name`).add(`working.${id}.text`).add(`hint.dig_from_${id === 'old' ? 'shaft' : id}`);
   for (const g of M.scenarios.massa.goal) keys.add(`goal.${g.id}`);
   for (const e of CODEX) keys.add(`codex.${e.id}.title`).add(`codex.${e.id}.caption`).add(`codex.${e.id}.text`);
-  for (const w of ['time', 'closed', 'ruin', 'shares', 'unworked']) keys.add(`report.end.${w}`).add(`ev.end.${w}`);
+  for (const w of ['time', 'closed', 'ruin', 'shares', 'unworked', 'awakened']) keys.add(`report.end.${w}`).add(`ev.end.${w}`);
+  for (const scn of Object.keys(M.scenarios)) keys.add(`scenario.${scn}.name`).add(`scenario.${scn}.dates`).add(`scenario.${scn}.intro`);
+  for (const g of M.scenarios.kingdom.goal) keys.add(`goal.${g.id}`);
   for (let m = 0; m < 12; m++) keys.add(`month.${m}`);
   const missing = [];
   for (const lang of ['it', 'en']) for (const k of keys) if (!(k in M.texts[lang])) missing.push(`${lang}: ${k}`);
@@ -42,7 +45,8 @@ test('every event the engine logs has words in Italian and English', () => {
   const src = readFileSync(`${root}vendor/openstrata/src/mine.js`, 'utf8');
   const evs = new Set([...src.matchAll(/logE\(st, '([a-z_.]+)'/g)].map((m) => m[1]));
   for (const k of ['survey', 'dowse']) evs.add(`prospect.${k}`);
-  for (const k of ['time', 'closed', 'ruin', 'shares', 'unworked']) evs.add(`end.${k}`);
+  for (const k of ['time', 'closed', 'ruin', 'shares', 'unworked', 'awakened']) evs.add(`end.${k}`);
+  for (const k of ['tremor', 'stir', 'rise', 'offering']) evs.add(`awake.${k}`);
   for (const lang of ['it', 'en']) for (const k of evs) if (!k.endsWith('.')) assert.ok(`ev.${k}` in M.texts[lang], `${lang}: ev.${k}`);
 });
 
