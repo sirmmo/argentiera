@@ -32,6 +32,10 @@ export function createMineEngine(M) {
     rule: (st, kind) => MI.activeRule(M, st, kind),
     running: (st) => MI.running(M, st),
     placeProblem: (st, type, cell) => MI.placeProblem(M, st, M.machines[type], cell),
+    /** Whether a scenario offers a machine, work, trade or product; its liquid and gas; its economy; hands at a work. */
+    offered: (st, kind, id) => MI.offered(M, st, kind, id),
+    liquid: (st) => MI.liquidOf(M, st), gas: (st) => MI.gasOf(M, st), economy: (st) => MI.ecoOf(M, st),
+    staffOf: (st, work) => MI.staffOf(M, st, work), workOf: (id) => MI.workOf(M, id),
     score: (st) => MI.scoreMine(M, st),
     facts: (st) => MI.mineFacts(M, st),
     save: MI.saveMine,

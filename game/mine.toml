@@ -1,7 +1,7 @@
 # Argentiera: the game, on OpenStrata's mine engine (vendor/openstrata/src/mining.js).
 # Lengths in metres, money in lire (20 soldi), time in months. Where a number comes from a source,
 # DATA.md says which and how sure it is; the rest are the game's own, chosen for play and marked so.
-include = ["scenarios/massa.toml"]
+include = ["scenarios/massa.toml", "scenarios/kingdom.toml"]
 
 [game]
 name = { it = "Argentiera", en = "Argentiera", de = "Argentiera" }
@@ -183,15 +183,9 @@ rgb = [0.25, 0.6, 0.45]
 yield = { copper = 20000 }
 
 [[ore]]
-id = "starsilver"
-rgb = [0.82, 0.9, 1.0]
-yield = { starsilver = 150 }
-fantasy = true
-
-[[ore]]
 id = "crystal"
 rgb = [0.88, 0.35, 0.82]
-yield = { gems = 500 }
+yield = { gems = 60 }
 fantasy = true
 
 # ---------------------------------------------------------------------------------------------
@@ -228,16 +222,6 @@ min = 2
 max = 25
 drift = 0.04
 revert = 0.1
-
-[[product]]
-id = "starsilver"
-unit_kg = 0.2386
-price = 60
-min = 20
-max = 150
-drift = 0.05
-revert = 0.1
-fantasy = true
 
 [[product]]
 id = "gems"
@@ -459,10 +443,7 @@ default = true
 [[toggle]]
 id = "later_machines"
 default = true
-
-[[toggle]]
-id = "fantasy"
-default = false
+scenarios = ["massa"]
 
 [[toggle]]
 id = "deaths"
@@ -474,20 +455,270 @@ default = true
 
 [[preset]]
 id = "apprentice"
-toggles = { water = true, bad_air = true, collapses = false, prices = true, shares = false, rules = true, later_machines = true, fantasy = false, deaths = false, guide = true }
+scenario = "massa"
+toggles = { water = true, bad_air = true, collapses = false, prices = true, shares = false, rules = true, later_machines = true, deaths = false, guide = true }
 scales = { water = 0.45, air = 0.6, collapse = 0, price = 1.3, volatility = 0.5, wages = 0.9 }
 
 [[preset]]
 id = "master"
-toggles = { water = true, bad_air = true, collapses = true, prices = true, shares = true, rules = true, later_machines = true, fantasy = false, deaths = true, guide = true }
+scenario = "massa"
+toggles = { water = true, bad_air = true, collapses = true, prices = true, shares = true, rules = true, later_machines = true, deaths = true, guide = true }
 scales = { water = 1, air = 1, collapse = 1, price = 1, volatility = 1, wages = 1 }
 
 [[preset]]
 id = "agricola"
-toggles = { water = true, bad_air = true, collapses = true, prices = true, shares = true, rules = true, later_machines = true, fantasy = false, deaths = true, guide = false }
+scenario = "massa"
+toggles = { water = true, bad_air = true, collapses = true, prices = true, shares = true, rules = true, later_machines = true, deaths = true, guide = false }
 scales = { water = 1.5, air = 1.4, collapse = 1.6, price = 0.9, volatility = 1.6, wages = 1.1 }
 
+# ---------------------------------------------------------------------------------------------
+# The fantasy mode (scenarios/kingdom.toml): its earth, its means, its trades. All invented.
+
+[[rock]]
+id = "loam"
+rgb = [0.36, 0.3, 0.34]
+material = "soil"
+hardness = 0.4
+strength = 0.2
+permeability = 0.5
+
+[[rock]]
+id = "greystone"
+rgb = [0.62, 0.6, 0.7]
+material = "stone"
+hardness = 1.1
+strength = 0.7
+permeability = 0.25
+
+[[rock]]
+id = "blackslate"
+rgb = [0.3, 0.29, 0.38]
+material = "ash"
+hardness = 0.8
+strength = 0.3
+permeability = 0.1
+
+[[rock]]
+id = "moonlime"
+rgb = [0.82, 0.84, 0.92]
+material = "gravel"
+hardness = 1.0
+strength = 0.55
+permeability = 0.85
+
+[[rock]]
+id = "livingrock"
+rgb = [0.45, 0.62, 0.5]
+material = "rubble"
+hardness = 0.9
+strength = 0.45
+permeability = 0.2
+regrow = 0.06          # the chance a month that it closes an unpropped working beside it
+
+[[rock]]
+id = "emberstone"
+rgb = [0.62, 0.26, 0.2]
+material = "rubble"
+hardness = 1.9
+strength = 0.85
+permeability = 0.05
+heat = 0.9             # the deep fire layer: too hot to work beside without frost runes
+
+[[rock]]
+id = "impactite"
+rgb = [0.38, 0.35, 0.33]
+material = "gravel"
+hardness = 0.9
+strength = 0.3
+permeability = 0.4
+
+[[ore]]
+id = "moonsilver"
+rgb = [0.85, 0.92, 1.0]
+yield = { moonsilver = 170 }
+
+[[ore]]
+id = "adamant"
+rgb = [0.25, 0.32, 0.42]
+yield = { adamant = 40000 }
+
+[[ore]]
+id = "starmetal"
+rgb = [0.95, 0.82, 0.55]
+yield = { starmetal = 700 }
+
+[[ore]]
+id = "bloodgold"
+rgb = [0.75, 0.2, 0.2]
+yield = { redgold = 300 }
+curse = 3              # the awakening it adds a cell
+hungry = 0.08          # the chance a cell that it takes a digger
+
+[[product]]
+id = "moonsilver"
+unit_kg = 0.2386
+price = 22
+min = 8
+max = 60
+drift = 0.04
+revert = 0.08
+
+[[product]]
+id = "adamant"
+unit_kg = 33.9
+price = 9
+min = 3
+max = 30
+drift = 0.04
+revert = 0.1
+
+[[product]]
+id = "starmetal"
+unit_kg = 2
+price = 30
+min = 10
+max = 90
+drift = 0.05
+revert = 0.1
+
+[[product]]
+id = "redgold"
+unit_kg = 0.2386
+price = 40
+min = 15
+max = 120
+drift = 0.05
+revert = 0.1
+
+[[machine]]
+id = "dwarvenlift"
+kind = "winder"
+at = "collar"
+era = "fantasy"
+staff = 1
+cost = 60
+upkeep = 1
+capacity = 350
+depth = 220
+
+[[machine]]
+id = "golem"
+kind = "pump"
+at = "shaft"
+era = "fantasy"
+staff = 0
+cost = 140
+upkeep = 3
+rate = 2400
+lift = 70
+
+[[machine]]
+id = "undine"
+kind = "pump"
+at = "open"
+era = "fantasy"
+staff = 1
+cost = 90
+upkeep = 2
+rate = 1200
+lift = 50
+
+[[machine]]
+id = "runebellows"
+kind = "fan"
+at = "open"
+era = "fantasy"
+staff = 0
+cost = 30
+upkeep = 0.5
+reach = 36
+
+[[machine]]
+id = "frostrune"
+kind = "cooler"
+at = "open"
+era = "fantasy"
+staff = 0
+cost = 35
+upkeep = 0.8
+reach = 16
+power = 1
+
+[[building]]
+id = "runeforge"
+stage = "refine"
+needs = "furnace"
+cost = 50
+upkeep = 1
+staff = 1
+
+[[role]]
+id = "dwarf"
+work = "dig"
+wage = 4
+hard = 1.7             # hard rock goes 1.7 times as fast
+thirst = 2             # wants bread and ale (food level 2) or sulks
+
+[[role]]
+id = "kobold"
+work = "dig"
+wage = 1.5
+dig = 0.75
+fearless = 1           # creatures do not stop them
+
+[[role]]
+id = "troll"
+work = "carry"
+wage = 3
+skill = 3              # carries as three
+
+[[role]]
+id = "gnome"
+work = "machines"
+wage = 2.5
+skill = 2              # minds a machine as two
+thirst = 1
+
+[[role]]
+id = "smith"
+work = "smelt"
+wage = 3
+skill = 1.5
+
+[[toggle]]
+id = "awakening"
+scenarios = ["kingdom"]
+
+[[toggle]]
+id = "heat"
+scenarios = ["kingdom"]
+
+[[toggle]]
+id = "creatures"
+scenarios = ["kingdom"]
+
+[[toggle]]
+id = "curses"
+scenarios = ["kingdom"]
+
+[[toggle]]
+id = "regrowth"
+scenarios = ["kingdom"]
+
 [[preset]]
-id = "deep"
-toggles = { water = true, bad_air = true, collapses = true, prices = true, shares = true, rules = true, later_machines = true, fantasy = true, deaths = true, guide = true }
-scales = { water = 0.9, air = 1, collapse = 0.9, price = 1, volatility = 1, wages = 1 }
+id = "wanderer"
+scenario = "kingdom"
+toggles = { water = true, bad_air = true, collapses = false, prices = true, shares = false, rules = true, deaths = false, guide = true, awakening = true, heat = true, creatures = true, curses = false, regrowth = false }
+scales = { water = 0.5, air = 0.6, collapse = 0, price = 1.3, volatility = 0.5, wages = 0.9, awakening = 0.6 }
+
+[[preset]]
+id = "delver"
+scenario = "kingdom"
+toggles = { water = true, bad_air = true, collapses = true, prices = true, shares = true, rules = true, deaths = true, guide = true, awakening = true, heat = true, creatures = true, curses = true, regrowth = true }
+scales = { water = 1, air = 1, collapse = 1, price = 1, volatility = 1, wages = 1, awakening = 1 }
+
+[[preset]]
+id = "deepking"
+scenario = "kingdom"
+toggles = { water = true, bad_air = true, collapses = true, prices = true, shares = true, rules = true, deaths = true, guide = false, awakening = true, heat = true, creatures = true, curses = true, regrowth = true }
+scales = { water = 1.4, air = 1.3, collapse = 1.4, price = 0.9, volatility = 1.5, wages = 1.1, awakening = 1.5 }

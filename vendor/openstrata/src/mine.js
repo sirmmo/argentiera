@@ -21,6 +21,7 @@ import { regions, distances, neighbours } from './workings.js';
 import { waterStep, resettle } from './fluids.js';
 import { airField } from './air.js';
 import { fallChance, ageTimber } from './support.js';
+import { heatField } from './heat.js';
 import { fingerprint as fnv } from './fingerprint.js';
 import { WORKINGS } from './minegame.js';
 
@@ -31,6 +32,19 @@ K.old = WORKINGS.length + 1;
 export const KIND_OF = ['none', ...WORKINGS, 'old'];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const r2 = (x) => Math.round(x * 100) / 100;
+
+/** The economy a mine runs on: the game's, with its scenario's `economy` over it (tables merged a level deep). */
+const ECO = new WeakMap();
+export function ecoOf(M, st) {
+  const S = M.scenarios[st.scenario];
+  let e = ECO.get(S);
+  if (!e) {
+    e = { ...M.economy };
+    for (const [k, v] of Object.entries(S.economy || {})) e[k] = v && typeof v === 'object' && !Array.isArray(v) && e[k] && typeof e[k] === 'object' ? { ...e[k], ...v } : v;
+    ECO.set(S, e);
+  }
+  return e;
+}
 
 /** The toggles and scales of a preset with overrides: { toggles, scales }. */
 export function resolveMineToggles(M, preset, over = {}) {
@@ -47,7 +61,7 @@ export function resolveMineToggles(M, preset, over = {}) {
 export function massifOptions(st) {
   const o = st.opts || {};
   const mountains = clamp(Number(o.mountains) || 0, 0, 6); const peaks = clamp(Number(o.peaks) || 0, 0, 6); const depth = clamp(Number(o.depth) || 0, 0, 30);
-  return { fantasy: !!st.toggles.fantasy, scale: { width: 1 + mountains * 0.04, height: 1 + mountains * 0.05 + peaks * 0.1 + depth * 0.02 }, hard: peaks * 0.12 + mountains * 0.03 };
+  return { fantasy: !!st.toggles.fantasy || !!st.fantasy, scale: { width: 1 + mountains * 0.04, height: 1 + mountains * 0.05 + peaks * 0.1 + depth * 0.02 }, hard: peaks * 0.12 + mountains * 0.03 };
 }
 
 /**
@@ -65,6 +79,8 @@ export function createMine(M, opts = {}) {
 
 function init(M, st) {
   const S = M.scenarios[st.scenario];
+  // A fantasy scenario is the fantasy massif whatever the toggles say.
+  if (S.fantasy) st.fantasy = true;
   const mo = massifOptions(st);
   const MS = generateMassif(M, S.massif, st.seed, mo);
   const g = { nx: MS.nx, ny: 1, nz: MS.nz };
@@ -77,9 +93,9 @@ function init(M, st) {
   st.month = 0; st.ended = null;
   st.open = new Uint8Array(nc); st.kind = new Uint8Array(nc); st.rubble = new Uint8Array(nc); st.timber = new Uint8Array(nc);
   st.water = new Float32Array(nc); st.known = new Uint8Array(nc); st.mined = new Uint8Array(nc); st.taken = new Float32Array(nc); st.air = new Float32Array(nc).fill(1);
-  st.warded = new Uint8Array(nc);
+  st.warded = new Uint8Array(nc); st.heat = new Float32Array(nc); st.awake = 0; st.awakeMax = 0; st.cursed = 0; st.monthCells = 0;
   st.plans = []; st.machines = []; st.buildings = {}; st.nextId = 1;
-  const eco = { ...M.economy, ...(S.economy || {}) };
+  const eco = ecoOf(M, st);
   st.staff = {}; for (const r of Object.keys(M.roles)) st.staff[r] = 0;
   st.horses = 0; st.roster = []; st.memorial = []; st.injured = 0;
   st.pay = 1; st.food = 1; st.shifts = activeRule(M, st, 'two_shifts') ? 2 : 1; st.morale = 0.7; st.grief = 0; st.owed = []; st.started = 0;
@@ -242,6 +258,19 @@ export function claims(M, st) {
   const S = M.scenarios[st.scenario];
   return (S.neighbours || []).map((nb) => ({ name: nb.name, from: Math.floor(nb.from * st.g.nx), to: Math.ceil(nb.to * st.g.nx) }));
 }
+// ---------------------------------------------------------------------------------------------
+// Trades: what each role does (`work`), how many there are of each kind, and their traits.
+const WORK_OF = { miner: 'dig', carrier: 'carry', pumpman: 'machines', smelter: 'smelt' };
+export const workOf = (M, id) => M.roles[id]?.work || WORK_OF[id] || 'dig';
+/** Hands at a kind of work (each role's `skill` counts: a gnome at the machines is worth more than one). */
+export function staffOf(M, st, work, skill = false) { let n = 0; for (const [id, d] of Object.entries(M.roles)) if (workOf(M, id) === work) n += (st.staff[id] || 0) * (skill ? d.skill ?? 1 : 1); return n; }
+/** The role a kind of work's accident falls on (the most numerous), or null. */
+function roleFor(M, st, work) { let best = null; for (const id of Object.keys(M.roles)) if (workOf(M, id) === work && (st.staff[id] || 0) > 0 && (!best || st.staff[id] > st.staff[best])) best = id; return best; }
+/** The share-weighted average of a trait among the hands at a kind of work. */
+function traitOf(M, st, work, key, dflt) { let n = 0; let v = 0; for (const [id, d] of Object.entries(M.roles)) if (workOf(M, id) === work) { const k = st.staff[id] || 0; n += k; v += k * Number(d[key] ?? dflt); } return n ? v / n : dflt; }
+/** Whether a scenario offers a machine, work, trade or product (all, when it names none). */
+export const offered = (M, st, kind, id) => { const L = M.scenarios[st.scenario][kind]; return !Array.isArray(L) || L.includes(id); };
+
 export const activeRule = (M, st, kind) => (st.toggles.rules === false ? null : (M.scenarios[st.scenario].rule || []).find((r) => r.kind === kind) || null);
 
 /** An estimate of a plan: { cells, months (at its crew), cost of timber }. */
@@ -249,7 +278,7 @@ export function planEstimate(M, st, cells, crew = 2, kind = 'drift') {
   let work = 0; let n = 0;
   for (const c of cells) if (!cellDone(st, kind, c)) { work += cellCost(M, st, kind, c, 0); n++; }
   const perMonth = Math.max(0.01, crew * digRate(M, st));
-  return { cells: n, months: Math.ceil((work / perMonth) * 10) / 10, timber: n * (M.economy.timber_cost ?? 1) };
+  return { cells: n, months: Math.ceil((work / perMonth) * 10) / 10, timber: n * (ecoOf(M, st).timber_cost ?? 1) };
 }
 /** How much of a cell a working of this kind takes (a stope takes all of it; a heading is narrower than the cell). */
 export const volumeOf = (M, kind) => (M.game.volume?.[kind] ?? (kind === 'stope' ? 1 : 0.3));
@@ -266,7 +295,7 @@ function cellCost(M, st, kind, c, fire) {
   return cost;
 }
 /** Cells a miner digs in a month in rock of hardness 1, before air, morale and shifts. */
-const digRate = (M) => (M.economy.dig ?? 2) / cellM(M) * (M.economy.workdays ?? 1);
+const digRate = (M, st) => (ecoOf(M, st).dig ?? 2) / cellM(M) * (ecoOf(M, st).workdays ?? 1);
 
 // ---------------------------------------------------------------------------------------------
 // People.
@@ -282,6 +311,7 @@ function hireN(M, st, role, n) {
 }
 function leave(st, role, n, why, cell = null, M = null) {
   const out = [];
+  if (!role) return out;
   for (let k = 0; k < n; k++) {
     const idx = st.roster.map((p, i) => [p, i]).filter(([p]) => p.role === role);
     if (!idx.length) break;
@@ -331,7 +361,7 @@ function apply(M, st, c) {
     case 'timber': {
       const cells = (c.cells || []).filter((q) => Number.isInteger(q) && st.open[q] && st.timber[q] < 60 && !st.oldOpen[q]);
       if (!cells.length) return { ok: false, why: 'nothing' };
-      const cost = cells.length * (M.economy.timber_cost ?? 1);
+      const cost = cells.length * (ecoOf(M, st).timber_cost ?? 1);
       spend(M, st, cost, 'timberCost');
       for (const q of cells) st.timber[q] = 100;
       return { ok: true, cells: cells.length, cost };
@@ -341,6 +371,7 @@ function apply(M, st, c) {
       if (!d) return { ok: false, why: 'type' };
       if (d.fantasy === true && !st.toggles.fantasy) return { ok: false, why: 'type' };
       if (d.toggle && st.toggles[d.toggle] === false) return { ok: false, why: 'type' };
+      if (!offered(M, st, 'machines', c.type)) return { ok: false, why: 'type' };
       const q = c.cell;
       if (!Number.isInteger(q) || !st.open[q]) return { ok: false, why: 'not-open' };
       const why = placeProblem(M, st, d, q);
@@ -355,22 +386,22 @@ function apply(M, st, c) {
     }
     case 'unmachine': { const k = st.machines.findIndex((m) => m.n === c.n); if (k < 0) return { ok: false, why: 'no-machine' }; st.machines.splice(k, 1); return { ok: true }; }
     case 'hire': {
-      if (!M.roles[c.role]) return { ok: false, why: 'role' };
+      if (!M.roles[c.role] || !offered(M, st, 'roles', c.role)) return { ok: false, why: 'role' };
       const n = clamp(Math.round(c.n ?? 1), 1, 50);
-      if (st.roster.length + n > (M.economy.max_staff ?? 120)) return { ok: false, why: 'too-many' };
+      if (st.roster.length + n > (ecoOf(M, st).max_staff ?? 120)) return { ok: false, why: 'too-many' };
       hireN(M, st, c.role, n); return { ok: true };
     }
     case 'fire': { if (!M.roles[c.role]) return { ok: false, why: 'role' }; const n = clamp(Math.round(c.n ?? 1), 1, 50); if (!st.staff[c.role]) return { ok: false, why: 'nobody' }; leave(st, c.role, n, 'fired'); return { ok: true }; }
     case 'horses': {
       const n = clamp(Math.round(c.n), 0, 40);
-      if (n > st.horses) spend(M, st, (n - st.horses) * (M.economy.horse ?? 10), 'horseCost');
+      if (n > st.horses) spend(M, st, (n - st.horses) * (ecoOf(M, st).horse ?? 10), 'horseCost');
       st.horses = n; return { ok: true };
     }
     case 'pay': { const lv = Number(c.level); if (![0.8, 1, 1.25].includes(lv)) return { ok: false, why: 'level' }; st.pay = lv; return { ok: true }; }
     case 'food': { const lv = Number(c.level); if (![0, 1, 2].includes(lv)) return { ok: false, why: 'level' }; st.food = lv; return { ok: true }; }
     case 'shifts': { const n = Number(c.n); if (n !== 1 && n !== 2) return { ok: false, why: 'level' }; st.shifts = n; return { ok: true }; }
     case 'build': {
-      const d = M.buildings[c.id]; if (!d) return { ok: false, why: 'building' };
+      const d = M.buildings[c.id]; if (!d || !offered(M, st, 'buildings', c.id)) return { ok: false, why: 'building' };
       if (st.buildings[c.id]) return { ok: false, why: 'built' };
       if (d.needs && !st.buildings[d.needs]) return { ok: false, why: 'needs', needs: d.needs };
       if (d.fantasy === true && !st.toggles.fantasy) return { ok: false, why: 'building' };
@@ -388,14 +419,23 @@ function apply(M, st, c) {
       logE(st, 'share.bought', { price }); return { ok: true };
     }
     case 'ward': {
-      if (!st.toggles.fantasy) return { ok: false, why: 'fantasy' };
+      if (!st.toggles.fantasy && !st.fantasy) return { ok: false, why: 'fantasy' };
       const q = c.cell; if (!Number.isInteger(q) || !st.open[q] || !st.massif.creature[mIndex(st, ...xzOf(st, q))]) return { ok: false, why: 'no-creatures' };
       const reg = regions(st.g, st.open).label; const id = reg[q]; let n = 0;
       for (let i = 0; i < st.open.length; i++) if (reg[i] === id && st.massif.creature[mIndex(st, ...xzOf(st, i))]) { st.warded[i] = 1; n++; }
-      spend(M, st, M.economy.ward ?? 5, 'wardCost'); logE(st, 'fantasy.warded', { n }); return { ok: true };
+      spend(M, st, ecoOf(M, st).ward ?? 5, 'wardCost'); logE(st, 'fantasy.warded', { n }); return { ok: true };
     }
     case 'close': { endMine(M, st, 'closed'); return { ok: true }; }
     case 'autosell': { st.flags.autosell = !!c.on; return { ok: true }; }
+    case 'offering': {
+      // Gifts to the deep (a fantasy's): the awakening falls back.
+      const A = M.scenarios[st.scenario].awakening;
+      if (!A || st.toggles.awakening === false) return { ok: false, why: 'no-awakening' };
+      const cost = A.offering_cost ?? 10;
+      if (st.treasury < cost) return { ok: false, why: 'purse' };
+      spend(M, st, cost, 'offerings'); st.awake = Math.max(0, r2(st.awake - (A.offering ?? 10)));
+      logE(st, 'awake.offering', { n: Math.round(st.awake) }, 'info'); return { ok: true };
+    }
     case 'noop': return { ok: true };
     default: return { ok: false, why: 'command' };
   }
@@ -431,7 +471,7 @@ function sell(M, st, product, qty) {
   if (product === 'ore') {
     const S = st.stock.surface; if (S.t <= 0.01) return { ok: false, why: 'nothing' };
     let v = 0; for (const [p, kg] of Object.entries(S.metals)) v += (kg / M.products[p].unit_kg) * st.prices[p];
-    v = r2(v * (M.economy.raw_ore ?? 0.3));
+    v = r2(v * (ecoOf(M, st).raw_ore ?? 0.3));
     if (activeRule(M, st, 'ore_sale')) v = r2(v * (activeRule(M, st, 'ore_sale').factor ?? 1));
     st.stock.surface = blankLoad(); st.treasury = r2(st.treasury + v); st.totals.revenue = r2(st.totals.revenue + v);
     logE(st, 'sold.ore', { lire: v }); return { ok: true, lire: v };
@@ -448,7 +488,7 @@ function sell(M, st, product, qty) {
 
 /** Prospecting: a walk over the hillside for signs, the dowsing rod, a trial pit, an assay. */
 function prospect(M, st, c) {
-  const P = M.economy.prospect || {};
+  const P = ecoOf(M, st).prospect || {};
   const { nx } = st.g;
   st.totals.prospects++;
   if (c.kind === 'survey' || c.kind === 'dowse') {
@@ -476,6 +516,15 @@ function prospect(M, st, c) {
     logE(st, 'prospect.pit', { x, found });
     return { ok: true, found };
   }
+  if (c.kind === 'lantern') {
+    // A delver's lantern (a fantasy's): ore within its reach of the workings shows.
+    spend(M, st, P.lantern ?? 5, 'prospectCost');
+    const R = Math.round((P.lantern_reach ?? 10) / cellM(M)); let found = 0;
+    const srcs = []; for (let q = 0; q < st.open.length; q++) if (st.open[q]) srcs.push(q);
+    const d = distances(st.g, new Uint8Array(st.open.length).fill(1), srcs, R);
+    for (let q = 0; q < d.length; q++) { if (d[q] === Infinity || st.known[q]) continue; const [x, z] = xzOf(st, q); if (!inRock(st, x, z)) continue; st.known[q] = 1; if (st.massif.ore[mIndex(st, x, z)]) found++; }
+    logE(st, 'prospect.lantern', { found }); return { ok: true, found };
+  }
   if (c.kind === 'assay') {
     const q = cellOf(st, clamp(Math.round(c.x), 0, nx - 1), clamp(Math.round(c.z), 0, st.g.nz - 1));
     if (!st.known[q]) return { ok: false, why: 'unknown' };
@@ -498,7 +547,7 @@ export function portals(st) { const out = []; for (let c = 0; c < st.open.length
 
 /** Machines that run this month (their staff and horses found, in the order they were built), with their kind's numbers. */
 export function running(M, st) {
-  let men = st.staff.pumpman || 0; let horses = st.horses;
+  let men = staffOf(M, st, 'machines', true); let horses = st.horses;
   const out = [];
   for (const m of st.machines) {
     const d = M.machines[m.type];
@@ -509,7 +558,7 @@ export function running(M, st) {
 }
 
 function airNow(M, st) {
-  const A = M.economy.air || {};
+  const A = ecoOf(M, st).air || {};
   if (st.toggles.bad_air === false) { st.air.fill(1); return; }
   const fans = running(M, st).filter((m) => m.d.kind === 'fan').map((m) => ({ cell: m.cell, reach: m.d.reach / cellM(M) }));
   const f = airField(st.g, st.open, { fresh: portals(st), fans, reach: (A.reach ?? 24) / cellM(M), decay: (A.decay ?? 16) / cellM(M), draught: { dz: Math.round((A.draught_dz ?? 10) / cellM(M)), k: A.draught ?? 1.8 }, depth: A.depth ?? 0.01, scale: st.scales.air ?? 1 });
@@ -520,7 +569,7 @@ const moraleK = (st) => 0.6 + 0.6 * st.morale;
 
 function monthStep(M, st) {
   const S = M.scenarios[st.scenario];
-  const eco = M.economy;
+  const eco = ecoOf(M, st);
   st.month++;
   const moy = (st.month - 1) % 12;
   const wetSeason = (S.rain || [])[moy] ?? 1;
@@ -532,7 +581,11 @@ function monthStep(M, st) {
   // Miners at the headings: the crews asked for, as far as there are miners.
   const active = st.plans.filter((p) => p.state === 'active');
   const want = active.reduce((s, p) => s + p.crew, 0);
-  const share = want > 0 ? Math.min(1, (st.staff.miner || 0) / want) : 0;
+  const share = want > 0 ? Math.min(1, staffOf(M, st, 'dig') / want) : 0;
+  const hardK = traitOf(M, st, 'dig', 'hard', 1); const digK = traitOf(M, st, 'dig', 'dig', 1);
+  heatNow(M, st);
+  const HOT = ecoOf(M, st).heat?.stop ?? 0.55;
+  st.monthCells = 0;
   let worked = false;
   const opened = [];
   const AIR_STOP = eco.air?.stop ?? 0.25;
@@ -547,18 +600,22 @@ function monthStep(M, st) {
     const at = p.i > 0 ? p.cells[p.i - 1] : next;
     if (st.open[at] && st.water[at] > 0.5 && st.toggles.water !== false) { p.why = 'flooded'; continue; }
     if (st.open[at] && st.air[at] < AIR_STOP) { p.why = 'bad-air'; continue; }
-    if (creaturesNear(st, next)) { p.why = 'creatures'; continue; }
+    if (creaturesNear(st, next) && traitOf(M, st, 'dig', 'fearless', 0) < 0.5) { p.why = 'creatures'; continue; }
+    if (st.toggles.heat !== false && st.open[at] && st.heat[at] >= HOT) { p.why = 'hot'; continue; }
     // Fire-setting: a fire against the face softens hard rock (Agricola, Book V); under the code it is
     // lit on Saturday afternoon and the fumes clear by Monday, otherwise the fumes foul the face.
     const fr = activeRule(M, st, 'fire_setting');
-    if (p.fire) { spend(M, st, M.economy.fire ?? 1, 'fireCost'); if (!fr && st.open[at]) st.air[at] = Math.max(0, st.air[at] - (M.economy.fumes ?? 0.3)); }
+    if (p.fire) { spend(M, st, ecoOf(M, st).fire ?? 1, 'fireCost'); if (!fr && st.open[at]) st.air[at] = Math.max(0, st.air[at] - (ecoOf(M, st).fumes ?? 0.3)); }
     const airK = st.open[at] ? clamp(st.air[at] * 1.6, 0.3, 1) : 1;
-    let budget = crew * digRate(M, st) * days * moraleK(st) * shiftK * airK;
+    let budget = crew * digRate(M, st) * days * moraleK(st) * shiftK * airK * digK * (st.toggles.bad_air !== false && gasOf(M, st).effect === 'sleep' && st.open[at] && st.air[at] < 0.6 ? 0.5 : 1);
     worked = true;
     while (budget > 0 && p.i < p.cells.length) {
       const c = p.cells[p.i];
       if (cellDone(st, p.kind, c)) { p.i++; continue; }
-      const cost = cellCost(M, st, p.kind, c, p.fire ? (fr ? fr.factor ?? 0.75 : M.economy.fire_factor ?? 0.6) : 0);
+      // Into hot rock, or beside it, only with a cooler near (the month's heat was reckoned at its start).
+      if (st.toggles.heat !== false && hotAt(M, st, c) >= HOT && !coolerNear(M, st, c)) { p.why = 'hot'; break; }
+      let cost = cellCost(M, st, p.kind, c, p.fire ? (fr ? fr.factor ?? 0.75 : ecoOf(M, st).fire_factor ?? 0.6) : 0);
+      if ((rockDef(M, st, c)?.hardness ?? 1) >= 1.3) cost /= hardK;
       const need = (1 - p.prog) * cost;
       if (budget >= need) { budget -= need; p.prog = 0; openCell(M, st, c, p); opened.push(c); p.i++; } else { p.prog += budget / cost; budget = 0; }
       if (st.water[c] > 0.5) break;
@@ -596,6 +653,8 @@ function monthStep(M, st) {
   // Ground.
   if (st.toggles.collapses !== false) collapses(M, st, opened);
   ageTimber(st.timber, st.open, st.water, eco.timber_age ?? 1.5, 2);
+  regrow(M, st);
+  awaken(M, st);
   // Bad air and its victims.
   if (st.toggles.bad_air !== false && st.toggles.deaths !== false) {
     for (const p of st.plans) {
@@ -603,8 +662,11 @@ function monthStep(M, st) {
       const at = p.i > 0 ? p.cells[p.i - 1] : null;
       if (at === null || !st.open[at]) continue;
       const q = st.air[at];
+      const gas = gasOf(M, st);
+      if (gas.effect === 'madness') { if (q < (eco.air?.danger ?? 0.4)) { st.morale = r2(Math.max(0.05, st.morale - 0.04)); if (!st.flags.madness) { st.flags.madness = true; logE(st, 'gas.madness', { where: at }, 'warn', true); } } continue; }
+      if (gas.effect === 'sleep') { if (q < (eco.air?.danger ?? 0.4) && !st.flags.sleep) { st.flags.sleep = true; logE(st, 'gas.sleep', { where: at }, 'warn', true); } continue; }
       if (q < (eco.air?.danger ?? 0.4) && rand(st) < (eco.air?.death ?? 0.05) * (1 - q / (eco.air?.danger ?? 0.4)) * (st.scales.air ?? 1)) {
-        const dead = leave(st, 'miner', 1, 'death', { cause: 'air', where: at });
+        const dead = leave(st, roleFor(M, st, 'dig'), 1, 'death', { cause: 'air', where: at });
         if (dead.length) { st.totals.deaths++; st.grief += 1; logE(st, 'death.air', { name: dead[0].name, where: at }, 'grave', true); }
       }
     }
@@ -612,7 +674,7 @@ function monthStep(M, st) {
   // Riding the rope: without the code's strap, a man may fall from it.
   if (!activeRule(M, st, 'hoist_strap') && st.toggles.deaths !== false && st.toggles.collapses !== false) {
     for (const m of running(M, st).filter((q) => q.d.kind === 'winder')) {
-      if (rand(st) < (M.economy.rope ?? 0.004)) { const d = leave(st, st.staff.carrier ? 'carrier' : 'miner', 1, 'death', { cause: 'rope', where: m.cell }); if (d.length) { st.totals.deaths++; st.grief += 1; logE(st, 'death.rope', { name: d[0].name, where: m.cell }, 'grave', true); } }
+      if (rand(st) < (ecoOf(M, st).rope ?? 0.004)) { const d = leave(st, roleFor(M, st, 'carry') || roleFor(M, st, 'dig'), 1, 'death', { cause: 'rope', where: m.cell }); if (d.length) { st.totals.deaths++; st.grief += 1; logE(st, 'death.rope', { name: d[0].name, where: m.cell }, 'grave', true); } }
     }
   }
   // Wages, food, fodder, upkeep.
@@ -637,13 +699,87 @@ function monthStep(M, st) {
   if (!st.ended && st.treasury < -(eco.debt ?? 300) && (!st.toggles.shares || st.shares.mine < 1)) endMine(M, st, 'ruin');
   if (!st.ended && st.toggles.shares && st.shares.mine < 1) endMine(M, st, 'shares');
   if (!st.ended && st.treasury < -(eco.debt ?? 300) * 2) endMine(M, st, 'ruin');
+  if (!st.ended && st.awake >= 100) endMine(M, st, 'awakened');
   return { month: st.month, events: st.events };
+}
+
+/** The liquid that floods the workings, and the gas that fouls them: a scenario's (water and choking air by default). */
+export const liquidOf = (M, st) => ({ id: 'water', rgb: [0.24, 0.52, 0.78], ...(M.scenarios[st.scenario].liquid || {}) });
+export const gasOf = (M, st) => ({ id: 'bad_air', effect: 'choke', ...(M.scenarios[st.scenario].gas || {}) });
+
+/** The heat of each open cell (src/heat.js), from hot rock and depth, less the coolers'. */
+function heatNow(M, st) {
+  const Hh = ecoOf(M, st).heat || {};
+  if (st.toggles.heat === false) { st.heat.fill(0); return; }
+  const hot = Object.values(M.rocks).some((r) => r.heat) || Hh.depth;
+  if (!hot) return;
+  const coolers = running(M, st).filter((m) => m.d.kind === 'cooler').map((m) => ({ cell: m.cell, reach: m.d.reach / cellM(M), power: m.d.power ?? 1 }));
+  st.heat = heatField(st.g, st.open, { rockHeat: (j) => rockDef(M, st, j)?.heat ?? 0, depth: Hh.depth ?? 0, below: (i) => { const [x, z] = xzOf(st, i); return topAt(st, x) - z; }, coolers });
+  // Burns, now and then, where it is hot but not yet past bearing.
+  for (const p of st.plans) {
+    if (p.state !== 'active' || p.i < 1) continue;
+    const at = p.cells[p.i - 1]; const h = st.heat[at];
+    if (h > (Hh.harm ?? 0.35) && h < (Hh.stop ?? 0.55) && rand(st) < (Hh.burn ?? 0.05)) { st.injured++; st.totals.injuries++; logE(st, 'heat.burn', { where: at }, 'warn'); }
+  }
+}
+
+/** The heat of a cell's own rock and its closed neighbours' (before any cooler). */
+function hotAt(M, st, c) {
+  let h = st.open[c] ? 0 : rockDef(M, st, c)?.heat ?? 0; const nb = [];
+  for (const j of neighbours(st.g, c, nb)) if (!st.open[j] && j !== c) h = Math.max(h, rockDef(M, st, j)?.heat ?? 0);
+  return h;
+}
+/** Whether a running cooler reaches a cell (in cells, as the crow flies). */
+function coolerNear(M, st, c) {
+  const [x, z] = xzOf(st, c);
+  return running(M, st).some((m) => { if (m.d.kind !== 'cooler') return false; const [mx, mz] = xzOf(st, m.cell); return Math.abs(mx - x) + Math.abs(mz - z) <= m.d.reach / cellM(M); });
+}
+
+/** Living rock grows back into the workings that are not held by props or runes. */
+function regrow(M, st) {
+  if (st.toggles.regrowth === false) return;
+  const nb = []; let n = 0;
+  for (let c = 0; c < st.open.length; c++) {
+    if (!st.open[c] || st.timber[c] > 0 || st.kind[c] === K.old || isPortal(st, c)) continue;
+    let g = 0;
+    for (const j of neighbours(st.g, c, nb)) if (!st.open[j]) g = Math.max(g, rockDef(M, st, j)?.regrow ?? 0);
+    if (g > 0 && rand(st) < g) { st.open[c] = 0; st.kind[c] = 0; st.water[c] = 0; n++; for (const p of st.plans) { const k = p.cells.indexOf(c); if (k >= 0 && !p.cancelled && p.kind !== 'stope') { p.state = 'active'; p.i = Math.min(p.i, k); } } }
+  }
+  if (n) { st.totals.regrown = (st.totals.regrown || 0) + n; logE(st, 'rock.regrow', { n }, 'warn', !st.flags.regrowSeen); st.flags.regrowSeen = true; resettle(st.g, st.open, st.water); }
+}
+
+/**
+ * The awakening of the deep (a fantasy scenario's `awakening`): it rises with the depth of the
+ * workings, the ore taken and cursed veins, and falls back a little each month and with
+ * offerings; past its thresholds the deep stirs (tremors, creatures where the workings reach
+ * deepest), and at 100 the venture ends.
+ */
+function awaken(M, st) {
+  const A = M.scenarios[st.scenario].awakening;
+  if (!A || st.toggles.awakening === false) return;
+  const deep = st.totals.deepest;
+  const rise = ((A.depth ?? 0.2) * Math.max(0, deep - (A.from ?? 30)) / 10 + (A.ore ?? 0.3) * st.monthCells) * (st.scales.awakening ?? 1);
+  st.awake = r2(Math.max(0, st.awake + rise - (A.decay ?? 0.3)));
+  st.awakeMax = Math.max(st.awakeMax, st.awake);
+  for (const th of A.thresholds || []) {
+    if (st.awake >= th.at && !st.flags[`awake:${th.at}`]) {
+      st.flags[`awake:${th.at}`] = true;
+      logE(st, `awake.${th.event}`, { n: th.at }, 'grave', true);
+      if (th.event === 'stir' || th.event === 'rise') {
+        // Creatures come up where the workings reach deepest.
+        let low = -1; for (let c = 0; c < st.open.length; c++) if (st.open[c] && (low < 0 || xzOf(st, c)[1] < xzOf(st, low)[1])) low = c;
+        if (low >= 0 && st.toggles.creatures !== false) { const [x, z] = xzOf(st, low); for (let y = 0; y < st.massif.ny; y++) st.massif.creature[x + st.massif.nx * (y + st.massif.ny * z)] = 1; st.warded[low] = 0; }
+      }
+      if (th.event === 'tremor' && st.toggles.collapses !== false) st.flags.tremor = st.month;
+    }
+    if (st.awake < th.at - 15) st.flags[`awake:${th.at}`] = false;
+  }
 }
 
 function flooded(st) { let n = 0; for (let c = 0; c < st.open.length; c++) if (st.open[c] && st.water[c] > 0.5) n++; return n; }
 
 function creaturesNear(st, c) {
-  if (!st.toggles.fantasy) return false;
+  if ((!st.toggles.fantasy && !st.fantasy) || st.toggles.creatures === false) return false;
   const [x, z] = xzOf(st, c);
   for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) {
     const X = x + dx; const Z = z + dz; if (X < 0 || Z < 0 || X >= st.g.nx || Z >= st.g.nz) continue;
@@ -669,6 +805,18 @@ function openCell(M, st, c, p) {
     if (Object.keys(L.metals).length) {
       addLoad(st.stock.under, L);
       const cr = cellRock(M, st, x, z);
+      st.monthCells += part;
+      // A cursed vein wakes the deep; a hungry one takes a digger now and then (a fantasy's ores).
+      const od = M.ores[cr.ore];
+      if (od.curse && st.toggles.curses !== false) {
+        st.awake = r2(st.awake + od.curse * part); st.cursed++;
+        if (!st.flags[`curse:${cr.ore}`]) { st.flags[`curse:${cr.ore}`] = true; logE(st, 'ore.cursed', { ore: cr.ore }, 'warn', true); }
+        if (od.hungry && rand(st) < od.hungry * part) {
+          const role = roleFor(M, st, 'dig');
+          const v = st.toggles.deaths !== false ? leave(st, role, 1, 'death', { cause: 'hungry', where: c }) : leave(st, role, 1, 'quit');
+          if (v.length) { if (st.toggles.deaths !== false) { st.totals.deaths++; st.grief += 1; } logE(st, st.toggles.deaths !== false ? 'death.hungry' : 'ore.hungry_fled', { name: v[0].name, where: c }, 'grave', true); }
+        }
+      }
       if (!st.flags[`ore:${cr.ore}`]) { st.flags[`ore:${cr.ore}`] = true; logE(st, 'ore.first', { ore: cr.ore }, 'good', true); }
       // A vein that pinches out: ore behind, barren rock ahead along the plan.
       p.lastOre = st.month;
@@ -684,7 +832,7 @@ function openCell(M, st, c, p) {
     const q = cellOf(st, X, Z); if (!st.known[q]) st.known[q] = 1;
   }
   if (p.timber) {
-    const cost = M.economy.timber_cost ?? 1;
+    const cost = ecoOf(M, st).timber_cost ?? 1;
     spend(M, st, cost, 'timberCost'); st.timber[c] = 100;
   }
   // Breaking into old workings.
@@ -695,12 +843,12 @@ function openCell(M, st, c, p) {
     const o = st.massif.olds[id - 1];
     let wet = 0;
     for (const [ox, oz] of o.cells) { const oc = cellOf(st, ox, oz); if (st.open[oc]) continue; st.open[oc] = 1; st.kind[oc] = K.old; st.known[oc] = 2; wet += st.water[oc]; }
-    logE(st, o.kind === 'hall' ? 'old.hall' : 'old.found', { cells: o.cells.length, flooded: o.flooded, creatures: o.creatures && st.toggles.fantasy }, o.flooded ? 'grave' : 'good', true);
+    logE(st, o.kind === 'hall' ? 'old.hall' : o.kind === 'cavern' ? (o.flooded ? 'old.sea' : 'old.cavern') : 'old.found', { cells: o.cells.length, flooded: o.flooded, creatures: o.creatures && st.toggles.fantasy }, o.flooded ? 'grave' : 'good', true);
     if (o.flooded && wet > 0 && st.toggles.water !== false) {
       st.totals.floods++;
       // The water rushes in: those at the face may not get out (more likely the more water there is).
-      if (st.toggles.deaths !== false && wet >= 3 && rand(st) < (M.economy.inrush_death ?? 0.35) * Math.min(1, wet / 12) * (st.scales.water ?? 1)) {
-        const dead = leave(st, 'miner', 1, 'death', { cause: 'water', where: c });
+      if (st.toggles.deaths !== false && wet >= 3 && rand(st) < (ecoOf(M, st).inrush_death ?? 0.35) * Math.min(1, wet / 12) * (st.scales.water ?? 1)) {
+        const dead = leave(st, roleFor(M, st, 'dig'), 1, 'death', { cause: 'water', where: c });
         if (dead.length) { st.totals.deaths++; st.grief += 1; logE(st, 'death.water', { name: dead[0].name, where: c }, 'grave', true); }
       } else { st.injured++; st.totals.injuries++; }
     }
@@ -710,13 +858,13 @@ function openCell(M, st, c, p) {
 function haul(M, st) {
   const U = st.stock.under;
   if (U.t <= 0.01) { st.haulLast = { carried: 0, wound: 0, limit: null }; return; }
-  const H = M.economy.haul || {};
+  const H = ecoOf(M, st).haul || {};
   // The workings' reach: how far ore travels (the open cells' mean distance from a portal).
   const P = portals(st);
   const d = distances(st.g, st.open, P);
   let sum = 0; let n = 0; for (let c = 0; c < d.length; c++) if (st.open[c] && d[c] !== Infinity) { sum += d[c]; n++; }
   const far = n ? (sum / n) * cellM(M) : 0;
-  const carry = (st.staff.carrier || 0) * (H.carrier ?? 20) * moraleK(st) / (1 + far / (H.distance ?? 60)) * (st.shifts === 2 ? 1.5 : 1);
+  const carry = staffOf(M, st, 'carry', true) * (H.carrier ?? 20) * moraleK(st) / (1 + far / (H.distance ?? 60)) * (st.shifts === 2 ? 1.5 : 1);
   // Ore from below the lowest adit must be wound up a shaft.
   const aditZ = Math.min(...P.filter((c) => !['shaft', 'air'].includes(KIND_OF[st.kind[c]])).map((c) => xzOf(st, c)[1]), Infinity);
   let lowest = Infinity; for (let c = 0; c < st.open.length; c++) if (st.open[c] && st.kind[c] !== K.old) lowest = Math.min(lowest, xzOf(st, c)[1]);
@@ -746,8 +894,8 @@ function smelt(M, st) {
   const out = { smelted: 0, metals: {}, charcoal: 0 };
   if (Sf.t <= 0.01) { st.smeltLast = out; return; }
   const B = M.buildings;
-  let rec = M.economy.recovery ?? 0.5; let charK = 1;
-  let staff = st.staff.smelter || 0;
+  let rec = ecoOf(M, st).recovery ?? 0.5; let charK = 1;
+  let staff = staffOf(M, st, 'smelt', true);
   for (const [id, b] of Object.entries(st.buildings)) { const d = B[id]; if (d.stage === 'dress' && staff >= d.staff) { staff -= d.staff; rec += d.recovery; charK *= d.charcoal_k ?? 0.8; } }
   const furnace = Object.keys(st.buildings).map((id) => B[id]).find((d) => d.stage === 'smelt');
   if (!furnace || staff < furnace.staff) { st.smeltLast = out; return; }
@@ -761,6 +909,9 @@ function smelt(M, st) {
     let units = (kg * rec * (pd.recovery ?? 1)) / pd.unit_kg;
     if (pd.needs === 'refine' && !cupel) units *= pd.unrefined ?? 0;
     if (units <= 0) continue;
+    // The mountain's tithe (a fantasy charter's): its part of what is smelted, taken at once.
+    const ti = activeRule(M, st, 'tithe');
+    if (ti) { const t = units * (ti.share ?? 0.1); units -= t; st.totals.tithe = r2((st.totals.tithe || 0) + t); }
     st.stock.products[p] = r2(st.stock.products[p] + units);
     st.totals.produced[p] = r2(st.totals.produced[p] + units);
     out.metals[p] = r2(units);
@@ -774,7 +925,7 @@ function smelt(M, st) {
 }
 
 function collapses(M, st, opened) {
-  const eco = M.economy; const C = eco.collapse || {};
+  const eco = ecoOf(M, st); const C = eco.collapse || {};
   const strength = new Float32Array(st.open.length); const nb = [];
   for (let c = 0; c < st.open.length; c++) {
     if (!st.open[c]) continue;
@@ -783,18 +934,19 @@ function collapses(M, st, opened) {
     for (const j of neighbours(st.g, c, nb)) if (!st.open[j]) { const rd = rockDef(M, st, j); if (rd) { s += rd.strength; n++; } }
     strength[c] = n ? s / n : 1;
   }
-  const P = fallChance(st.g, st.open, { strength, timber: st.timber, wet: st.water, base: C.base ?? 0.03, span: C.span ?? 0.5, wetK: C.wet ?? 1.5, hold: C.hold ?? 0.95, scale: st.scales.collapse ?? 1 });
+  const tremor = st.flags.tremor && st.month - st.flags.tremor < 3 ? 3 : 1;
+  const P = fallChance(st.g, st.open, { strength, timber: st.timber, wet: st.water, base: C.base ?? 0.03, span: C.span ?? 0.5, wetK: C.wet ?? 1.5, hold: C.hold ?? 0.95, scale: (st.scales.collapse ?? 1) * tremor });
   // Where people are: the headings' faces, and the pumps' men.
   const busy = new Map();
-  for (const p of st.plans) if (p.state === 'active' && !p.why && p.i > 0) busy.set(p.cells[p.i - 1], 'miner');
-  for (const m of running(M, st)) if (M.machines[m.type].staff) busy.set(m.cell, 'pumpman');
+  for (const p of st.plans) if (p.state === 'active' && !p.why && p.i > 0) busy.set(p.cells[p.i - 1], roleFor(M, st, 'dig'));
+  for (const m of running(M, st)) if (M.machines[m.type].staff) busy.set(m.cell, roleFor(M, st, 'machines'));
   for (let c = 0; c < P.length; c++) {
     if (!P[c] || isPortal(st, c) && st.kind[c] === K.shaft && st.timber[c] > 50) continue;
     if (rand(st) >= P[c]) continue;
     // Knockers in a fantasy mine knock before the ground goes: no one is caught.
-    const warned = st.toggles.fantasy && st.warded[c];
+    const warned = (st.toggles.fantasy || st.fantasy) && st.warded[c];
     st.open[c] = 0; st.rubble[c] = 1; st.timber[c] = 0; st.kind[c] = 0; st.totals.collapses++;
-    const who = busy.get(c);
+    const who = busy.get(c) || null;
     let dead = null;
     if (who && !warned) {
       if (st.toggles.deaths !== false && rand(st) < (C.death ?? 0.4)) {
@@ -810,7 +962,7 @@ function collapses(M, st, opened) {
 }
 
 function costs(M, st) {
-  const eco = M.economy;
+  const eco = ecoOf(M, st);
   let wages = 0;
   for (const [role, d] of Object.entries(M.roles)) wages += (st.staff[role] || 0) * d.wage;
   wages = r2(wages * st.pay * (st.shifts === 2 ? eco.night_pay ?? 1.3 : 1) * (st.scales.wages ?? 1));
@@ -857,8 +1009,11 @@ function costs(M, st) {
 }
 
 function morale(M, st) {
-  const eco = M.economy;
+  const eco = ecoOf(M, st);
   let target = 0.65 + (st.pay - 1) * 1.1 + ([-0.2, 0, 0.1][st.food] ?? 0) - (st.shifts === 2 ? 0.15 : 0) - Math.min(0.4, st.grief * 0.12) - (st.unpaid ? 0.25 : 0);
+  // Trades that want more than bread (a dwarf his ale): unhappy when the food is short of it.
+  let thirsty = 0; let all = 0; for (const [id, d] of Object.entries(M.roles)) { all += st.staff[id] || 0; if ((d.thirst ?? 0) > st.food) thirsty += st.staff[id] || 0; }
+  if (all) target -= 0.25 * (thirsty / all);
   let bad = 0; let n = 0; for (const p of st.plans) if (p.state === 'active' && p.i > 0) { n++; if (st.air[p.cells[p.i - 1]] < 0.6) bad++; }
   if (n) target -= 0.15 * (bad / n);
   target = clamp(target, 0.05, 1);
@@ -927,6 +1082,15 @@ function rules(M, st, moy) {
     logE(st, 'share.drawing', { lire: take }, 'good');
   }
   // A pit not worked for so long is lost (warned a month before).
+  // An oath not to dig below a depth (a fantasy charter's): broken once, the deep wakes.
+  const oa = activeRule(M, st, 'oath_depth');
+  if (oa && !st.flags.oathBroken && st.totals.deepest > (oa.metres ?? 60)) { st.flags.oathBroken = st.month; if (st.toggles.awakening !== false) st.awake = r2(st.awake + (oa.awake ?? 20)); logE(st, 'rule.oath_broken', { metres: oa.metres }, 'grave', true); }
+  // A yearly feast for the council (a fantasy charter's): held if the chest can bear it.
+  const fe = activeRule(M, st, 'feast');
+  if (fe && st.month % (fe.every ?? 12) === 0) {
+    if (st.treasury >= (fe.cost ?? 20)) { spend(M, st, fe.cost ?? 20, 'feasts'); st.morale = r2(Math.min(1, st.morale + (fe.morale ?? 0.1))); logE(st, 'rule.feast', { lire: fe.cost }, 'good'); }
+    else { st.morale = r2(Math.max(0.05, st.morale - (fe.morale ?? 0.1) * 2)); if (st.toggles.awakening !== false && M.scenarios[st.scenario].awakening) st.awake = r2(st.awake + (fe.awake ?? 5)); logE(st, 'rule.feast_missed', {}, 'warn', true); }
+  }
   // Before work begins, a new pit must be worked within `start` months; once begun, one left
   // unworked for `months` is lost (`house` months when a house stands over it).
   const fu = activeRule(M, st, 'forfeit_unworked');
@@ -982,7 +1146,9 @@ function goals(M, st) {
     else if (gl.kind === 'drain_adit') met = st.totals.drainCells * cellM(M) >= gl.target;
     else if (gl.kind === 'depth') met = st.totals.deepest >= gl.target;
     else if (gl.kind === 'shares') met = st.toggles.shares && st.shares.mine / st.shares.total >= gl.target;
-    else if (gl.kind === 'years' || gl.kind === 'no_deaths') met = false;   // judged at the end
+    else if (gl.kind === 'product') met = (st.totals.produced[gl.product] || 0) >= gl.target;
+    else if (gl.kind === 'halls') met = st.massif.olds.filter((o) => o.kind === 'hall' && o.cells.some(([x, z]) => st.open[cellOf(st, x, z)])).length >= gl.target;
+    else if (gl.kind === 'years' || gl.kind === 'no_deaths' || gl.kind === 'calm') met = false;   // judged at the end
     if (met) { gl.met = true; gl.when = st.month; logE(st, 'goal.met', { id: gl.id }, 'good', true); }
   }
 }
@@ -992,6 +1158,7 @@ function endMine(M, st, why) {
   for (const gl of st.goals) {
     if (gl.kind === 'years' && st.totals.monthsWorked / 12 >= gl.target) { gl.met = true; gl.when = st.month; }
     if (gl.kind === 'no_deaths' && st.totals.deaths === 0 && st.month / 12 >= gl.target) { gl.met = true; gl.when = st.month; }
+    if (gl.kind === 'calm' && st.awakeMax <= gl.target && st.totals.monthsWorked >= 12) { gl.met = true; gl.when = st.month; }
   }
   st.ended = { why, month: st.month };
   logE(st, `end.${why}`, {}, why === 'time' || why === 'closed' ? 'info' : 'grave', true);
@@ -1040,7 +1207,7 @@ export function loadMine(M, s) {
 /** The mine's fingerprint (16 hex digits): two replays of the same save agree. */
 export function mineFingerprint(st) {
   const bits = (a) => { let h = 0x811c9dc5; for (let i = 0; i < a.length; i++) { h ^= Math.round(a[i] * 64); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); };
-  return fnv({ month: st.month, open: bits(st.open), water: bits(st.water), timber: bits(st.timber), known: bits(st.known), treasury: st.treasury, purse: st.purse, stock: st.stock, prices: st.prices, totals: st.totals, staff: st.staff, shares: st.shares, memorial: st.memorial, morale: st.morale, rng: st.rng, ended: st.ended });
+  return fnv({ month: st.month, open: bits(st.open), water: bits(st.water), timber: bits(st.timber), known: bits(st.known), treasury: st.treasury, purse: st.purse, stock: st.stock, prices: st.prices, totals: st.totals, staff: st.staff, shares: st.shares, memorial: st.memorial, morale: st.morale, rng: st.rng, ended: st.ended, awake: st.awake });
 }
 
 /** What the player has done so far, for a step-by-step guide: true or false a step. */
@@ -1056,7 +1223,7 @@ export function mineFacts(M, st) {
     ore: Object.values(st.stock.under.metals).some((v) => v > 0) || Object.keys(st.flags).some((k) => k.startsWith('ore:')),
     winder: winders > 0, pump: pumps > 0, fan: fans > 0, timber: st.timber.some((t) => t > 0), furnace,
     produced: Object.values(st.totals.produced).some((v) => v > 0), sold: Object.values(st.totals.sold).some((v) => v > 0),
-    water: st.open.some((o, c) => o && st.water[c] > 0.2), badAir: st.open.some((o, c) => o && st.air[c] < 0.6), month: st.month,
+    water: st.open.some((o, c) => o && st.water[c] > 0.2), awake: st.awake, hot: st.heat.some((h) => h > 0.3), badAir: st.open.some((o, c) => o && st.air[c] < 0.6), month: st.month,
   };
 }
 

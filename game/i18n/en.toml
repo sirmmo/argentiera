@@ -1,6 +1,12 @@
 # Argentiera: English texts. {name} placeholders are filled in by the game.
 
 [ui]
+fantasy_badge_short = "Fantasy"
+fantasy_badge = "Fantasy mode: nothing in the Hollow Mountain is history. The rules of the mine and of the earth are invented for play."
+new_fantasy_sub = "Dwarven halls, ley lines, a fallen star, and the deep that wakes"
+new_fantasy = "The Hollow Mountain (fantasy)"
+new_history_sub = "A silver mine under the mining code of Massa: every rule sourced"
+new_history = "Massa, 1310 (history)"
 tagline = "A silver mine in the hills of Massa, around 1310: dig, drain, timber, smelt, and answer to your partners and the mining code."
 new = "New mine"
 resume = "Resume your mine"
@@ -121,6 +127,10 @@ p3 = "First, prospect: use Prospect ▸ Survey to look for signs on the hillside
 go = "Begin"
 
 [g]
+awake_help = "How awake the deep is. It rises the deeper and greedier you dig, and with cursed veins; offerings calm it; at 100 the venture ends."
+awake = "The deep"
+heat = "Heat"
+heat_help = "The worst heat at a working face, from the fire layer and the depth. Past 55% nobody can work there without frost runes."
 treasury = "Pit's chest"
 purse = "Your purse"
 trente = "trente"
@@ -174,6 +184,8 @@ name = "Keep the pit going"
 text = "Now run the mine: follow the ore, timber weak ground, pump or drain the water, ventilate the far faces, pay your calls, and keep the men safe until 1335."
 
 [why]
+hot = "{kind} {id} is too hot to work: set frost runes near the face (Machines)."
+awake = "The deep is {n}/100 awake: make an offering (Works), dig less greedily, or keep away from cursed veins."
 flooded = "{kind} {id} is flooded: put a pump where the water is (bailing buckets anywhere, bigger pumps in a shaft), or drive a drainage adit below it."
 bad-air = "The air at {kind} {id} is too foul to work: open a second way to the surface, or set bellows or a fan."
 no-crew = "{kind} {id} has no miners: give it a crew in Dig, or hire miners in People."
@@ -185,12 +197,18 @@ purse = "Your purse is low: a call from the partners may cost you shares."
 owed = "Wages are owed: the men will not stay long unpaid."
 
 [whyshort]
+hot = "too hot"
 flooded = "flooded"
 bad-air = "bad air"
 no-crew = "no crew"
 creatures = "creatures"
 
 [goal]
+years_k = "Work the mountain for fifteen years"
+calm = "Never let the deep pass 60"
+halls = "Open two of the dwarves' halls"
+starmetal = "Smelt 20 ingots of star-metal"
+moonsilver = "Produce 150 marks of moonsilver"
 silver = "Produce 400 marks of silver"
 drain = "Drive a drainage adit 40 m long"
 safe = "Ten years without a death"
@@ -269,6 +287,7 @@ unknown = "You have not seen that rock yet."
 machine = "That machine cannot stand there."
 
 [ok]
+lantern = "The lantern shows {n} cells of ore near the workings."
 machine = "{name} set up."
 pit = "Trial pit dug: {n} cells of ore seen."
 survey = "Survey done: {n} signs on the hillside (yellow flags)."
@@ -371,6 +390,8 @@ name = "Rock"
 text = ""
 
 [machines]
+cooler_nums = "cools {reach} m of workings"
+era_fantasy = "fantasy"
 intro = "Massa's code knows the rope and the windlass, buckets and drainage adits. Horse whims, pumps, fans and bellows are Agricola's, from German mines of 1556: switch them off in the options for a stricter 1310."
 era_1310 = "c. 1310"
 era_1556 = "Agricola, 1556"
@@ -451,6 +472,7 @@ memorial = "Those who died"
 memorial_line = "{name}, {role}, died {date}: {cause}."
 
 [cause]
+hungry = "taken by the hungry vein"
 collapse = "a fall of ground"
 air = "overcome by bad air"
 water = "drowned when water broke in"
@@ -474,6 +496,9 @@ name = "Cupel (refining hearth)"
 text = "Refines silver out of the lead. Without it, only half the silver's worth is paid."
 
 [works]
+offer = "Make an offering ({cost} crowns)"
+offering_text = "Gifts left at the deepest face calm the deep by {n} (now {now}/100)."
+offering = "An offering to the deep"
 autosell = "Sell the metal as soon as it is made, whatever the price"
 intro = "Ore comes up as rock with a little metal in it. Sorting and washing it, then smelting and refining, turn it into silver, lead and copper to sell."
 built = "Built."
@@ -499,7 +524,7 @@ unit = "hundredweight"
 name = "Starsilver"
 unit = "mark"
 [product.gems]
-name = "Glowing crystals"
+name = "Crystals"
 unit = "stone"
 
 [shares]
@@ -541,6 +566,8 @@ death_note = "Mining has always cost lives. Agricola wrote of falls, bad air, wa
 water_note = "Water is the miner's oldest enemy: pumps lift it, a drainage adit lower down carries it away for nothing."
 
 [report]
+awake = "The deep's waking, at most"
+moonsilver = "Moonsilver produced"
 lede = "From {from} to {to}: {years} years."
 silver = "Silver produced"
 products = "Other metals"
@@ -559,6 +586,7 @@ new = "A new mine"
 title = "Title"
 
 [report.end]
+awakened = "The deep has woken"
 time = "1335: Siena takes Massa"
 closed = "You closed the pit"
 ruin = "The pit is ruined"
@@ -587,6 +615,24 @@ p4 = "Ore comes up by windlass or whim and carriers; the furnace and the cupel t
 p5 = "With shares on, you are one partner among several, under Massa's mining code: pay your calls or lose your shares, and keep the code's rules. Every rule is cited in the codex and in DATA.md."
 
 [ev]
+"end.awakened" = "The deep has woken: the mountain is no longer yours to dig."
+"rock.regrow" = "The living rock grew back into {n} cells of the workings."
+"heat.burn" = "A digger was burned at {where}: the fire layer is close."
+"rule.feast_missed" = "No crowns for the council's feast: spirits sink, and the deep stirs."
+"rule.feast" = "The council's feast was held ({lire} crowns): spirits rise."
+"rule.oath_broken" = "The workings passed {metres} m: the charter's oath is broken, and the deep knows it."
+"old.cavern" = "The diggers broke into a great cavern."
+"old.sea" = "The diggers broke into a sea of mana in the dark: it pours into the workings."
+"ore.hungry_fled" = "The blood-gold reached for {name} at {where}, who ran and did not come back."
+"death.hungry" = "The blood-gold took {name} at {where}."
+"ore.cursed" = "The diggers broke into {ore}: the deep stirs at it."
+"prospect.lantern" = "The lantern shows {found} cells of ore."
+"gas.sleep" = "Dream-damp at {where}: the diggers grow drowsy and slow; fresh air or enchanted bellows will clear it."
+"gas.madness" = "Dream-damp at {where}: the diggers see things, and their spirits sink."
+"awake.rise" = "The deep rises ({n}): make offerings, or stop digging deeper, or it will wake."
+"awake.stir" = "Something stirs in the deepest workings ({n}): creatures bar the way until warded."
+"awake.tremor" = "The mountain trembles: the deep is waking ({n}). Falls of ground are likelier for a while."
+"awake.offering" = "An offering at the deepest face: the deep settles to {n}."
 "share.bought" = "You bought a forfeited trenta for {price} lire."
 "fantasy.warded" = "Lanterns and offerings in the old hall: the knockers are at peace, and will knock before the ground goes."
 "prospect.survey" = "The survey found {n} signs on the hillside."
@@ -633,6 +679,7 @@ p5 = "With shares on, you are one partner among several, under Massa's mining co
 "end.unworked" = "The pit is lost as unworked."
 
 [codex]
+fantasy_note = "You are in the fantasy mode. The codex is real history: Agricola's book and Massa's code; the Hollow Mountain is not."
 intro = "Georgius Agricola's De re metallica (Basel, 1556) is the great book of early mining, and its woodcuts show every machine and method. They are two centuries later than Massa's code, and German, not Tuscan. Quotes are from Herbert and Lou Henry Hoover's translation (1912). Tap a picture."
 credit = "Woodcut from Georgius Agricola, De re metallica (Basel, 1556); scan via Wikimedia Commons (Hoover 1912 edition, Dover 1950 reprint), public domain."
 credit_short = "Agricola 1556, Book {book}"
@@ -751,8 +798,263 @@ name = "green copper ore"
 [ore.starsilver]
 name = "starsilver"
 [ore.crystal]
-name = "glowing crystals"
+name = "glowing crystal geodes"
 
 [label2]
 outcrop = "rusty outcrop"
 old = "old pit"
+
+
+
+[scenario.kingdom]
+intro = "A mountain over the old halls of the dwarves: a fire layer at its root, a sea of mana in its dark, a fallen star on its flank, a ley line through it, veins of moonsilver and adamant, cursed blood-gold, and rock that grows back. You hold 6 of the council's 24 stones. Dig for moonsilver and star-metal, keep the mana out and the dream-damp away, prop your workings with runes, and do not wake the deep."
+dates = "Fantasy · the Mountain King's charter, 25 years"
+name = "The Hollow Mountain"
+
+[date]
+fantasy = "{month}, year {n} of the charter"
+
+[preset.wanderer]
+desc = "Gentle mana, no collapses, no curses or regrowth, kind prices, no deaths, no council: learn the deep."
+name = "Wanderer"
+
+[preset.delver]
+desc = "The mountain as it is: mana, dream-damp, heat, living rock, curses, creatures, the council and the waking deep."
+name = "Delver"
+
+[preset.deepking]
+desc = "Everything on and harsh: more mana, worse damp, weaker rock, a deep that wakes faster. No guide."
+name = "Deep King"
+
+[toggle.awakening]
+desc = "Digging deep and greedily wakes the deep: tremors, creatures, and at last the end."
+name = "The waking deep"
+
+[toggle.heat]
+desc = "The fire layer and the depth make faces too hot to work without frost runes."
+name = "Heat"
+
+[toggle.creatures]
+desc = "Things in the old halls and caverns that the diggers will not pass until warded."
+name = "Creatures"
+
+[toggle.curses]
+desc = "Blood-gold wakes the deep, and is hungry."
+name = "Cursed veins"
+
+[toggle.regrowth]
+desc = "The green living rock grows back into workings without runes."
+name = "Living rock"
+
+[rock.loam]
+name = "dark loam"
+
+[rock.greystone]
+name = "greystone"
+
+[rock.blackslate]
+name = "black slate"
+
+[rock.moonlime]
+name = "moonlime (full of mana)"
+
+[rock.livingrock]
+name = "living rock (grows back)"
+
+[rock.emberstone]
+name = "emberstone (the fire layer)"
+
+[rock.impactite]
+name = "shattered star-rock"
+
+[ore.moonsilver]
+name = "moonsilver"
+
+[ore.adamant]
+name = "adamant (deep iron)"
+
+[ore.starmetal]
+name = "star-metal"
+
+[ore.bloodgold]
+name = "blood-gold (cursed)"
+
+[product.moonsilver]
+unit = "mark"
+name = "Moonsilver"
+
+[product.adamant]
+unit = "ingot"
+name = "Adamant"
+
+[product.starmetal]
+unit = "ingot"
+name = "Star-metal"
+
+[product.redgold]
+unit = "mark"
+name = "Red gold"
+
+[machine.dwarvenlift]
+text = "A counterweighted cage on chains, minded by one: deep and quick."
+name = "Dwarven lift"
+
+[machine.golem]
+text = "A clay golem that works a pump in a shaft without rest, and wants no wages."
+name = "Pump-golem"
+
+[machine.undine]
+text = "A bound undine draws the mana away from any working; it needs a gnome to keep the bond."
+name = "Water-spirit"
+
+[machine.runebellows]
+text = "Bellows that blow by themselves, clearing the dream-damp from a far face."
+name = "Enchanted bellows"
+
+[machine.frostrune]
+text = "Runes of frost cut into the wall: they cool the faces near the fire layer."
+name = "Frost runes"
+
+[building.runeforge]
+text = "Refines the moonsilver and the red gold. Without it, half their worth is paid."
+name = "Rune-forge"
+
+[role.dwarf]
+text = "Diggers, at their best in hard rock (1.7 times as fast); they want ale with their bread."
+name = "Dwarves"
+
+[role.kobold]
+text = "Cheap diggers, slower, but no creature frightens them."
+name = "Kobolds"
+
+[role.troll]
+text = "They carry as three."
+name = "Trolls"
+
+[role.gnome]
+text = "They mind the machines, each as two; they like a drop of ale."
+name = "Gnomes"
+
+[role.smith]
+text = "Sorters, smelters and rune-smiths."
+name = "Smiths"
+
+[prospect.lantern]
+text = "A lantern that shows ore through the rock within a few metres of your workings."
+name = "The delver's lantern"
+
+[scn.kingdom.welcome]
+p3 = "First, prospect: Prospect ▸ Survey the slopes, then tap a glinting outcrop and assay it. Time passes only when you press Next month or Run. Dig greedily and deep, and the deep wakes."
+p2 = "The guide tells you what to do next. The gauges along the top are the council's chest, your purse and stones, the moonsilver price, the mana, the air, the runes, your guild, the heat at the faces and how awake the deep is."
+p1 = "This is the mountain cut open: the rock you know is bright, the rest dark. The violet line is the mana table: below it, mana seeps into the workings. Far below lies the fire layer; somewhere in the dark, the old halls and a sea of mana."
+title = "The Hollow Mountain"
+
+[scn.kingdom.g]
+treasury = "Council's chest"
+air_help = "The worst air at a working face: dream-damp makes the diggers drowsy and slow."
+timber_help = "Rune-propped cells, and how bright their runes still are. Runes fade, faster in mana."
+timber = "Runes"
+trente = "stones"
+water_help = "Cells flooded with mana. The bar is the dry share."
+water = "Mana"
+
+[scn.kingdom.unit]
+per_mark = "crowns/mark"
+lire = "crowns"
+
+[scn.kingdom.label]
+table = "mana table"
+
+[scn.kingdom.cell]
+below_table = "{m} m below it: mana seeps in here"
+table = "Mana table"
+
+[scn.kingdom.guide.prospect]
+text = "Prospect ▸ Survey the slopes (yellow flags), then tap a glinting outcrop and Assay it. Later the delver's lantern shows ore near your workings."
+
+[scn.kingdom.guide.open]
+text = "Dig ▸ Shaft: tap the surface over the ore and how deep to go; or Dig ▸ Adit into the slope. A drainage adit low on the slope carries the mana away."
+
+[scn.kingdom.guide.haul]
+text = "Ore must come up: a dwarven lift or a windlass on the shaft's collar, and trolls to carry it (People)."
+
+[scn.kingdom.guide.smelt]
+text = "Works ▸ build the furnace and the rune-forge, and hire smiths."
+
+[scn.kingdom.guide.sell]
+text = "Works ▸ the market: sell moonsilver, adamant, star-metal and crystals when the price is good. The Mountain King takes his tithe as it is smelted."
+
+[scn.kingdom.guide.keep]
+name = "Keep delving"
+text = "Now delve: follow the veins, rune-prop weak and living rock, pump or drain the mana, freshen the far faces, cool the hot ones, make offerings, and do not wake the deep in 25 years."
+
+[scn.kingdom.why]
+bad-air = "The dream-damp at {kind} {id} is too thick: open a second way out, or set enchanted bellows."
+flooded = "{kind} {id} is flooded with mana: set a water-spirit or a pump-golem where it stands, or drive a drainage adit below it."
+
+[scn.kingdom.prospect]
+intro = "Prospecting is cheap and tells you where to dig."
+
+[scn.kingdom.prospect.survey]
+text = "Walk the mountain for glints, warm springs and the hum of veins. Yellow flags mark what you find."
+name = "Survey the slopes"
+
+[scn.kingdom.prospect.assay]
+text = "A smith tests a sample: how much of each metal a tonne of that ore holds."
+name = "Assay"
+
+[scn.kingdom.machines]
+intro = "The guild's machines: lifts, golems, water-spirits, enchanted bellows and frost runes, as well as buckets and the plain windlass. All of it is fantasy."
+
+[scn.kingdom.people]
+food_2 = "Bread and ale"
+intro = "The guild: dwarves dig hard rock best and want ale; kobolds are cheap and fearless; trolls carry; gnomes mind the machines; smiths smelt."
+
+[scn.kingdom.works]
+units = "Prices are in crowns, all invented. The Mountain King takes a tenth of what is smelted."
+intro = "Ore comes up as rock. Sorting, the furnace and the rune-forge turn it into moonsilver, adamant, star-metal, red gold and crystals."
+
+[scn.kingdom.shares]
+code = "The charter (invented): two thirds of the stones decide costly works; a tenth of the metal to the Mountain King; an oath not to dig below 80 m; a feast for the council each year."
+how = "Every {period} months the council reckons. If the chest is below {reserve} crowns, the holders are called to pay; one who has not paid by the thirteenth day loses his stone to the council. At the year's end, what is over the reserve is shared out."
+mine = "You hold {n} of {total} stones. Your purse: {purse} crowns."
+intro = "The mountain is held by a council of {total} stones under the Mountain King's charter. Each holder pays his part of the costs and takes his part of the gain."
+
+[scn.kingdom.book]
+intro = "The council's ledger."
+
+[scn.kingdom.act]
+timber = "Rune-prop ({cost} crowns)"
+
+[scn.kingdom.dig]
+timber = "rune-prop as it goes"
+
+[scn.kingdom.plan]
+timber = "Rune-prop each cell as it is dug (weak and living rock need it)"
+
+[scn.kingdom.report]
+cost_note = "This is the fantasy mode: its dangers are invented. Real mining's dangers are told, with sources, in the historical mode and its codex."
+
+[scn.kingdom.help]
+p5 = "The deep wakes as you dig deeper and take more ore: watch its gauge, make offerings, keep the charter's oath. At 100, the venture ends."
+p4 = "Creatures in the old halls stop the diggers until warded (tap them); kobolds are not afraid. Cursed blood-gold is rich, and wakes the deep."
+p3 = "Mana seeps in below its table: pump it, or drain it with an adit. Dream-damp gathers far from the openings: bellows or a second way out. The fire layer makes deep faces too hot: frost runes. Living rock grows back where there are no runes."
+p2 = "Plan the workings with Dig, give them a crew, let the months pass with Next month or Run."
+p1 = "The Hollow Mountain is the fantasy mode of Argentiera: the same calm mine manager, on an invented mountain. Tap it to see what you know of any spot; drag to turn, wheel or pinch to zoom."
+
+[scn.kingdom.ev]
+"end.time" = "Twenty-five years: the charter runs out."
+"rule.unworked" = "The mountain was left unworked: the charter gives it back to the Mountain King."
+"rule.unstarted_warn" = "Warning: the charter wants work begun within three months. Plan some work and run the month."
+"rule.unworked_warn" = "Warning: the charter takes back a mountain left unworked for {months} months. Put the guild to work."
+"death.water" = "Mana burst in from the dark: {name} drowned at {where}."
+"water.rising" = "The mana is rising: {cells} cells flooded."
+
+[scn.kingdom.report.end]
+time = "The charter runs out"
+
+[scn.kingdom.ui]
+aim = "Win moonsilver and star-metal for you and the council, keep the mountain for 25 years, bring the guild home, and do not wake the deep."
+
+[scn.kingdom.label2]
+outcrop = "glinting outcrop"

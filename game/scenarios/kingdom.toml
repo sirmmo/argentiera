@@ -1,0 +1,156 @@
+# The Hollow Mountain: the fantasy mode. Nothing here is history. A mountain over the old halls of
+# the dwarves, with a fire layer at its root, a sea of mana in its dark, a fallen star on its
+# flank, a ley line through it, veins of moonsilver, adamant and cursed blood-gold, and rock that
+# grows back. It is worked under a charter of the Mountain King, by a guild of dwarves, kobolds,
+# trolls, gnomes and smiths, and the deeper and greedier the digging, the more the deep awakes.
+# Same engine as Massa: water is mana, bad air is dream-damp, timber is runes.
+
+[[scenario]]
+id = "kingdom"
+fantasy = true
+start_year = 1
+end = 26
+stream = false
+rain = [1.2, 1.2, 1.1, 1.0, 0.9, 0.8, 0.8, 0.8, 0.9, 1.0, 1.1, 1.2]
+neighbours = [ { name = "Gnome-warren of Tikk", from = 0.0, to = 0.03 }, { name = "The Old Delve", from = 0.97, to = 1.0 } ]
+start = { staff = { dwarf = 3, kobold = 2, troll = 1 }, horses = 0 }
+economy = { treasury = 320, purse = 500, timber_cost = 1.8, timber_age = 0.8, prospect = { survey = 3, pit = 6, pit_depth = 8, assay = 2, lantern = 8, lantern_reach = 12 }, heat = { stop = 0.55, harm = 0.35, burn = 0.06, depth = 0.004 } }
+machines = ["bailing", "windlass", "dwarvenlift", "golem", "undine", "runebellows", "frostrune"]
+roles = ["dwarf", "kobold", "troll", "gnome", "smith"]
+buildings = ["sorting", "furnace", "runeforge"]
+products = ["moonsilver", "adamant", "starmetal", "redgold", "gems"]
+prospect = ["survey", "lantern", "pit", "assay"]
+liquid = { id = "mana", rgb = [0.58, 0.38, 0.92] }
+gas = { id = "dreamdamp", effect = "sleep" }
+support = "runes"
+
+# The deep awakes: by 0.25 a month for every 10 m the workings reach below 20 m, by 0.35 for every
+# cell of ore taken, and cursed veins by their curse; it falls back 0.4 a month, and 12 with an
+# offering (15 crowns). Past 30 the mountain trembles, past 55 things stir in the deep workings,
+# past 80 they rise; at 100 the deep is awake and the venture ends.
+[scenario.awakening]
+from = 20
+depth = 0.25
+ore = 0.35
+decay = 0.4
+offering = 12
+offering_cost = 15
+thresholds = [ { at = 30, event = "tremor" }, { at = 55, event = "stir" }, { at = 80, event = "rise" } ]
+
+[scenario.massif]
+size = [150, 16, 130]
+voxel = 2
+event = [
+  { do = "bed", rock = "emberstone", thickness = [14, 18], dip = 3, wave = 2 },
+  { do = "bed", rock = "deeprock", thickness = [24, 30], dip = 4, wave = 2 },
+  { do = "bed", rock = "blackslate", thickness = [16, 22], dip = 4, wave = 2 },
+  { do = "bed", rock = "moonlime", thickness = [16, 22], dip = 4, wave = 2 },
+  { do = "bed", rock = "greystone", thickness = [50, 60], dip = 3, wave = 3 },
+  { do = "intrusion", rock = "livingrock", at = [0.26, 0.5], radius = [14, 18] },
+  { do = "fault", id = "f1", at = 0.55, dip = 75, throw = 6, toward = "east" },
+  { do = "vein", ore = "moonsilver", rock = "quartz", along = "f1", width = [2, 4], grade = [0.4, 1.0], pinch = 0.3, from = 0.1, to = 0.95 },
+  { do = "vein", ore = "adamant", rock = "deeprock", at = 0.36, dip = 80, width = [1.5, 3], grade = [0.4, 1.0], pinch = 0.35, from = 0.12, to = 0.45 },
+  { do = "vein", ore = "bloodgold", rock = "quartz", at = 0.72, dip = 62, toward = "west", width = [1, 2], grade = [0.5, 1.0], pinch = 0.5, from = 0.3, to = 0.75 },
+  { do = "ley", at = 0.44, dip = 70, width = 2, reach = 8, boost = 1.6 },
+  { do = "surface", peak = 0.5, height = 118, base = 18, west = 1.4, east = 1.3, rough = 3, cover = "loam", cover_depth = 1.5 },
+  { do = "impact", at = 0.8, radius = 14, depth = 8, rock = "impactite", ore = "starmetal", grade = [0.5, 1.0] },
+  { do = "crystals", ore = "crystal", count = 10, from = 0.12, to = 0.6 },
+  { do = "weather", depth = 6 },
+  { do = "water", level = 0.42, valley = 0.15 },
+  { do = "old", kind = "pits", count = 1, depth = [6, 10], flooded = 0.3 },
+  { do = "old", kind = "hall", count = 2, size = [18, 6], rock = "hallstone", flooded = 0.2, creatures = 0.7 },
+  { do = "old", kind = "cavern", count = 1, size = [34, 10], at = [0.62, 0.22], flooded = 1 },
+  { do = "old", kind = "cavern", count = 1, size = [16, 6], flooded = 0, creatures = 0.5 },
+]
+
+# The council of stones: the mountain divided into 24 stones (shares), the player holding 6.
+[scenario.shares]
+total = 24
+mine = 6
+most = 4
+price = 15
+period = 3
+reserve = 80
+margin = 60
+payout = 0.4
+partners = ["Thrain Coalbeard", "Hulda Ironhand", "Brisk the Gnome", "Old Gorm", "Sigrun Deepdelver", "Tikk-tikk", "Borka Stonefist"]
+
+[scenario.names]
+format = "{given} {father}"
+given = ["Durn", "Hild", "Grimma", "Torvald", "Brann", "Skeg", "Nib", "Tok", "Ulla", "Fenn", "Rurik", "Moss", "Pip", "Garra", "Odda", "Kel", "Varn", "Ysolde"]
+fathers = ["Stonefist", "Deepdelver", "Coalbeard", "Ironhand", "Lampwick", "Mossfoot", "Grimstone", "Ashdown", "Copperkettle", "Hammerfall"]
+
+# The Mountain King's charter (invented): DATA.md, "The fantasy mode", says what each one does.
+[[scenario.rule]]
+id = "shares"
+kind = "shares"
+cite = "charter-stones"
+
+[[scenario.rule]]
+id = "call_deadline"
+kind = "call_deadline"
+days = 13
+cite = "charter-stones"
+
+[[scenario.rule]]
+id = "majority"
+kind = "majority"
+share = 0.66
+cost = 60
+cite = "charter-council"
+
+[[scenario.rule]]
+id = "tithe"
+kind = "tithe"
+share = 0.1
+cite = "charter-tithe"
+
+[[scenario.rule]]
+id = "oath_depth"
+kind = "oath_depth"
+metres = 80
+awake = 25
+cite = "charter-oath"
+
+[[scenario.rule]]
+id = "feast"
+kind = "feast"
+every = 12
+cost = 30
+morale = 0.1
+awake = 8
+cite = "charter-feast"
+
+[[scenario.rule]]
+id = "forfeit_unworked"
+kind = "forfeit_unworked"
+start = 3
+months = 12
+cite = "charter-unworked"
+
+[[scenario.goal]]
+id = "moonsilver"
+kind = "product"
+product = "moonsilver"
+target = 150
+
+[[scenario.goal]]
+id = "starmetal"
+kind = "product"
+product = "starmetal"
+target = 20
+
+[[scenario.goal]]
+id = "halls"
+kind = "halls"
+target = 2
+
+[[scenario.goal]]
+id = "calm"
+kind = "calm"
+target = 60
+
+[[scenario.goal]]
+id = "years_k"
+kind = "years"
+target = 15

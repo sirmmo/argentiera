@@ -1,6 +1,12 @@
 # Argentiera: testi italiani. I segnaposto {nome} li riempie il gioco.
 
 [ui]
+fantasy_badge_short = "Fantasy"
+fantasy_badge = "Modalità fantasy: niente nella Montagna Cava è storia. Le regole della miniera e della terra sono inventate per il gioco."
+new_fantasy_sub = "Sale dei nani, linee di forza, una stella caduta, e il profondo che si sveglia"
+new_fantasy = "La Montagna Cava (fantasy)"
+new_history_sub = "Una miniera d'argento sotto il codice minerario di Massa: ogni regola con la sua fonte"
+new_history = "Massa, 1310 (storia)"
 tagline = "Una miniera d'argento sulle colline di Massa, intorno al 1310: scava, prosciuga, arma, fondi, e rispondi ai soci e al codice minerario."
 new = "Nuova miniera"
 resume = "Riprendi la tua miniera"
@@ -121,6 +127,10 @@ p3 = "Prima, cerca: Cerca ▸ Esplora il pendio per trovare i segni, poi tocca l
 go = "Comincia"
 
 [g]
+heat_help = "Il calore peggiore a un fronte, dallo strato di fuoco e dalla profondità. Oltre il 55% nessuno ci lavora senza rune di gelo."
+heat = "Calore"
+awake_help = "Quanto è sveglio il profondo. Sale quanto più scavi a fondo e con avidità, e coi filoni maledetti; le offerte lo calmano; a 100 l'impresa finisce."
+awake = "Il profondo"
 treasury = "Cassa della fossa"
 purse = "La tua borsa"
 trente = "trente"
@@ -174,6 +184,8 @@ name = "Tieni viva la fossa"
 text = "Ora governa la miniera: segui il minerale, arma la roccia debole, pompa o scola l'acqua, aera i fronti lontani, paga le chiamate e tieni al sicuro gli uomini fino al 1335."
 
 [why]
+hot = "{kind} {id} è troppo caldo per lavorarci: metti rune di gelo vicino al fronte (Macchine)."
+awake = "Il profondo è sveglio a {n}/100: fai un'offerta (Opere), scava con meno avidità, o stai lontano dai filoni maledetti."
 flooded = "{kind} {id} è allagato: metti una pompa dove sta l'acqua (secchi ovunque, pompe più grandi in un pozzo), o scava una galleria di scolo più in basso."
 bad-air = "L'aria a {kind} {id} è troppo cattiva per lavorare: apri una seconda via verso la superficie, o metti mantici o un ventilatore."
 no-crew = "{kind} {id} non ha minatori: dagli una squadra in Scava, o prendi minatori in Gente."
@@ -185,12 +197,18 @@ purse = "La tua borsa è leggera: una chiamata dei soci può costarti delle tren
 owed = "Si devono salari: gli uomini non resteranno a lungo senza paga."
 
 [whyshort]
+hot = "troppo caldo"
 flooded = "allagato"
 bad-air = "aria cattiva"
 no-crew = "senza squadra"
 creatures = "creature"
 
 [goal]
+years_k = "Lavora la montagna per quindici anni"
+calm = "Non lasciare mai che il profondo superi 60"
+halls = "Apri due sale dei nani"
+starmetal = "Fondi 20 lingotti di metallo stellare"
+moonsilver = "Produci 150 marchi di argento lunare"
 silver = "Produci 400 marchi d'argento"
 drain = "Scava una galleria di scolo di 40 m"
 safe = "Dieci anni senza morti"
@@ -269,6 +287,7 @@ unknown = "Quella roccia non l'hai ancora vista."
 machine = "Quella macchina non può stare lì."
 
 [ok]
+lantern = "La lanterna mostra {n} celle di minerale vicino ai lavori."
 machine = "{name} montato."
 pit = "Pozzetto scavato: {n} celle di minerale viste."
 survey = "Esplorazione fatta: {n} segni sul pendio (bandierine gialle)."
@@ -371,6 +390,8 @@ name = "Roccia"
 text = ""
 
 [machines]
+cooler_nums = "rinfresca {reach} m di lavori"
+era_fantasy = "fantasy"
 intro = "Il codice di Massa conosce la fune e l'argano, i secchi e le gallerie di scolo. Argani a cavalli, pompe, ventilatori e mantici sono di Agricola, dalle miniere tedesche del 1556: spegnili nelle opzioni per un 1310 più rigoroso."
 era_1310 = "c. 1310"
 era_1556 = "Agricola, 1556"
@@ -451,6 +472,7 @@ memorial = "Chi è morto"
 memorial_line = "{name}, {role}, morto {date}: {cause}."
 
 [cause]
+hungry = "preso dal filone affamato"
 collapse = "una frana"
 air = "vinto dall'aria cattiva"
 water = "annegato quando l'acqua è irrotta"
@@ -474,6 +496,9 @@ name = "Coppella (forno d'affinazione)"
 text = "Separa l'argento dal piombo. Senza, ti pagano solo metà del valore dell'argento."
 
 [works]
+offer = "Fai un'offerta ({cost} corone)"
+offering_text = "I doni lasciati al fronte più profondo calmano il profondo di {n} (ora {now}/100)."
+offering = "Un'offerta al profondo"
 autosell = "Vendi il metallo appena fatto, a qualsiasi prezzo"
 intro = "Il minerale sale come roccia con un po' di metallo dentro. Cernita e lavaggio, poi fusione e affinazione, lo fanno diventare argento, piombo e rame da vendere."
 built = "Costruito."
@@ -499,7 +524,7 @@ unit = "centinaio"
 name = "Argento stellare"
 unit = "marco"
 [product.gems]
-name = "Cristalli lucenti"
+name = "Cristalli"
 unit = "pietra"
 
 [shares]
@@ -541,6 +566,8 @@ death_note = "La miniera è sempre costata vite. Agricola scriveva di cadute, ar
 water_note = "L'acqua è il nemico più antico del minatore: le pompe la sollevano, una galleria di scolo più in basso la porta via gratis."
 
 [report]
+awake = "Il risveglio del profondo, al massimo"
+moonsilver = "Argento lunare prodotto"
 lede = "Da {from} a {to}: {years} anni."
 silver = "Argento prodotto"
 products = "Altri metalli"
@@ -559,6 +586,7 @@ new = "Una nuova miniera"
 title = "Al titolo"
 
 [report.end]
+awakened = "Il profondo si è svegliato"
 time = "1335: Siena prende Massa"
 closed = "Hai chiuso la fossa"
 ruin = "La fossa è in rovina"
@@ -587,6 +615,24 @@ p4 = "Il minerale sale con l'argano e i portatori; il forno e la coppella lo fan
 p5 = "Con le trente accese sei un socio fra altri, sotto il codice minerario di Massa: paga le chiamate o perdi le tue parti, e rispetta le sue regole. Ogni regola è citata nel codice e in DATA.md."
 
 [ev]
+"end.awakened" = "Il profondo si è svegliato: la montagna non è più tua da scavare."
+"rock.regrow" = "La roccia viva è ricresciuta in {n} celle dei lavori."
+"heat.burn" = "Uno scavatore si è ustionato a {where}: lo strato di fuoco è vicino."
+"rule.feast_missed" = "Niente corone per il banchetto del consiglio: il morale scende, e il profondo si agita."
+"rule.feast" = "Si è tenuto il banchetto del consiglio ({lire} corone): il morale sale."
+"rule.oath_broken" = "I lavori hanno superato i {metres} m: il giuramento della carta è rotto, e il profondo lo sa."
+"old.cavern" = "Gli scavatori sono sbucati in una grande caverna."
+"old.sea" = "Gli scavatori sono sbucati in un mare di mana nel buio: si riversa nei lavori."
+"ore.hungry_fled" = "L'oro di sangue ha cercato {name} a {where}, che è fuggito e non è tornato."
+"death.hungry" = "L'oro di sangue si è preso {name} a {where}."
+"ore.cursed" = "Gli scavatori sono entrati in {ore}: il profondo si agita."
+"prospect.lantern" = "La lanterna mostra {found} celle di minerale."
+"gas.sleep" = "Vapore dei sogni a {where}: gli scavatori si fanno sonnolenti e lenti; aria fresca o mantici incantati lo scacciano."
+"gas.madness" = "Vapore dei sogni a {where}: gli scavatori vedono cose, e il morale scende."
+"awake.rise" = "Il profondo sale ({n}): fai offerte, o smetti di scendere, o si sveglierà."
+"awake.stir" = "Qualcosa si muove nei lavori più profondi ({n}): creature sbarrano la strada finché non sono placate."
+"awake.tremor" = "La montagna trema: il profondo si sta svegliando ({n}). Per un po' le frane sono più probabili."
+"awake.offering" = "Un'offerta al fronte più profondo: il profondo si placa a {n}."
 "share.bought" = "Hai comprato una trenta persa per {price} lire."
 "fantasy.warded" = "Lanterne e offerte nella sala antica: i coboldi sono in pace, e busseranno prima che la roccia ceda."
 "prospect.survey" = "L'esplorazione ha trovato {n} segni sul pendio."
@@ -633,6 +679,7 @@ p5 = "Con le trente accese sei un socio fra altri, sotto il codice minerario di 
 "end.unworked" = "La fossa è persa come abbandonata."
 
 [codex]
+fantasy_note = "Sei nella modalità fantasy. Il codice è storia vera: il libro di Agricola e il codice di Massa; la Montagna Cava no."
 intro = "Il De re metallica di Georg Agricola (Basilea, 1556) è il grande libro della miniera antica, e le sue xilografie mostrano ogni macchina e ogni metodo. Sono di due secoli dopo il codice di Massa, e tedesche, non toscane. Le citazioni sono dalla traduzione inglese di Herbert e Lou Henry Hoover (1912). Tocca un'immagine."
 credit = "Xilografia da Georgius Agricola, De re metallica (Basilea, 1556); scansione via Wikimedia Commons (edizione Hoover 1912, ristampa Dover 1950), pubblico dominio."
 credit_short = "Agricola 1556, Libro {book}"
@@ -751,8 +798,262 @@ name = "minerale verde di rame"
 [ore.starsilver]
 name = "argento stellare"
 [ore.crystal]
-name = "cristalli lucenti"
+name = "geodi di cristalli lucenti"
 
 [label2]
 outcrop = "affioramento color ruggine"
 old = "pozzo antico"
+
+
+[scenario.kingdom]
+intro = "Una montagna sopra le antiche sale dei nani: uno strato di fuoco alla radice, un mare di mana nel buio, una stella caduta sul fianco, una linea di forza che la attraversa, filoni di argento lunare e adamante, oro di sangue maledetto, e roccia che ricresce. Tieni 6 delle 24 pietre del consiglio. Scava argento lunare e metallo stellare, tieni fuori il mana e il vapore dei sogni, puntella i lavori con le rune, e non svegliare il profondo."
+dates = "Fantasy · la carta del Re della Montagna, 25 anni"
+name = "La Montagna Cava"
+
+[date]
+fantasy = "{month}, anno {n} della carta"
+
+[preset.wanderer]
+desc = "Mana mite, niente frane, niente maledizioni né roccia viva, prezzi buoni, niente morti, niente consiglio: impara il profondo."
+name = "Viandante"
+
+[preset.delver]
+desc = "La montagna com'è: mana, vapore dei sogni, calore, roccia viva, maledizioni, creature, il consiglio e il profondo che si sveglia."
+name = "Scavatore"
+
+[preset.deepking]
+desc = "Tutto acceso e duro: più mana, vapore peggiore, roccia più debole, un profondo che si sveglia prima. Senza guida."
+name = "Re del Profondo"
+
+[toggle.awakening]
+desc = "Scavare a fondo e con avidità sveglia il profondo: scosse, creature, e alla fine la fine."
+name = "Il profondo che si sveglia"
+
+[toggle.heat]
+desc = "Lo strato di fuoco e la profondità rendono i fronti troppo caldi senza rune di gelo."
+name = "Calore"
+
+[toggle.creatures]
+desc = "Cose nelle sale e nelle caverne antiche che gli scavatori non oltrepassano finché non sono placate."
+name = "Creature"
+
+[toggle.curses]
+desc = "L'oro di sangue sveglia il profondo, ed è affamato."
+name = "Filoni maledetti"
+
+[toggle.regrowth]
+desc = "La roccia viva verde ricresce nei lavori senza rune."
+name = "Roccia viva"
+
+[rock.loam]
+name = "terra scura"
+
+[rock.greystone]
+name = "pietra grigia"
+
+[rock.blackslate]
+name = "ardesia nera"
+
+[rock.moonlime]
+name = "calcare lunare (pieno di mana)"
+
+[rock.livingrock]
+name = "roccia viva (ricresce)"
+
+[rock.emberstone]
+name = "pietra di brace (lo strato di fuoco)"
+
+[rock.impactite]
+name = "roccia stellare frantumata"
+
+[ore.moonsilver]
+name = "argento lunare"
+
+[ore.adamant]
+name = "adamante (ferro profondo)"
+
+[ore.starmetal]
+name = "metallo stellare"
+
+[ore.bloodgold]
+name = "oro di sangue (maledetto)"
+
+[product.moonsilver]
+unit = "marco"
+name = "Argento lunare"
+
+[product.adamant]
+unit = "lingotto"
+name = "Adamante"
+
+[product.starmetal]
+unit = "lingotto"
+name = "Metallo stellare"
+
+[product.redgold]
+unit = "marco"
+name = "Oro rosso"
+
+[machine.dwarvenlift]
+text = "Una gabbia a contrappeso su catene, governata da uno solo: profonda e veloce."
+name = "Montacarichi dei nani"
+
+[machine.golem]
+text = "Un golem d'argilla che manda una pompa in un pozzo senza sosta, e non chiede salario."
+name = "Golem da pompa"
+
+[machine.undine]
+text = "Un'ondina legata porta via il mana da qualsiasi lavoro; serve uno gnomo a tenere il legame."
+name = "Spirito delle acque"
+
+[machine.runebellows]
+text = "Mantici che soffiano da soli, scacciando il vapore dei sogni da un fronte lontano."
+name = "Mantici incantati"
+
+[machine.frostrune]
+text = "Rune di gelo incise nella parete: rinfrescano i fronti vicini allo strato di fuoco."
+name = "Rune di gelo"
+
+[building.runeforge]
+text = "Affina l'argento lunare e l'oro rosso. Senza, se ne paga metà."
+name = "Forgia delle rune"
+
+[role.dwarf]
+text = "Scavatori, migliori nella roccia dura (1,7 volte più veloci); vogliono la birra col pane."
+name = "Nani"
+
+[role.kobold]
+text = "Scavatori a buon mercato, più lenti, ma nessuna creatura li spaventa."
+name = "Coboldi"
+
+[role.troll]
+text = "Portano come tre."
+name = "Troll"
+
+[role.gnome]
+text = "Governano le macchine, ognuno come due; un goccio di birra non lo rifiutano."
+name = "Gnomi"
+
+[role.smith]
+text = "Cernitori, fonditori e fabbri delle rune."
+name = "Fabbri"
+
+[prospect.lantern]
+text = "Una lanterna che mostra il minerale attraverso la roccia a pochi metri dai tuoi lavori."
+name = "La lanterna dello scavatore"
+
+[scn.kingdom.welcome]
+p3 = "Prima, cerca: Cerca ▸ Esplora i pendii, poi tocca un affioramento che luccica e fanne il saggio. Il tempo passa solo quando premi Mese seguente o Avanza. Scava a fondo e con avidità, e il profondo si sveglia."
+p2 = "La guida ti dice cosa fare dopo. Gli indicatori in alto sono la cassa del consiglio, la tua borsa e le tue pietre, il prezzo dell'argento lunare, il mana, l'aria, le rune, la gilda, il calore ai fronti e quanto è sveglio il profondo."
+p1 = "Questa è la montagna tagliata in sezione: la roccia che conosci è chiara, il resto scuro. La linea viola è il livello del mana: sotto di esso il mana filtra nei lavori. Molto in basso c'è lo strato di fuoco; da qualche parte nel buio, le sale antiche e un mare di mana."
+title = "La Montagna Cava"
+
+[scn.kingdom.g]
+treasury = "Cassa del consiglio"
+air_help = "L'aria peggiore a un fronte: il vapore dei sogni rende gli scavatori sonnolenti e lenti."
+timber_help = "Celle puntellate con le rune, e quanto brillano ancora. Le rune sbiadiscono, prima nel mana."
+timber = "Rune"
+trente = "pietre"
+water_help = "Celle allagate di mana. La barra è la parte asciutta."
+water = "Mana"
+
+[scn.kingdom.unit]
+per_mark = "corone/marco"
+lire = "corone"
+
+[scn.kingdom.label]
+table = "livello del mana"
+
+[scn.kingdom.cell]
+below_table = "{m} m sotto: qui il mana filtra"
+table = "Livello del mana"
+
+[scn.kingdom.guide.prospect]
+text = "Cerca ▸ Esplora i pendii (bandierine gialle), poi tocca un affioramento che luccica e fanne il Saggio. Più avanti la lanterna dello scavatore mostra il minerale vicino ai lavori."
+
+[scn.kingdom.guide.open]
+text = "Scava ▸ Pozzo: tocca la superficie sopra il minerale e quanto scendere; o Scava ▸ Galleria nel pendio. Una galleria di scolo bassa sul pendio porta via il mana."
+
+[scn.kingdom.guide.haul]
+text = "Il minerale deve salire: un montacarichi dei nani o un argano sulla bocca del pozzo, e troll per portarlo (Gente)."
+
+[scn.kingdom.guide.smelt]
+text = "Opere ▸ costruisci il forno e la forgia delle rune, e prendi fabbri."
+
+[scn.kingdom.guide.sell]
+text = "Opere ▸ il mercato: vendi argento lunare, adamante, metallo stellare e cristalli quando il prezzo è buono. Il Re della Montagna prende la sua decima man mano che si fonde."
+
+[scn.kingdom.guide.keep]
+name = "Continua a scavare"
+text = "Ora scava: segui i filoni, puntella con le rune la roccia debole e viva, pompa o scola il mana, rinfresca i fronti lontani, raffredda quelli caldi, fai offerte, e non svegliare il profondo in 25 anni."
+
+[scn.kingdom.why]
+bad-air = "Il vapore dei sogni a {kind} {id} è troppo fitto: apri una seconda via, o metti mantici incantati."
+flooded = "{kind} {id} è allagato di mana: metti uno spirito delle acque o un golem da pompa dove sta, o scava una galleria di scolo più in basso."
+
+[scn.kingdom.prospect]
+intro = "Cercare costa poco e dice dove scavare."
+
+[scn.kingdom.prospect.survey]
+text = "Percorri la montagna in cerca di luccichii, sorgenti calde e il ronzio dei filoni. Bandierine gialle segnano quel che trovi."
+name = "Esplora i pendii"
+
+[scn.kingdom.prospect.assay]
+text = "Un fabbro prova un campione: quanto di ogni metallo contiene una tonnellata di quel minerale."
+name = "Saggio"
+
+[scn.kingdom.machines]
+intro = "Le macchine della gilda: montacarichi, golem, spiriti delle acque, mantici incantati e rune di gelo, oltre a secchi e al semplice argano. Tutto fantasy."
+
+[scn.kingdom.people]
+food_2 = "Pane e birra"
+intro = "La gilda: i nani scavano meglio la roccia dura e vogliono birra; i coboldi costano poco e non hanno paura; i troll portano; gli gnomi governano le macchine; i fabbri fondono."
+
+[scn.kingdom.works]
+units = "I prezzi sono in corone, tutti inventati. Il Re della Montagna prende un decimo di quel che si fonde."
+intro = "Il minerale sale come roccia. La cernita, il forno e la forgia delle rune lo fanno diventare argento lunare, adamante, metallo stellare, oro rosso e cristalli."
+
+[scn.kingdom.shares]
+code = "La carta (inventata): due terzi delle pietre decidono i lavori costosi; un decimo del metallo al Re della Montagna; il giuramento di non scavare oltre gli 80 m; un banchetto per il consiglio ogni anno."
+how = "Ogni {period} mesi il consiglio fa i conti. Se la cassa è sotto {reserve} corone, i soci sono chiamati a pagare; chi non ha pagato entro il tredicesimo giorno perde la sua pietra, che torna al consiglio. A fine anno, quel che supera la riserva si divide."
+mine = "Tieni {n} pietre su {total}. La tua borsa: {purse} corone."
+intro = "La montagna è tenuta da un consiglio di {total} pietre sotto la carta del Re della Montagna. Ogni socio paga la sua parte delle spese e prende la sua parte del guadagno."
+
+[scn.kingdom.book]
+intro = "Il registro del consiglio."
+
+[scn.kingdom.act]
+timber = "Puntella con le rune ({cost} corone)"
+
+[scn.kingdom.dig]
+timber = "puntella con le rune man mano"
+
+[scn.kingdom.plan]
+timber = "Puntella con le rune ogni cella appena scavata (serve nella roccia debole e viva)"
+
+[scn.kingdom.report]
+cost_note = "Questa è la modalità fantasy: i suoi pericoli sono inventati. I pericoli veri della miniera sono raccontati, con le fonti, nella modalità storica e nel suo codice."
+
+[scn.kingdom.help]
+p5 = "Il profondo si sveglia quanto più scendi e quanto più minerale prendi: guarda il suo indicatore, fai offerte, rispetta il giuramento della carta. A 100, l'impresa finisce."
+p4 = "Le creature delle sale antiche fermano gli scavatori finché non sono placate (toccale); i coboldi non hanno paura. L'oro di sangue maledetto è ricco, e sveglia il profondo."
+p3 = "Il mana filtra sotto il suo livello: pompalo, o scolalo con una galleria. Il vapore dei sogni si raccoglie lontano dalle aperture: mantici o una seconda via. Lo strato di fuoco rende troppo caldi i fronti profondi: rune di gelo. La roccia viva ricresce dove non ci sono rune."
+p2 = "Programma i lavori con Scava, dagli una squadra, lascia passare i mesi con Mese seguente o Avanza."
+p1 = "La Montagna Cava è la modalità fantasy di Argentiera: lo stesso gestionale tranquillo, su una montagna inventata. Toccala per sapere cosa conosci di ogni punto; trascina per girare, rotella o pizzico per lo zoom."
+
+[scn.kingdom.ev]
+"end.time" = "Venticinque anni: la carta è scaduta."
+"rule.unworked" = "La montagna è stata lasciata senza lavoro: la carta la restituisce al Re della Montagna."
+"rule.unstarted_warn" = "Attenzione: la carta vuole il lavoro cominciato entro tre mesi. Programma un lavoro e fai passare il mese."
+"rule.unworked_warn" = "Attenzione: la carta riprende una montagna lasciata senza lavoro per {months} mesi. Metti al lavoro la gilda."
+"death.water" = "Il mana è irrotto dal buio: {name} è annegato a {where}."
+"water.rising" = "Il mana sale: {cells} celle allagate."
+
+[scn.kingdom.report.end]
+time = "La carta è scaduta"
+
+[scn.kingdom.ui]
+aim = "Ricava argento lunare e metallo stellare per te e il consiglio, tieni la montagna per 25 anni, riporta a casa la gilda, e non svegliare il profondo."
+
+[scn.kingdom.label2]
+outcrop = "affioramento che luccica"

@@ -23,14 +23,16 @@ const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
 const list = (x) => (x === undefined ? [] : Array.isArray(x) ? x : [x]);
 
 /** Kinds of machine the engine runs, and where each may stand. */
-export const MACHINE_KINDS = ['winder', 'pump', 'fan'];
+export const MACHINE_KINDS = ['winder', 'pump', 'fan', 'cooler'];
 export const PLACES = ['collar', 'shaft', 'open', 'portal'];
 /** Kinds of working: how each is laid out (src/mine.js planPath). */
 export const WORKINGS = ['shaft', 'adit', 'drift', 'drain', 'stope', 'raise', 'air'];
 /** Kinds of rule the engine knows (src/mine.js), each a mining code's rule with its numbers. */
-export const RULE_KINDS = ['shares', 'call_deadline', 'forfeit_unworked', 'boundary', 'majority', 'two_shifts', 'hoist_strap', 'pit_house', 'wage_claims', 'drain_share', 'fire_setting', 'wages_first', 'timber_inspection', 'commune_share', 'holidays', 'ore_sale', 'officials'];
+export const RULE_KINDS = ['shares', 'call_deadline', 'forfeit_unworked', 'boundary', 'majority', 'two_shifts', 'hoist_strap', 'pit_house', 'wage_claims', 'drain_share', 'fire_setting', 'tithe', 'oath_depth', 'feast', 'wages_first', 'timber_inspection', 'commune_share', 'holidays', 'ore_sale', 'officials'];
 /** Kinds of a scenario's goals. */
-export const GOAL_KINDS = ['silver', 'profit', 'years', 'no_deaths', 'drain_adit', 'depth', 'shares', 'metal'];
+export const GOAL_KINDS = ['silver', 'profit', 'years', 'no_deaths', 'drain_adit', 'depth', 'shares', 'metal', 'product', 'halls', 'calm'];
+/** What each trade does: dig, carry, work the machines, smelt (a role's `work`; by id for the old names). */
+export const WORKS = ['dig', 'carry', 'machines', 'smelt'];
 
 export const DEFAULTS = {
   game: { voxel: 2, strike: 8, density: 2.7, section: 3, depth: 2, language: 'it', languages: ['it', 'en'], currency: 'lire', months: 12 },
@@ -85,7 +87,7 @@ export async function loadMineGame(read, opts = {}) {
     return x;
   });
   M.buildings = declare('building', DEFAULTS.building);
-  M.roles = declare('role', { wage: 1 });
+  M.roles = declare('role', { wage: 1 }, (x, it) => { if (x.work && !WORKS.includes(x.work)) bad(it, 'work', `${JSON.stringify(x.work)}: one of ${WORKS.join(', ')}`); return x; });
   M.toggles = declare('toggle', { default: true });
   M.presets = declare('preset', { toggles: {}, scales: {} }, (x, it) => {
     for (const k of Object.keys(x.toggles || {})) if (!M.toggles[k]) bad(it, 'toggles', `unknown toggle ${k}`);
@@ -103,6 +105,8 @@ export async function loadMineGame(read, opts = {}) {
       if (!r.id || !r.cite) bad(it, 'rule', `rule ${r.kind}: needs an id and a cite (where DATA.md gives its source)`);
     }
     for (const g of list(x.goal)) if (!GOAL_KINDS.includes(g.kind)) bad(it, 'goal', `${JSON.stringify(g.kind)}: one of ${GOAL_KINDS.join(', ')}`);
+    // A scenario may name the machines, works, trades and products it offers (all, when it does not).
+    for (const [k, table] of [['machines', 'machines'], ['buildings', 'buildings'], ['roles', 'roles'], ['products', 'products']]) for (const id of list(x[k])) if (!M[table]?.[id]) bad(it, k, `unknown ${k.slice(0, -1)} ${id}`);
     return { ...x, rule: list(x.rule), goal: list(x.goal), massif: { ...x.massif, event: list(x.massif.event) } };
   });
   if (!Object.keys(M.scenarios).length) errors.push('mine.toml: no [[scenario]]');

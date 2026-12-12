@@ -2,9 +2,9 @@
 dig = 0.8
 timber = 1.2
 inflow = 6
-ag_galena = 220
-ag_gossan = 280
-ag_mixed = 130
+ag_galena = 250
+ag_gossan = 320
+ag_mixed = 150
 p_silver = 14
 p_lead = 1.4
 p_copper = 8

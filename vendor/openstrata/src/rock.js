@@ -24,9 +24,13 @@
 //              `oxide`, with its grades scaled by the oxide's factors), rock tinted
 //   water      the groundwater table: `level` (0 at the valley floor, 1 at the surface), `valley`
 //              (the valley floor's height, a fraction), springs where it meets the slope
-//   old        old workings (Etruscan pits, an older miners' drift; a fantasy hall): kind "pits",
-//              "drift" or "hall", count, size, flooded (a chance), creatures (fantasy), rock (the
+//   old        old workings (Etruscan pits, an older miners' drift; a fantasy hall; a natural
+//              cavern, or an underground sea when flooded): kind "pits", "drift", "hall" or "cavern", count, size, flooded (a chance), creatures (fantasy), rock (the
 //              walls of a hall: worked stone)
+//
+//   ley        a ley line (fantasy): a sheet through the rock; ores near it are richer
+//   impact     a star fallen long ago (fantasy): a bowl in the surface, shattered rock, its metal
+//   crystals   clusters of glowing crystals (fantasy): an ore of their own
 //
 // Any event may carry `chance` (drawn), and `fantasy = true` (it happens only in the fantasy
 // version of the massif) or `fantasy = false` (only in the historical one).
@@ -99,7 +103,7 @@ export function generateMassif(game, def, seed, opts = {}) {
   const M = {
     seed: String(seed), grid: ROCK_GRID, nx, ny, nz, voxel, fantasy: !!opts.fantasy,
     rock: new Uint8Array(N), ore: new Uint8Array(N), grade: new Uint8Array(N), ox: new Uint8Array(N),
-    tone: new Int8Array(N), host: new Uint8Array(N), old: new Uint8Array(N), wet: new Uint8Array(N), creature: new Uint8Array(N),
+    tone: new Int8Array(N), host: new Uint8Array(N), old: new Uint8Array(N), ley: new Uint8Array(N), wet: new Uint8Array(N), creature: new Uint8Array(N),
     top: new Int16Array(NC), table: new Float32Array(NC), springs: [],
     rockIds, oreIds, faults: [], veins: [], lenses: [], olds: [], beds: [], events: [],
   };
@@ -281,6 +285,15 @@ export function generateMassif(game, def, seed, opts = {}) {
             const zb = Math.max(1, zt - depth); const dirx = rand(r) < 0.5 ? -1 : 1; const len = Math.round(m2v(num(r, e.length, 10)));
             for (let s = 1; s <= len; s++) { const x = x0 + dirx * s; if (x < 1 || x >= nx - 1) break; o.cells.push([x, zb]); }
           }
+        } else if (o.kind === 'cavern') {
+          // A natural cavern (an underground lake or sea when flooded): a rounded void, no walls.
+          const [ax, az] = pair(r, e.at, [0.2 + rand(r) * 0.6, 0.1 + rand(r) * 0.3]);
+          const [rw, rh] = pair(r, e.size, [20, 8]).map((v) => Math.max(1.5, m2v(v) / 2));
+          const cx = ax * nx; const cz = az * nz; const s2 = ns + n * 307 + q;
+          for (let z = Math.max(1, Math.floor(cz - rh - 1)); z <= Math.ceil(cz + rh + 1); z++) for (let x = Math.max(1, Math.floor(cx - rw - 1)); x <= Math.min(nx - 2, Math.ceil(cx + rw + 1)); x++) {
+            const d = ((x + 0.5 - cx) / rw) ** 2 + ((z + 0.5 - cz) / rh) ** 2;
+            if (d <= 1 + (noise2(s2, x, z, 4) - 0.5) * 0.5 && z < M.top[x + nx * ymid] - 3) o.cells.push([x, z]);
+          }
         } else {
           // A hall: a wide chamber deep in the massif, its walls of worked stone.
           const [ax, az] = pair(r, e.at, [0.3 + rand(r) * 0.4, 0.15 + rand(r) * 0.2]);
@@ -298,6 +311,41 @@ export function generateMassif(game, def, seed, opts = {}) {
         for (const [x, z] of o.cells) for (let y = 0; y < ny; y++) { const i = ix(x, y, z); M.old[i] = id; if (o.creatures) M.creature[i] = 1; }
         M.olds.push({ id, ...o });
       }
+    } else if (e.do === 'ley') {
+      // A ley line: a sheet through the rock (like a vein's plane) that the ores near it are richer
+      // for (`boost` their grade, within `reach` m); its voxels are marked (M.ley) for the game.
+      const at = num(r, e.at, 0.5) * nx; const dip = num(r, e.dip, 75) * DEG; const dir = e.toward === 'west' ? -1 : 1;
+      const w = m2v(num(r, e.width, 2)); const reach = m2v(num(r, e.reach, 6)); const boost = num(r, e.boost, 1.5);
+      const run = 1 / Math.tan(dip);
+      const cxAt = (z) => at + dir * (z - nz / 2) * -run;
+      const line = { at, dip: dip / DEG, dir, cells: 0 };
+      for (let z = 0; z < nz; z++) for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
+        const i = ix(x, y, z); if (!M.rock[i]) continue;
+        const d = Math.abs(x + 0.5 - cxAt(z + 0.5));
+        if (d <= w / 2) { M.ley[i] = 1; line.cells++; }
+        if (M.ore[i] && d <= reach) M.grade[i] = clamp(Math.round(M.grade[i] * (1 + (boost - 1) * (1 - d / Math.max(1, reach)))), 1, 255);
+      }
+      (M.leys ||= []).push(line);
+    } else if (e.do === 'impact') {
+      // A star fallen long ago: a bowl in the surface, shattered rock under it, the star's metal at its heart.
+      const cx = num(r, e.at, 0.5) * nx; const R = m2v(num(r, e.radius, 20)); const D = m2v(num(r, e.depth, 10));
+      const k = e.rock ? rockIx(e.rock) : 0; const o = e.ore ? oreIx(e.ore) : 0; const [g0, g1] = pair(r, e.grade, [0.5, 1]);
+      const s = ns + n * 241;
+      for (let y = 0; y < ny; y++) for (let x = Math.max(0, Math.floor(cx - R)); x <= Math.min(nx - 1, Math.ceil(cx + R)); x++) {
+        const c = x + nx * y; const u = (x + 0.5 - cx) / R; if (Math.abs(u) > 1) continue;
+        const cut = Math.round(D * (1 - u * u));
+        const zt = Math.max(2, M.top[c] - cut);
+        for (let z = zt; z < M.top[c]; z++) { const i = ix(x, y, z); M.rock[i] = 0; M.ore[i] = 0; M.grade[i] = 0; M.host[i] = 0; }
+        M.top[c] = zt;
+        // The shattered rock: a lens under the bowl; the metal at its deepest part.
+        const thick = Math.round(D * 0.9 * (1 - u * u)) + 1;
+        for (let z = Math.max(0, zt - thick); z < zt; z++) {
+          const i = ix(x, y, z); if (!M.rock[i]) continue;
+          if (k) { if (!M.host[i]) M.host[i] = M.rock[i]; M.rock[i] = k; }
+          if (o && z < zt - thick * 0.45 && noise2(s, x, z + y, 3) > 0.35) { M.ore[i] = o; M.grade[i] = clamp(Math.round((g0 + (g1 - g0) * noise2(s + 1, x * 2, z, 2)) * 255), 1, 255); }
+        }
+      }
+      M.impact = { at: cx, radius: R * voxel, depth: D * voxel };
     } else if (e.do === 'crystals') {
       // Glowing crystals in clusters (a fantasy massif's): an ore of their own in the rock they grow in.
       const o = oreIx(e.ore); const host = e.host ? rockIx(e.host) : 0;

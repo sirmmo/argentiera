@@ -1,6 +1,12 @@
 # Argentiera: deutsche Texte (die wichtigsten; was fehlt, erscheint auf Englisch).
 
 [ui]
+fantasy_badge_short = "Fantasy"
+fantasy_badge = "Fantasy-Modus: nichts am Hohlen Berg ist Geschichte. Die Regeln von Grube und Erde sind für das Spiel erfunden."
+new_fantasy_sub = "Zwergenhallen, Kraftlinien, ein gefallener Stern und die erwachende Tiefe"
+new_fantasy = "Der Hohle Berg (Fantasy)"
+new_history_sub = "Ein Silberbergwerk unter der Bergordnung von Massa: jede Regel mit Quelle"
+new_history = "Massa, 1310 (Geschichte)"
 tagline = "Ein Silberbergwerk in den Hügeln von Massa um 1310: graben, entwässern, verzimmern, schmelzen, und den Gewerken und der Bergordnung Rechenschaft geben."
 new = "Neues Bergwerk"
 resume = "Dein Bergwerk fortsetzen"
@@ -95,6 +101,8 @@ per_mark = "Lire/Mark"
 11 = "Dezember"
 
 [g]
+heat = "Hitze"
+awake = "Die Tiefe"
 treasury = "Grubenkasse"
 purse = "Deine Börse"
 silver = "Silber"
@@ -176,3 +184,17 @@ name = "Eiserner Hut (Blei und Silber)"
 [label2]
 outcrop = "rostiger Ausbiss"
 old = "alter Schacht"
+
+
+[scenario.kingdom]
+dates = "Fantasy · die Urkunde des Bergkönigs, 25 Jahre"
+name = "Der Hohle Berg"
+
+[preset.wanderer]
+name = "Wanderer"
+
+[preset.delver]
+name = "Tiefgräber"
+
+[preset.deepking]
+name = "Tiefenkönig"

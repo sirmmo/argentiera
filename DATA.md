@@ -313,14 +313,65 @@ Ordinamenta* switches them all off.
   [game]. Deaths are told plainly, each with a name, kept in the memorial and the report; the toggle
   *Deaths* makes accidents injure instead.
 
-### The fantasy option {#fantasy}
+## The fantasy mode: the Hollow Mountain {#fantasy}
 
-- Dwarven halls, glowing crystals, starsilver and creatures in old workings are invention. They
-  draw on folklore Agricola himself reports, Book VI: "These are demons of ferocious aspect… Demons
-  of this kind are expelled and put to flight by prayer and fasting." [high for the quote] The
-  knockers of the game are calmed with lanterns and offerings, and knock before the ground goes.
-- The look is OpenDelve's: lavender stone, a dark violet sky, Kenney's crystal (Tower Defense Kit)
-  and ghost (Graveyard Kit) models, CC0 (`models/`).
+**Everything in this mode is invented for play** [game]. It is a second scenario
+(`game/scenarios/kingdom.toml`) on the same engine, chosen at the title screen and the default when
+the game is opened from OpenDelve; the historical mode stays the default and stays sourced. The
+game labels it as fantasy on the title, the setup, the welcome and the codex, and makes no
+historical claim about it. What it shares with Massa is the engine's mechanics, given other names:
+
+| Engine | Massa (history) | The Hollow Mountain (fantasy) |
+|---|---|---|
+| liquid in the workings | groundwater | mana (`liquid`), and a sea of mana in a cavern |
+| bad air | choking air, deaths | dream-damp (`gas`, effect "sleep": the diggers slow, nobody dies of it) |
+| support | timber | runes (dearer, fading slower) |
+| shares | 32 trente, the Ordinamenta | 24 stones, the Mountain King's charter |
+| money | lire | crowns |
+
+What only the fantasy mode has (each an engine feature a scenario switches on with data, and a
+toggle the player can switch off):
+
+- **Its earth.** A fire layer (emberstone, rock `heat`) at the root; deep-rock, black slate, a
+  moonlime full of mana; **living rock** (rock `regrow`) that grows back into workings without
+  runes; a **ley line** (rock event `ley`) that makes the ores near it richer; a **fallen star**
+  (event `impact`): a bowl on the flank, shattered rock, star-metal beneath; veins of
+  **moonsilver** and **adamant**; cursed **blood-gold**; **glowing crystal** geodes; the dwarves'
+  **halls** and natural **caverns**, one of them a sea of mana.
+- **Its hazards.** **Heat** near the fire layer and with depth: past 55% a face cannot be worked,
+  between 35% and 55% a digger may be burned; **frost runes** (machine kind `cooler`) cool it.
+  **Creatures** in the old halls and caverns stop the diggers until warded (kobolds are not
+  afraid). **Cursed veins** (ore `curse`, `hungry`) wake the deep and may take a digger.
+  **Dream-damp** makes the diggers drowsy. **The waking deep** (`awakening`): it rises 0.25 a month
+  for every 10 m the workings reach below 20 m and 0.35 for every cell of ore taken, falls 0.4 a
+  month and 12 with an offering (15 crowns); past 30 the mountain trembles (falls of ground three
+  times as likely for a while), past 55 creatures come up where the workings are deepest, past 80
+  more; at 100 the venture ends.
+- **Its means.** A dwarven lift (deep winding), a pump-golem (no wages), a water-spirit (pumps
+  from any working), enchanted bellows, frost runes, the **delver's lantern** (prospecting kind
+  `lantern`: shows ore within 12 m of the workings).
+- **Its guild** (roles with a `work` and traits): **dwarves** dig hard rock 1.7 times as fast and
+  want ale; **kobolds** are cheap, slower, and fearless; **trolls** carry as three; **gnomes** mind
+  machines as two; **smiths** smelt.
+- **Its goals**: 150 marks of moonsilver, 20 ingots of star-metal, two halls opened, the deep never
+  past 60, fifteen years.
+
+### The Mountain King's charter (invented)
+
+- **The stones** {#charter-stones}: the mountain held by a council of 24 stones, the player with 6;
+  calls when the chest is low, a stone lost to the council by one who has not paid by the
+  thirteenth day; a share-out at the year's end.
+- **The council** {#charter-council}: two thirds of the stones decide a work costing 60 crowns or
+  more.
+- **The tithe** {#charter-tithe}: a tenth of all metal smelted goes to the Mountain King.
+- **The oath** {#charter-oath}: not to dig below 80 m; broken, it wakes the deep by 25.
+- **The feast** {#charter-feast}: a feast for the council each year (30 crowns): spirits rise;
+  missed, they sink and the deep stirs.
+- **Work it or lose it** {#charter-unworked}: work begun within three months; a mountain left a
+  year unworked goes back to the King.
+
+The look is OpenDelve's (lavender stone, a dark violet sky; Kenney's crystal and ghost, CC0). The
+fantasy mode's dangers are invented; the historical mode tells real mining's, with its sources.
 
 ## Images {#images}
 
