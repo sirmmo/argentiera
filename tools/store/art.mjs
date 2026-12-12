@@ -24,7 +24,7 @@ async function open(width, height, o = {}) {
 }
 /** A mine played by the bot for `months`, shown. */
 async function mine(p, preset, seed, months) {
-  await p.click('[data-act="new"]');
+  await p.click(`[data-act="new"][data-scenario="${['wanderer', 'delver', 'deepking'].includes(preset) ? 'kingdom' : 'massa'}"]`);
   await p.fill('#seed', seed);
   await p.click(`[data-preset="${preset}"]`);
   await p.click('[data-act="start"]');
@@ -70,7 +70,7 @@ const banner = (p, sub) => p.evaluate((sub) => {
 }
 {
   const p = await open(1920, 1080);
-  await mine(p, 'deep', 'store-deep', 24);
+  await mine(p, 'delver', 'store-deep', 30);
   await tool(p, 'focus');
   await p.screenshot({ path: `${out}/screenshot-7-deep-halls.png` });
   await p.close();

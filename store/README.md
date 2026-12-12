@@ -15,7 +15,7 @@ builds (`tools/assemble.sh` copies only the game's own folders). Made by `tools/
 | `screenshot-4-market.png` | 1920 × 1080 | Works and market: the furnace and the cupel, prices drifting. |
 | `screenshot-5-shares.png` | 1920 × 1080 | The partnership: the trente, the partners, the calls, the Ordinamenta. |
 | `screenshot-6-codex.png` | 1920 × 1080 | The codex: Agricola's rag-and-chain pump driven by horses, with Hoover's words. |
-| `screenshot-7-deep-halls.png` | 1920 × 1080 | The fantasy option: OpenDelve's lavender rock and violet sky, crystals. |
+| `screenshot-7-deep-halls.png` | 1920 × 1080 | The fantasy mode, the Hollow Mountain: OpenDelve's lavender rock and violet sky, the fire layer, living rock. |
 | `screenshot-8-phone.png` | 1920 × 1080 | Three phone screens (390 × 844 at 2×, touch, in Italian). |
 | `listing.md` | | The store text in Italian and English, credits, classification. |
 

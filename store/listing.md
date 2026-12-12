@@ -30,7 +30,7 @@ pozzi degli antichi.
   perdono la parte se non pagano entro otto giorni, quindici passi fra le fosse, due poste, la
   cinghia sulla fune, la casa sopra la fossa, le fosse abbandonate che si perdono.
 - **Il costo umano:** gli incidenti sono raccontati con sobrietà, ogni morto ha un nome.
-- **Fantasy:** sotto i lavori antichi, sale dei nani, cristalli che brillano e argento stellare.
+- **La Montagna Cava (fantasy):** una seconda modalità, dichiaratamente inventata: strato di fuoco, roccia viva che ricresce, una linea di forza, una stella caduta, sale dei nani, un mare di mana, una gilda di nani, coboldi, troll e gnomi, la carta del Re della Montagna, e il profondo che si sveglia.
 
 Ogni pericolo si può spegnere, uno per uno o con i livelli Apprendista, Maestro di fossa, Agricola.
 Fonti citate con il loro grado di certezza.
@@ -64,7 +64,7 @@ a copper skarn, the oxidised gossan, the water table, the pits of the ancients.
   they do not pay within eight days, fifteen paces between pits, two shifts, the strap on the rope,
   the house over the pit, unworked pits forfeit.
 - **The human cost:** accidents are told plainly; every death has a name.
-- **Fantasy:** below the old workings, dwarven halls, glowing crystals and starsilver.
+- **The Hollow Mountain (fantasy):** a second mode, plainly invented: a fire layer, living rock that grows back, a ley line, a fallen star, dwarven halls, a sea of mana, a guild of dwarves, kobolds, trolls and gnomes, the Mountain King's charter, and a deep that wakes.
 
 Every hazard can be switched off, one by one or with the Apprentice, Master miner and Agricola
 presets. Sources are cited with how sure each is.
