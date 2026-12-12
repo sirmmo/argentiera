@@ -742,9 +742,9 @@ function showReport() {
   const dl = el('dl', 'facts big');
   const add = (k, v) => dl.append(el('dt', '', T(k)), el('dd', '', v));
   const mainP = st.fantasy ? 'moonsilver' : 'silver';
-  add(st.fantasy ? 'report.moonsilver' : 'report.silver', `${fmt(sc.products[mainP] || 0, 1)} ${T(`product.${mainP}.unit`)}`);
+  add(st.fantasy ? 'report.moonsilver' : 'report.silver', `${fmt(sc.products[mainP] || 0, 1)} ${T(`product.${mainP}.units`)}`);
   if (st.fantasy) add('report.awake', `${Math.round(st.awakeMax)}/100`);
-  add('report.products', Object.entries(sc.products).filter(([p, v]) => p !== mainP && v > 0).map(([p, v]) => `${T(`product.${p}.name`)} ${fmt(v, 1)} ${T(`product.${p}.unit`)}`).join(' · ') || '—');
+  add('report.products', Object.entries(sc.products).filter(([p, v]) => p !== mainP && v > 0).map(([p, v]) => `${T(`product.${p}.name`)} ${fmt(v, 1)} ${T(`product.${p}.units`)}`).join(' · ') || '—');
   add('report.profit', lire(sc.profit));
   add('report.years', fmt(sc.years, 1));
   add('report.deaths', String(sc.deaths)); add('report.injuries', String(sc.injuries));

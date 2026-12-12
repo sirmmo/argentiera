@@ -187,6 +187,7 @@ old = "alter Schacht"
 
 
 [scenario.kingdom]
+intro = "Ein Berg über den alten Hallen der Zwerge: eine Feuerschicht an seiner Wurzel, ein Meer aus Mana im Dunkeln, ein gefallener Stern an seiner Flanke, eine Kraftlinie hindurch, Adern aus Mondsilber und Adamant, verfluchtes Blutgold und Fels, der nachwächst. Du hältst 6 der 24 Steine des Rates. Grabe nach Mondsilber und Sternmetall, halte das Mana und den Traumdunst fern, stütze die Baue mit Runen, und wecke die Tiefe nicht."
 dates = "Fantasy · die Urkunde des Bergkönigs, 25 Jahre"
 name = "Der Hohle Berg"
 
@@ -198,3 +199,34 @@ name = "Tiefgräber"
 
 [preset.deepking]
 name = "Tiefenkönig"
+
+[date]
+fantasy = "{month}, Jahr {n} der Urkunde"
+
+[scn.kingdom.g]
+treasury = "Ratskasse"
+timber = "Runen"
+trente = "Steine"
+water = "Mana"
+
+[scn.kingdom.unit]
+per_mark = "Kronen/Mark"
+lire = "Kronen"
+
+[scn.kingdom.ui]
+aim = "Gewinne Mondsilber und Sternmetall für dich und den Rat, halte den Berg 25 Jahre, bring die Gilde heim, und wecke die Tiefe nicht."
+
+[toggle.awakening]
+name = "Die erwachende Tiefe"
+
+[toggle.heat]
+name = "Hitze"
+
+[toggle.creatures]
+name = "Wesen"
+
+[toggle.curses]
+name = "Verfluchte Adern"
+
+[toggle.regrowth]
+name = "Lebender Fels"

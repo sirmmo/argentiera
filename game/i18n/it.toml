@@ -512,18 +512,22 @@ sell = "Vendi tutto ({v} lire)"
 units = "L'argento si conta in marchi (circa 239 g, il marco fiorentino); piombo e rame in centinaia di libbre. I prezzi sono del gioco, in proporzione; vedi il codice."
 
 [product.silver]
+units = "marchi"
 name = "Argento"
 unit = "marco"
 [product.lead]
+units = "centinaia"
 name = "Piombo"
 unit = "centinaio"
 [product.copper]
+units = "centinaia"
 name = "Rame"
 unit = "centinaio"
 [product.starsilver]
 name = "Argento stellare"
 unit = "marco"
 [product.gems]
+units = "pietre"
 name = "Cristalli"
 unit = "pietra"
 
@@ -879,18 +883,22 @@ name = "metallo stellare"
 name = "oro di sangue (maledetto)"
 
 [product.moonsilver]
+units = "marchi"
 unit = "marco"
 name = "Argento lunare"
 
 [product.adamant]
+units = "lingotti"
 unit = "lingotto"
 name = "Adamante"
 
 [product.starmetal]
+units = "lingotti"
 unit = "lingotto"
 name = "Metallo stellare"
 
 [product.redgold]
+units = "marchi"
 unit = "marco"
 name = "Oro rosso"
 

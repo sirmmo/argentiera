@@ -512,18 +512,22 @@ sell = "Sell all ({v} lire)"
 units = "Silver is counted in marks (about 239 g, the Florentine mark); lead and copper in hundredweights of 100 pounds. Prices are the game's own, in proportion; see the codex."
 
 [product.silver]
+units = "marks"
 name = "Silver"
 unit = "mark"
 [product.lead]
+units = "hundredweights"
 name = "Lead"
 unit = "hundredweight"
 [product.copper]
+units = "hundredweights"
 name = "Copper"
 unit = "hundredweight"
 [product.starsilver]
 name = "Starsilver"
 unit = "mark"
 [product.gems]
+units = "stones"
 name = "Crystals"
 unit = "stone"
 
@@ -880,18 +884,22 @@ name = "star-metal"
 name = "blood-gold (cursed)"
 
 [product.moonsilver]
+units = "marks"
 unit = "mark"
 name = "Moonsilver"
 
 [product.adamant]
+units = "ingots"
 unit = "ingot"
 name = "Adamant"
 
 [product.starmetal]
+units = "ingots"
 unit = "ingot"
 name = "Star-metal"
 
 [product.redgold]
+units = "marks"
 unit = "mark"
 name = "Red gold"
 
