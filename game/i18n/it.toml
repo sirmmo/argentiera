@@ -18,7 +18,7 @@ help = "Come si gioca"
 lang = "Italiano · English · Deutsch"
 back = "← Indietro"
 setup_title = "Una nuova miniera"
-choose_preset = "Quanto è dura la montagna? (Prima volta? Apprendista o Viandante.)"
+choose_preset = "Quanto è dura la montagna? (Prima volta? Apprendista.)"
 customize = "Accendi o spegni ogni pericolo e ogni livello"
 seed = "Seme (lo stesso seme fa lo stesso colle)"
 reseed = "Un altro"
@@ -563,9 +563,12 @@ people_v = "{deaths} morti, {injuries} feriti"
 [news]
 title = "Notizie dalla fossa, {date}"
 death_note = "La miniera è sempre costata vite. Agricola scriveva di cadute, aria cattiva, acqua e polvere nel 1556 (Libro VI); il codice di Massa puniva come omicidio una morte per fuoco acceso senza licenza."
-water_note = "L'acqua è il nemico più antico del minatore: le pompe la sollevano, una galleria di scolo più in basso la porta via gratis."
+water_note = "L'acqua è il nemico più antico del minatore: metti pompe dove sta (Macchine), o scava una galleria di scolo più in basso (Scava)."
 
 [report]
+verdict_loss = "L'impresa è finita in perdita: {why} {goals} obiettivi su {of}."
+verdict_profit = "L'impresa è finita in guadagno: {why} {goals} obiettivi su {of}."
+verdict_full = "Hai tenuto la fossa fino alla fine: {goals} obiettivi su {of}."
 awake = "Il risveglio del profondo, al massimo"
 moonsilver = "Argento lunare prodotto"
 lede = "Da {from} a {to}: {years} anni."
@@ -1017,6 +1020,10 @@ units = "I prezzi sono in corone, tutti inventati. Il Re della Montagna prende u
 intro = "Il minerale sale come roccia. La cernita, il forno e la forgia delle rune lo fanno diventare argento lunare, adamante, metallo stellare, oro rosso e cristalli."
 
 [scn.kingdom.shares]
+buy = "Compra una pietra ({price} corone)"
+offer = "Il consiglio tiene {n} pietre perse, offerte a {price} corone l'una."
+call_line = "{date}: {per} corone a pietra; non hanno pagato: {failed}"
+held = "Pietre"
 code = "La carta (inventata): due terzi delle pietre decidono i lavori costosi; un decimo del metallo al Re della Montagna; il giuramento di non scavare oltre gli 80 m; un banchetto per il consiglio ogni anno."
 how = "Ogni {period} mesi il consiglio fa i conti. Se la cassa è sotto {reserve} corone, i soci sono chiamati a pagare; chi non ha pagato entro il tredicesimo giorno perde la sua pietra, che torna al consiglio. A fine anno, quel che supera la riserva si divide."
 mine = "Tieni {n} pietre su {total}. La tua borsa: {purse} corone."
@@ -1035,6 +1042,7 @@ timber = "puntella con le rune man mano"
 timber = "Puntella con le rune ogni cella appena scavata (serve nella roccia debole e viva)"
 
 [scn.kingdom.report]
+verdict_full = "Hai tenuto la montagna per tutta la carta: {goals} obiettivi su {of}."
 cost_note = "Questa è la modalità fantasy: i suoi pericoli sono inventati. I pericoli veri della miniera sono raccontati, con le fonti, nella modalità storica e nel suo codice."
 
 [scn.kingdom.help]
@@ -1056,6 +1064,7 @@ p1 = "La Montagna Cava è la modalità fantasy di Argentiera: lo stesso gestiona
 time = "La carta è scaduta"
 
 [scn.kingdom.ui]
+choose_preset = "Quanto è dura la montagna? (Prima volta? Viandante.)"
 aim = "Ricava argento lunare e metallo stellare per te e il consiglio, tieni la montagna per 25 anni, riporta a casa la gilda, e non svegliare il profondo."
 
 [scn.kingdom.label2]
@@ -1129,3 +1138,19 @@ title = "La montagna del reame"
 [ach.FROM_DELVE]
 desc = "Apri una miniera da OpenDelve."
 title = "Un turno più profondo"
+
+[report.why]
+awakened = "Il profondo si è svegliato."
+unworked = "È rimasta troppo a lungo senza lavoro, e il codice l'ha ripresa."
+shares = "Non hai potuto pagare le chiamate dei soci e hai perso le trente."
+ruin = "I debiti sono diventati insostenibili."
+closed = "Hai chiuso la fossa."
+time = "Lo scenario è arrivato alla fine."
+
+[scn.kingdom.report.why]
+unworked = "È rimasta troppo a lungo senza lavoro, e la carta l'ha ripresa."
+shares = "Non hai potuto pagare le chiamate del consiglio e hai perso le pietre."
+time = "La carta è arrivata alla fine."
+
+[scn.kingdom.news]
+water_note = "Il mana allaga i lavori: metti uno spirito delle acque o un golem da pompa dove sta (Macchine), o scava una galleria di scolo più in basso (Scava)."

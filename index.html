@@ -20,7 +20,7 @@
   var argLang = (function () { try { return JSON.parse(localStorage.getItem('argentiera.lang')) || ''; } catch (e) { return ''; } })() || (navigator.language || 'it').slice(0, 2);
   var argAch = { it: ['Traguardi', 'Traguardo sbloccato'], de: ['Erfolge', 'Erfolg freigeschaltet'] }[argLang] || ['Achievements', 'Achievement unlocked'];
   window.OpenAchievements && OpenAchievements.start({ manifest: 'achievements.json', wasm: 'vendor/openachievements/openachievements.wasm',
-    listTitle: argAch[0], unlockedText: argAch[1], toastPosition: matchMedia('(max-width: 760px)').matches ? 'bottom' : 'top-right',
+    listTitle: argAch[0], unlockedText: argAch[1], toastPosition: matchMedia('(max-width: 760px)').matches ? 'top' : 'top-right',
     localize: (v) => (window.achText ? window.achText(v) : null) });
 </script>
 <link rel="stylesheet" href="style.css">

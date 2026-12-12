@@ -113,7 +113,8 @@ function init(M, st) {
   if (st.toggles.shares) {
     let left = st.shares.total - st.shares.mine; let k = 0;
     const names = sh.partners || [];
-    while (left > 0) { const n = Math.min(left, 1 + randInt(st, Math.max(1, sh.most ?? 4))); st.shares.partners.push({ name: names[k % Math.max(1, names.length)] || `socius ${k + 1}`, shares: n, reliability: r2(0.75 + rand(st) * 0.22), owed: 0 }); left -= n; k++; }
+    // As many partners as there are names at most: each holds enough that the names go round.
+    while (left > 0) { const n = Math.min(left, Math.max(Math.ceil(left / Math.max(1, names.length - k)), 1 + randInt(st, Math.max(1, sh.most ?? 4)))); st.shares.partners.push({ name: names[k % Math.max(1, names.length)] || `socius ${k + 1}`, shares: n, reliability: r2(0.75 + rand(st) * 0.22), owed: 0 }); left -= n; k++; }
   }
   // The surface is known; so are outcrops (ore at the surface) and the old workings' mouths.
   for (let x = 0; x < g.nx; x++) {
@@ -978,7 +979,8 @@ function costs(M, st) {
     const pay = Math.max(0, st.treasury);
     if (pay > 0) spend(M, st, r2(pay), 'wages');
     st.owed.push({ m: st.month, lire: r2(wages - pay) });
-    logE(st, 'rule.wage_owed', { lire: r2(wages - pay) }, 'warn', true);
+    logE(st, 'rule.wage_owed', { lire: r2(wages - pay) }, 'warn', !st.owed.length || !st.flags.owedSeen);
+    st.flags.owedSeen = true;
   } else spend(M, st, wages, 'wages');
   if (wc && st.owed.length) {
     // Old claims first, as the chest allows; claims older than the code's term lapse.

@@ -139,6 +139,7 @@ function renderSetup() {
   const link = app.link;
   if (link) { const sc = link.from === 'opendelve' ? 'kingdom' : 'massa'; if (setupScenario !== sc) { setupScenario = sc; setupPreset = DEFAULT_PRESET[sc]; } }
   const scn = setupScenario;
+  document.querySelector('#setup .sub').textContent = TS('ui.choose_preset', {}, scn);
   document.body.classList.toggle('fantasy-mode', scn === 'kingdom');
   $('scenario-name').textContent = T(`scenario.${scn}.name`); $('scenario-dates').textContent = T(`scenario.${scn}.dates`); $('scenario-intro').textContent = T(`scenario.${scn}.intro`);
   $('scenario-img').hidden = scn !== 'massa'; $('scenario-badge').hidden = scn !== 'kingdom';
@@ -192,7 +193,7 @@ async function enterMine(st, fresh = false) {
   show('mine');
   fitPad();
   app.mv.setMine(st);
-  $('mine-name').textContent = st.meta?.name || T(`scenario.${st.scenario}.name`);
+  $('mine-name').textContent = st.meta?.name ? `${T(`scenario.${st.scenario}.name`)} · ${st.meta.name}` : T(`scenario.${st.scenario}.name`);
   document.body.classList.toggle('fantasy-mode', !!st.fantasy);
   const back = st.meta?.back ? L.safeBack(st.meta.back) : '';
   const rl = $('realm-link'); rl.hidden = !back; if (back) { rl.href = back; rl.textContent = T(`link.${st.meta.from}.back`); }
@@ -219,8 +220,10 @@ function welcome() {
 function gauges() {
   const st = app.st; const E = app.E; const g = $('gauges'); g.replaceChildren();
   let flooded = 0; let open = 0; let airMin = 1; let tim = 0; let timSum = 0; let weakBare = 0;
+  // Old workings count once the player's join them (their water is then the player's).
+  const joined = new Uint8Array(st.open.length); { const todo = []; for (let c = 0; c < st.open.length; c++) if (st.open[c] && E.KIND_OF[st.kind[c]] !== 'old') { joined[c] = 1; todo.push(c); } while (todo.length) { const c = todo.pop(); const x = c % st.g.nx; for (const q of [c - 1, c + 1, c - st.g.nx, c + st.g.nx]) { if (q < 0 || q >= st.open.length || joined[q] || !st.open[q]) continue; if ((q === c - 1 && x === 0) || (q === c + 1 && x === st.g.nx - 1)) continue; joined[q] = 1; todo.push(q); } } }
   for (let c = 0; c < st.open.length; c++) {
-    if (!st.open[c] || E.KIND_OF[st.kind[c]] === 'old') continue; open++;
+    if (!st.open[c] || !joined[c]) continue; open++;
     if (st.water[c] > 0.5) flooded++;
     if (st.timber[c] > 0) { tim++; timSum += st.timber[c]; }
   }
@@ -649,17 +652,17 @@ function sharesPanel() {
   b.append(el('p', '', TS('shares.intro', { total: st.shares.total })));
   b.append(el('p', 'big', TS('shares.mine', { n: st.shares.mine, total: st.shares.total, purse: fmt(st.purse) })));
   b.append(el('p', '', TS('shares.how', { period: S.period, reserve: S.reserve, days: E.rule(st, 'call_deadline')?.days ?? 8 })));
-  const tb = el('table', 'partners'); const hd = el('tr'); for (const k of ['shares.name', 'shares.held', 'shares.trust']) hd.append(el('th', '', T(k))); tb.append(hd);
+  const tb = el('table', 'partners'); const hd = el('tr'); for (const k of ['shares.name', 'shares.held', 'shares.trust']) hd.append(el('th', '', TS(k))); tb.append(hd);
   tb.append((() => { const r = el('tr', 'me'); r.append(el('td', '', T('shares.you')), el('td', '', String(st.shares.mine)), el('td', '', '—')); return r; })());
   for (const p of st.shares.partners) { const r = el('tr', p.shares ? '' : 'gone'); r.append(el('td', '', p.name), el('td', '', String(p.shares)), el('td', '', p.shares ? `${Math.round(p.reliability * 100)}%` : T('shares.forfeited'))); tb.append(r); }
   b.append(tb);
   if (st.shares.forfeited > 0) {
-    b.append(el('p', '', T('shares.offer', { n: st.shares.forfeited, price: fmt(st.shares.price) })));
-    const bt = button(T('shares.buy', { price: fmt(st.shares.price) }), 'primary', () => { act({ t: 'buyshare' }); refreshPanel(); });
+    b.append(el('p', '', TS('shares.offer', { n: st.shares.forfeited, price: fmt(st.shares.price) })));
+    const bt = button(TS('shares.buy', { price: fmt(st.shares.price) }), 'primary', () => { act({ t: 'buyshare' }); refreshPanel(); });
     bt.disabled = st.purse < st.shares.price; b.append(bt);
   }
   const calls = st.shares.calls.slice(-5).reverse();
-  if (calls.length) { b.append(el('h4', '', T('shares.calls'))); for (const c of calls) b.append(el('p', '', T('shares.call_line', { date: dateOf(Math.max(0, c.m - 1)), per: c.per, failed: c.failed.map((f) => f.name).join(', ') || '—' }))); }
+  if (calls.length) { b.append(el('h4', '', T('shares.calls'))); for (const c of calls) b.append(el('p', '', TS('shares.call_line', { date: dateOf(Math.max(0, c.m - 1)), per: c.per, failed: c.failed.map((f) => f.name).join(', ') || '—' }))); }
   b.append(el('p', 'muted', TS('shares.code')));
   sheet({ title: T('tool.shares'), body: b, onClose: () => setMode('look') });
 }
@@ -723,14 +726,14 @@ function afterEvents() {
   const st = app.st;
   const fresh = st.log.slice(app.seen); app.seen = st.log.length;
   const pause = fresh.filter((e) => e.pause);
-  if (pause.length) { stopRun(); news(pause); }
+  if (pause.length && !st.ended) { stopRun(); news(pause); }
   if (st.ended) { stopRun(); setTimeout(showReport, pause.length ? 0 : 300); }
 }
 function news(list) {
   const b = el('div', 'panel news');
   for (const e of list) b.append(el('p', `news-line ${e.level}`, eventText(e)));
   if (list.some((e) => e.k.startsWith('death.'))) b.append(el('p', 'muted', T('news.death_note')));
-  if (list.some((e) => e.k === 'water.rising' || e.k === 'old.found')) b.append(el('p', 'muted', T('news.water_note')));
+  if (list.some((e) => e.k === 'water.rising' || e.k === 'old.found' || e.k === 'old.sea')) b.append(el('p', 'muted', TS('news.water_note')));
   sheet({ title: T('news.title', { date: dateOf(Math.max(0, app.st.month - 1)) }), body: b, foot: [button(T('ui.ok'), 'primary', () => closeAll())] });
 }
 function month() {
@@ -752,6 +755,8 @@ function showReport() {
   const b = $('report-body'); b.replaceChildren();
   b.append(el('p', 'kicker', T(`scenario.${st.scenario}.name`)));
   b.append(el('h1', '', T(`report.end.${st.ended?.why || 'closed'}`)));
+  const verdict = st.ended?.why === 'time' ? 'full' : sc.profit > 0 ? 'profit' : 'loss';
+  b.append(el('p', `verdict v-${verdict}`, TS(`report.verdict_${verdict}`, { why: TS(`report.why.${st.ended?.why || 'closed'}`), goals: sc.goalsMet, of: sc.goals.length })));
   b.append(el('p', 'lede', T('report.lede', { from: dateOf(0), to: dateOf(Math.max(0, st.month - 1)), years: fmt(st.month / 12, 1) })));
   const dl = el('dl', 'facts big');
   const add = (k, v) => dl.append(el('dt', '', T(k)), el('dd', '', v));

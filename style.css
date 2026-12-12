@@ -260,3 +260,9 @@ body.fantasy-mode button.primary { background: #a98be0; border-color: #c9b2f2; c
 .welcome .woodcut { max-height: 28vh; }
 .tools { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); padding-right: 2rem; }
 #btn-month:not(.primary) { background: #2c241de6; }
+
+/* The report's verdict; the start button always in reach on a phone. */
+.verdict { font-size: 1.2rem; font-weight: 600; padding: 0.5rem 0.8rem; border-radius: 8px; background: #fff3d0; border-left: 5px solid var(--gold); }
+.verdict.v-full, .verdict.v-profit { border-color: var(--good); }
+.verdict.v-loss { border-color: var(--bad); }
+@media (max-width: 900px) { #setup .go-row { position: sticky; bottom: 0; background: var(--night); padding: 0.6rem 0; margin-bottom: 0; border-top: 1px solid var(--line); } }

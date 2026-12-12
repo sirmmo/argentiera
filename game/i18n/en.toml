@@ -18,7 +18,7 @@ help = "How to play"
 lang = "Italiano · English · Deutsch"
 back = "← Back"
 setup_title = "A new mine"
-choose_preset = "How hard is the mountain? (First time? Apprentice or Wanderer.)"
+choose_preset = "How hard is the mountain? (First time? Apprentice.)"
 customize = "Switch each hazard and layer on or off"
 seed = "Seed (the same seed makes the same hill)"
 reseed = "Another"
@@ -563,9 +563,12 @@ people_v = "{deaths} deaths, {injuries} injuries"
 [news]
 title = "News from the pit, {date}"
 death_note = "Mining has always cost lives. Agricola wrote of falls, bad air, water and dust in 1556 (Book VI); Massa's code punished a death from unlicensed fire-setting as homicide."
-water_note = "Water is the miner's oldest enemy: pumps lift it, a drainage adit lower down carries it away for nothing."
+water_note = "Water is the miner's oldest enemy: set pumps where it stands (Machines), or drive a drainage adit below it (Dig)."
 
 [report]
+verdict_loss = "The venture ended at a loss: {why} {goals} of {of} goals met."
+verdict_profit = "The venture ended in profit: {why} {goals} of {of} goals met."
+verdict_full = "You kept the pit to the end: {goals} of {of} goals met."
 awake = "The deep's waking, at most"
 moonsilver = "Moonsilver produced"
 lede = "From {from} to {to}: {years} years."
@@ -1018,6 +1021,10 @@ units = "Prices are in crowns, all invented. The Mountain King takes a tenth of 
 intro = "Ore comes up as rock. Sorting, the furnace and the rune-forge turn it into moonsilver, adamant, star-metal, red gold and crystals."
 
 [scn.kingdom.shares]
+buy = "Buy a stone ({price} crowns)"
+offer = "The council holds {n} forfeited stones, offered at {price} crowns each."
+call_line = "{date}: {per} crowns a stone; failed to pay: {failed}"
+held = "Stones"
 code = "The charter (invented): two thirds of the stones decide costly works; a tenth of the metal to the Mountain King; an oath not to dig below 80 m; a feast for the council each year."
 how = "Every {period} months the council reckons. If the chest is below {reserve} crowns, the holders are called to pay; one who has not paid by the thirteenth day loses his stone to the council. At the year's end, what is over the reserve is shared out."
 mine = "You hold {n} of {total} stones. Your purse: {purse} crowns."
@@ -1036,6 +1043,7 @@ timber = "rune-prop as it goes"
 timber = "Rune-prop each cell as it is dug (weak and living rock need it)"
 
 [scn.kingdom.report]
+verdict_full = "You kept the mountain for the whole charter: {goals} of {of} goals met."
 cost_note = "This is the fantasy mode: its dangers are invented. Real mining's dangers are told, with sources, in the historical mode and its codex."
 
 [scn.kingdom.help]
@@ -1057,6 +1065,7 @@ p1 = "The Hollow Mountain is the fantasy mode of Argentiera: the same calm mine 
 time = "The charter runs out"
 
 [scn.kingdom.ui]
+choose_preset = "How hard is the mountain? (First time? Wanderer.)"
 aim = "Win moonsilver and star-metal for you and the council, keep the mountain for 25 years, bring the guild home, and do not wake the deep."
 
 [scn.kingdom.label2]
@@ -1130,3 +1139,19 @@ title = "The realm's mountain"
 [ach.FROM_DELVE]
 desc = "Open a mine from OpenDelve."
 title = "A deeper shift"
+
+[report.why]
+awakened = "The deep woke."
+unworked = "It was left unworked too long, and the code took it back."
+shares = "You could not pay the partners' calls and lost your shares."
+ruin = "Its debts grew past bearing."
+closed = "You closed the pit."
+time = "The scenario ran its course."
+
+[scn.kingdom.report.why]
+unworked = "It was left unworked too long, and the charter took it back."
+shares = "You could not pay the council's calls and lost your stones."
+time = "The charter ran its course."
+
+[scn.kingdom.news]
+water_note = "Mana floods the workings: set a water-spirit or a pump-golem where it stands (Machines), or drive a drainage adit below it (Dig)."
