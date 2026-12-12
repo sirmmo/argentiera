@@ -15,6 +15,8 @@ const store = (() => { try { const k = '__t'; localStorage.setItem(k, '1'); loca
 const LANGS = ['it', 'en', 'de'];
 const app = { E: null, st: null, mv: null, t: null, lang: 'it', link: null, tool: 'look', pick: null, running: false, timer: null, seen: 0, sel: null, ach: null, codexSeen: new Set() };
 window.__argentiera = app;
+// For the play-through tool and the tests in a browser: redraw after a command sent from outside.
+app.refresh = () => renderAll();
 
 // ---------------------------------------------------------------------------------------------
 // Words.
@@ -53,7 +55,7 @@ function eventText(e) {
   const a = { ...e.a };
   if (a.ore) a.ore = T(`ore.${a.ore}.name`);
   if (a.role) a.role = T(`role.${a.role}.name`);
-  if (a.product) a.product = T(`product.${a.product}.name`);
+  if (a.product) { a.unit = T(`product.${a.product}.unit`); a.product = T(`product.${a.product}.name`); }
   if (a.kind) a.kind = T(`working.${a.kind}.name`);
   if (a.where !== undefined && a.where !== null) a.where = placeText(a.where);
   if (a.lire !== undefined) a.lire = fmt(a.lire);
@@ -307,7 +309,7 @@ function renderAll() {
 
 // ---------------------------------------------------------------------------------------------
 // Tools.
-const TOOLS = ['look', 'prospect', 'dig', 'machines', 'people', 'works', 'shares', 'book', 'codex', 'home'];
+const TOOLS = ['look', 'prospect', 'dig', 'machines', 'people', 'works', 'shares', 'book', 'codex', 'focus', 'home'];
 function renderTools() {
   const nav = $('tools'); nav.replaceChildren();
   for (const id of TOOLS) {
@@ -320,6 +322,7 @@ function setMode(tool, extra = {}) { app.tool = tool; app.pick = extra.pick ? { 
 function useTool(id) {
   closeAll(); app.mv.setPreview(null);
   if (id === 'home') { fitPad(); app.mv.home(); return; }
+  if (id === 'focus') { fitPad(); app.mv.focus(); return; }
   if (id === 'look') { setMode('look'); hint(T('hint.look')); return; }
   setMode(id);
   ({ prospect: prospectPanel, dig: digPanel, machines: machinePanel, people: peoplePanel, works: worksPanel, shares: sharesPanel, book: bookPanel, codex: codexPanel })[id]?.();
@@ -564,7 +567,7 @@ function worksPanel() {
   b.append(el('p', '', T('works.intro')));
   for (const [id, d] of Object.entries(M.buildings)) {
     if (d.fantasy === true && !st.toggles.fantasy) continue;
-    if (id === 'house' && !(st.toggles.shares && app.E.rule(st, 'pit_house'))) continue;
+    if (id === 'house' && !(st.toggles.shares && app.E.rule(st, 'pit_house') && (st.flags.houseOrdered || st.buildings.house))) continue;
     const o = el('div', 'option');
     o.append(el('h4', '', T(`building.${id}.name`)), el('p', '', T(`building.${id}.text`)));
     if (st.buildings[id]) o.append(el('p', 'okline', T('works.built')));

@@ -204,6 +204,7 @@ claim = "{name} (concessione vicina)"
 sign = "segno"
 
 [tool]
+focus = "I lavori"
 look = "Guarda"
 prospect = "Cerca"
 dig = "Scava"
@@ -593,7 +594,7 @@ p5 = "Con le trente accese sei un socio fra altri, sotto il codice minerario di 
 "prospect.pit" = "Un pozzetto: {found} celle di minerale viste."
 "prospect.assay" = "Saggio: {ore}."
 "sold.ore" = "Minerale grezzo venduto per {lire} lire."
-"sold.product" = "Venduti {n} di {product} per {lire} lire."
+"sold.product" = "Venduto {product}: {n} × {unit}, per {lire} lire."
 "plan.done" = "{kind} {id} è finito."
 "water.rising" = "L'acqua sale: {cells} celle allagate."
 "death.air" = "{name} è stato vinto dall'aria cattiva a {where}."

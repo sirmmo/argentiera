@@ -84,6 +84,19 @@ export function createMineView(THREE, canvas, E, o = {}) {
     view.view({ yaw: 0, pitch: 0.04, dist, target: [cx, Y * v, cz] });
   }
 
+  /** The camera on the workings (or the outcrop, before there are any). */
+  function focus() {
+    const v = S.voxel; let x0 = Infinity; let x1 = -Infinity; let z0 = Infinity; let z1 = -Infinity;
+    for (let c = 0; c < st.open.length; c++) if (st.open[c] || (st.known[c] && st.flags.surveySigns)) { const x = c % st.g.nx; const z = Math.floor(c / st.g.nx); if (!st.open[c] && st.known[c] < 2) continue; x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+    if (x0 === Infinity) { home(); return; }
+    const W = canvas.clientWidth || 800; const H = canvas.clientHeight || 600; const k = 2 * Math.tan((45 / 2) * Math.PI / 180);
+    const fw = Math.max(80, W - pad.left - pad.right); const fh = Math.max(80, H - pad.top - pad.bottom);
+    const wM = (x1 - x0 + 12) * v; const hM = (z1 - z0 + 10) * v;
+    const dist = Math.max(30, wM / (k * (W / H) * (fw / W)), hM / (k * (fh / H)));
+    const perPx = (k * dist) / H;
+    view.view({ yaw: -0.12, pitch: 0.12, dist, target: [((x0 + x1 + 1) / 2) * v - ((pad.left - pad.right) / 2) * perPx, Y * v, ((z0 + z1 + 1) / 2) * v + ((pad.bottom - pad.top) / 2) * perPx] });
+  }
+
   /** After the mine changed: the voxels that differ, rebuilt; the boxes redrawn. */
   function refresh() {
     if (!st) return;
@@ -146,7 +159,8 @@ export function createMineView(THREE, canvas, E, o = {}) {
       const zt = (xx) => st.massif.top[xx + S.nx * Y];
       if (id === 'house') {
         const collar = E.portals(st).find((c) => ['shaft', 'air'].includes(E.KIND_OF[st.kind[c]]));
-        if (collar !== undefined) { const x = collar % nx; const z = Math.floor(collar / nx) + 1; works.push({ x: x - 0.6, y: Y - 0.4, z, w: 2.2, h: 1.4, d: 1.8, color: '#b8ab95' }, { x: x - 0.8, y: Y - 0.5, z: z + 1.4, w: 2.6, h: 0.45, d: 2, color: '#8a4a32' }); }
+        // Over the shaft's mouth, but behind the cut face, so the shaft still shows.
+        if (collar !== undefined) { const x = collar % nx; const z = Math.floor(collar / nx) + 1; works.push({ x: x - 0.7, y: Y + D, z, w: 2.4, h: 1.3, d: 1.8, color: '#b8ab95' }, { x: x - 0.9, y: Y + D - 0.1, z: z + 1.3, w: 2.8, h: 0.45, d: 2, color: '#8a4a32' }); }
         continue;
       }
       const z = zt(bx);
@@ -240,7 +254,7 @@ export function createMineView(THREE, canvas, E, o = {}) {
   }
 
   return {
-    view, setMine, refresh, home, pickCell, placeLabels,
+    view, setMine, refresh, home, focus, pickCell, placeLabels,
     setPad(p) { pad = { left: 0, top: 0, bottom: 0, right: 0, ...p }; },
     /** Where a cell's face is on the screen (client px), for tests and pointers: [x, y] or null. */
     cellScreen(x, z) { const v = S.voxel; return view.toScreen((x + 0.5) * v, Y * v, (z + 0.5) * v); },

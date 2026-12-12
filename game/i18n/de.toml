@@ -131,6 +131,7 @@ name = "Das Silber verkaufen"
 name = "Die Grube am Leben halten"
 
 [tool]
+focus = "Die Baue"
 look = "Ansehen"
 prospect = "Schürfen"
 dig = "Graben"

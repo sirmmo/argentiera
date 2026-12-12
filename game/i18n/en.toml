@@ -204,6 +204,7 @@ claim = "{name} (neighbour's claim)"
 sign = "sign"
 
 [tool]
+focus = "The workings"
 look = "Look"
 prospect = "Prospect"
 dig = "Dig"
@@ -593,7 +594,7 @@ p5 = "With shares on, you are one partner among several, under Massa's mining co
 "prospect.pit" = "A trial pit: {found} cells of ore seen."
 "prospect.assay" = "Assay: {ore}."
 "sold.ore" = "Raw ore sold for {lire} lire."
-"sold.product" = "Sold {n} of {product} for {lire} lire."
+"sold.product" = "Sold {product}: {n} × {unit}, for {lire} lire."
 "plan.done" = "{kind} {id} is finished."
 "water.rising" = "The water is rising: {cells} cells flooded."
 "death.air" = "{name} was overcome by bad air at {where}."
