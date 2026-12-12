@@ -1170,7 +1170,8 @@ function endMine(M, st, why) {
 /** What the venture made: { silver, products, profit, years, deaths, injuries, goals, total, parts }. */
 export function scoreMine(M, st) {
   const W = M.score;
-  const silver = st.totals.produced.silver || 0;
+  // The scenario's main metal (`main`, silver by default) is what the score counts first.
+  const silver = st.totals.produced[M.scenarios[st.scenario].main || 'silver'] || 0;
   // The player's profit: what came to the purse, and the shares' worth at the end (their price).
   const sharesWorth = st.toggles.shares ? st.shares.mine * st.shares.price : Math.max(0, st.treasury);
   const profit = r2(st.purse - st.startPurse + (st.toggles.shares ? sharesWorth - (M.scenarios[st.scenario].shares?.mine ?? 1) * (M.scenarios[st.scenario].shares?.price ?? 10) : Math.max(0, st.treasury) - st.startTreasury));

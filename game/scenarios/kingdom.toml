@@ -8,6 +8,7 @@
 [[scenario]]
 id = "kingdom"
 fantasy = true
+main = "moonsilver"
 start_year = 1
 end = 26
 stream = false
