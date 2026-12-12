@@ -1,0 +1,757 @@
+# Argentiera: English texts. {name} placeholders are filled in by the game.
+
+[ui]
+tagline = "A silver mine in the hills of Massa, around 1310: dig, drain, timber, smelt, and answer to your partners and the mining code."
+new = "New mine"
+resume = "Resume your mine"
+linked_mines = "Mines from your other games"
+codex = "Codex: Agricola's woodcuts"
+achievements = "Achievements"
+help = "How to play"
+lang = "Italiano · English · Deutsch"
+back = "← Back"
+setup_title = "A new mine"
+choose_preset = "How hard is the mountain?"
+customize = "Switch each hazard and layer on or off"
+seed = "Seed"
+reseed = "Another"
+start = "Open the pit"
+aim_title = "Your aim"
+aim = "Produce silver at a profit for you and your partners, keep the pit going until 1335, and bring the men home alive."
+log_title = "News from the pit"
+loading = "Loading the mountain…"
+close = "Close"
+cancel = "Cancel"
+ok = "Carry on"
+next_month = "Next month ▸"
+run = "Run ▸▸"
+pause = "Pause ❚❚"
+save_unreadable = "That mine's save could not be read; it was removed."
+no_achievements = "Achievements are not available here."
+
+[scenario.massa]
+name = "The silver hill of Massa"
+dates = "Massa Marittima, Tuscany · 1310 to 1335"
+intro = "The Colline Metallifere: limestone and shale hills, cut by veins of silver-bearing galena and copper ore, worked since the Etruscans. Massa's commune governs its pits by a written mining code, the Ordinamenta. You hold eight of the pit's thirty-two shares (trente). Open a pit on the hill, follow the ore, keep the water and the bad air out, and make it pay until 1335, the year Siena took Massa."
+
+[link]
+resumed = "Back in this mine: it was kept in its own slot."
+
+[link.opendorf]
+short = "OpenDorf"
+note = "This mountain comes from your OpenDorf realm ({realm}): the mine at {name}, with {mountains} mountains and {peaks} snowy peaks around it, which make the massif higher and its rock harder. It is kept in a save slot of its own; your own mine here is untouched."
+back = "← Back to your realm"
+
+[link.opendelve]
+short = "OpenDelve"
+note = "A deeper shift from your OpenDelve dungeon: the mine room {name}, at depth {depth}. Under the old workings lie dwarven halls, glowing crystals and a vein of starsilver (the fantasy option is on). It is kept in a save slot of its own."
+back = "← Back to the dungeon"
+
+[preset.apprentice]
+name = "Apprentice"
+desc = "Gentle water, no collapses, kind prices, no deaths, no partners: learn the trade."
+
+[preset.master]
+name = "Master miner"
+desc = "The mountain as it is: water, bad air, falls of ground, drifting prices, partners and the code."
+
+[preset.agricola]
+name = "Agricola"
+desc = "Everything on and harsh: more water, worse air, weaker ground, wilder prices. No guide."
+
+[preset.deep]
+name = "The deep halls"
+desc = "Fantasy: dwarven halls under the old workings, glowing crystals, starsilver, knockers in the dark."
+
+[toggle.water]
+name = "Water"
+desc = "Groundwater comes into workings below the water table."
+[toggle.bad_air]
+name = "Bad air"
+desc = "Air goes foul far from the openings and low down."
+[toggle.collapses]
+name = "Falls of ground"
+desc = "Untimbered workings in weak rock can fall in."
+[toggle.prices]
+name = "Drifting prices"
+desc = "Silver, lead and copper prices move month by month."
+[toggle.shares]
+name = "Shares and partners"
+desc = "The pit is divided into trente; partners pay their calls or lose them."
+[toggle.rules]
+name = "The Ordinamenta"
+desc = "Massa's mining code: distances, two shifts, the rope strap, unworked pits lost, and more."
+[toggle.later_machines]
+name = "Agricola's machines (1556)"
+desc = "Horse whims, pumps, fans and bellows from De re metallica, two centuries later than Massa's code."
+[toggle.fantasy]
+name = "Fantasy: the deep halls"
+desc = "Dwarven halls, glowing crystals, starsilver and creatures in old workings."
+[toggle.deaths]
+name = "Deaths"
+desc = "Accidents can kill. Off, they only injure."
+[toggle.guide]
+name = "Step guide"
+desc = "A guide to each phase of the work."
+
+[unit]
+lire = "lire"
+per_mark = "lire/mark"
+g_t = "g/t"
+
+[month]
+0 = "January"
+1 = "February"
+2 = "March"
+3 = "April"
+4 = "May"
+5 = "June"
+6 = "July"
+7 = "August"
+8 = "September"
+9 = "October"
+10 = "November"
+11 = "December"
+
+[welcome]
+title = "Your pit on the hill"
+p1 = "This is the hill cut open, like a drawing in Agricola's book: the rock you know is bright, the rock nobody has seen yet is dark. The blue line is the water table: below it, water will come into your workings."
+p2 = "The guide on the left (or behind the yellow bar on a phone) tells you what to do next, step by step. The gauges along the top are your treasury, your purse and shares, the silver price, the water, the air, the timber and your people."
+p3 = "First, prospect: use Prospect ▸ Survey to look for signs on the hillside, then tap the rusty outcrop or a yellow flag and assay it. Time passes only when you press Next month or Run."
+go = "Begin"
+
+[g]
+treasury = "Pit's chest"
+purse = "Your purse"
+trente = "trente"
+silver = "Silver"
+water = "Water"
+air = "Air at faces"
+timber = "Timber"
+people = "People"
+morale = "morale"
+off = "off"
+flooded = "{n} cells flooded"
+dry = "dry"
+none = "none"
+month_of = "month {n} of {of}"
+treasury_help = "The partnership's money: wages, machines and works are paid from it. Below zero, it borrows at interest and calls the partners."
+purse_help = "Your own money, and how many of the pit's shares (trente) you hold. Calls are paid from it; dividends come into it."
+silver_help = "The price of a mark of fine silver. It drifts: sell when it is good."
+water_help = "Flooded cells in the workings. The bar is the dry share."
+air_help = "The worst air at a working face. Under 25% the men will not work there."
+timber_help = "Timbered cells, and their average condition. Timber rots, faster when wet."
+people_help = "People on the payroll, and their morale."
+
+[guide]
+title = "Step {n} of {of}"
+chip = "Step {n}:"
+attention = "What needs you"
+
+[guide.prospect]
+name = "Prospect"
+text = "Prospect ▸ Survey the hillside for signs (yellow flags), then tap the rusty outcrop or a flagged spot and Assay it to learn what the ore holds."
+[guide.open]
+name = "Open the mine"
+text = "Dig ▸ Shaft: tap the surface over the ore, then tap how deep to go. Or Dig ▸ Adit: tap the hillside and drive into the hill. A drainage adit low on the slope will carry the water away."
+[guide.months]
+name = "Let the months pass"
+text = "Press Next month (or Run) and watch the miners dig. The yellow cells are what is still to dig."
+[guide.ore]
+name = "Reach the ore"
+text = "Keep digging until you break into ore (coloured rock). Then Dig ▸ Stope: tap ore next to your workings and its far corner, to take it out."
+[guide.haul]
+name = "Raise the ore"
+text = "Ore must come up: a windlass on the shaft's collar (tap the shaft's top cell, or Machines ▸ Windlass), and carriers (People). An adit lets carriers walk the ore out."
+[guide.smelt]
+name = "Smelt it"
+text = "Works ▸ build the furnace (and sorting, washing and the cupel that refines the silver), and hire smelters in People."
+[guide.sell]
+name = "Sell the silver"
+text = "Works ▸ the market: sell silver, lead or copper when the price is good. The silver gauge shows the trend."
+[guide.keep]
+name = "Keep the pit going"
+text = "Now run the mine: follow the ore, timber weak ground, pump or drain the water, ventilate the far faces, pay your calls, and keep the men safe until 1335."
+
+[why]
+flooded = "{kind} {id} is flooded: put a pump where the water is (bailing buckets anywhere, bigger pumps in a shaft), or drive a drainage adit below it."
+bad-air = "The air at {kind} {id} is too foul to work: open a second way to the surface, or set bellows or a fan."
+no-crew = "{kind} {id} has no miners: give it a crew in Dig, or hire miners in People."
+creatures = "Something stirs near {kind} {id}: the men will not go on. Ward the old hall (tap it)."
+haul_winding = "Ore waits underground: the winding cannot raise it fast enough. Set a windlass or a horse whim on a shaft's collar."
+haul_carriers = "Ore waits underground: too few carriers. Hire carriers in People."
+no_plans = "No work is planned: dig something, or the pit will be lost as unworked."
+purse = "Your purse is low: a call from the partners may cost you shares."
+owed = "Wages are owed: the men will not stay long unpaid."
+
+[whyshort]
+flooded = "flooded"
+bad-air = "bad air"
+no-crew = "no crew"
+creatures = "creatures"
+
+[goal]
+silver = "Produce 400 marks of silver"
+drain = "Drive a drainage adit 40 m long"
+safe = "Ten years without a death"
+years = "Work the pit for twenty years"
+partner = "Hold half the trente"
+failed = "lost"
+
+[label]
+table = "water table"
+claim = "{name} (neighbour's claim)"
+sign = "sign"
+
+[tool]
+look = "Look"
+prospect = "Prospect"
+dig = "Dig"
+machines = "Machines"
+people = "People"
+works = "Works & market"
+shares = "Shares"
+book = "The pit's book"
+codex = "Codex"
+home = "Whole hill"
+
+[hint]
+look = "Tap any part of the hill to see what is known about it."
+dig_from_shaft = "Shaft: tap the surface where it starts."
+dig_from_air = "Air shaft: tap the surface over the workings it should reach."
+dig_from_adit = "Adit: tap the hillside where its mouth will be."
+dig_from_drain = "Drainage adit: tap the hillside, low down, where its mouth will be."
+dig_from_drift = "Drift: tap an open working (or rock beside one) where it starts."
+dig_from_raise = "Raise or winze: tap an open working where it starts, up or down."
+dig_from_stope = "Stope: tap ore next to your workings."
+dig_to_shaft = "Now tap how deep it should go."
+dig_to_stope = "Now tap the far corner of the block to take out."
+dig_to_other = "Now tap where it should go."
+pit = "Trial pit: tap the surface where to dig it."
+assay = "Assay: tap a cell you have seen."
+machine = "{name}: tap where it stands ({at})."
+
+[err]
+ended = "The venture is over."
+kind = "Not a kind of working."
+no-plan = "No such work."
+nothing = "Nothing to do there."
+type = "That machine is not available."
+not-open = "Machines stand in open workings."
+taken = "There is already one like it there."
+vote = "The partners vote no: you need {need} of the trente in favour and have {have}. Fill the chest first."
+role = "No such trade."
+too-many = "No room for more people."
+nobody = "There is nobody to dismiss."
+level = "Not a choice."
+building = "Not a work."
+built = "Already built."
+needs = "First build: {needs}."
+product = "Nothing to sell."
+no-share = "There is no share to buy."
+purse = "Your purse is too light."
+fantasy = "Only in the deep halls."
+no-creatures = "Nothing to ward here."
+command = "Unknown command."
+collar = "This stands on a shaft's collar: tap the top cell of a shaft."
+shaft = "This stands in a shaft."
+portal = "This stands at a mouth open to the air: a shaft's collar or an adit's mouth."
+stream = "This needs a stream to drive it."
+not-rock = "That is not rock."
+adit-mouth = "An adit starts on the hillside: tap rock that touches the open air."
+not-connected = "That does not start from your workings: begin next to an open working."
+too-big = "Too big a block: stope a smaller one."
+too-long = "Too long for one plan: split it."
+boundary = "Too near {neighbour}: the Ordinamenta keep 15 paces between pits (10 below 12 paces' depth)."
+done = "Already done."
+unknown = "You have not seen that rock yet."
+machine = "That machine cannot stand there."
+
+[ok]
+machine = "{name} set up."
+pit = "Trial pit dug: {n} cells of ore seen."
+survey = "Survey done: {n} signs on the hillside (yellow flags)."
+dowse = "The rod twitched {n} times (violet flags). Agricola would not trust it."
+plan = "Work planned: the miners start next month."
+
+[act]
+assay = "Assay ({cost} lire)"
+pit = "Trial pit here ({cost} lire)"
+timber = "Timber ({cost} lire)"
+machine = "{name} here ({cost} lire)"
+unmachine = "Remove the {name}"
+ward = "Ward the hall ({cost} lire)"
+do = "Do it ({cost} lire)"
+choose_place = "Choose where ({cost} lire)"
+
+[cell]
+place = "{east} m east, {depth} m deep"
+rock = "Rock"
+unknown = "Not yet seen (it is thought to be {rock})"
+ore = "Ore"
+not_assayed = "not assayed"
+taken = "taken out"
+barren = "none seen"
+assay = "Assay"
+ground = "Ground"
+ground_v = "hardness {hard}, stands {stand}, {wet}"
+weak = "poorly: timber it"
+fair = "fairly"
+sound = "well"
+wet = "very wet"
+damp = "damp"
+tight = "tight"
+table = "Water table"
+below_table = "{m} m below it: water comes in here"
+working = "Working"
+machines = "Machines"
+
+[prospect]
+intro = "Prospecting costs little and tells you where to dig. The signs of a vein, as Agricola lists them: stained rock and broken pieces of the vein on the surface, springs, plants and frost."
+[prospect.survey]
+name = "Survey the hillside"
+text = "Walk the hill for the natural signs. Yellow flags mark what you find."
+[prospect.dowse]
+name = "The dowsing rod"
+text = "A forked hazel twig, as some miners use. Agricola tells the good miner not to trust it (Book II). Violet flags mark where it twitches."
+[prospect.pit]
+name = "Trial pit"
+text = "A shallow pit at the surface shows the rock a few metres down."
+[prospect.assay]
+name = "Assay"
+text = "An assayer tests a sample: how much silver, lead or copper a tonne of that ore holds. Massa's commune kept two sworn assayers of silver ores."
+
+[dig]
+intro = "Choose a kind of working, then tap where it starts and where it goes. Headings (shafts, adits, drifts) are narrow and quick; stopes take out the whole block of ore."
+plans = "Work in hand ({n})"
+none = "Nothing planned yet."
+miners = "Miners on the payroll: {n}; asked for by the plans: {want}."
+left = "{n} of {of} cells to go"
+crew = "{n} miners"
+timber = "timber as it goes"
+fire = "fire-setting"
+cancel = "Stop this work"
+
+[plan]
+title = "Plan: {kind}"
+estimate = "{cells} cells ({m} m) · about {months} months with this crew · timber {timber} lire"
+timber = "Timber each cell as it is dug (needed in weak rock)"
+fire = "Fire-setting in hard rock: faster, but the fumes foul the air"
+fire_code = "Fire-setting in hard rock, lit on Saturday afternoon as the code allows: faster, fumes clear by Monday"
+few_miners = "You have fewer miners than the plans ask for: hire more in People."
+start = "Start digging"
+
+[working.shaft]
+name = "Shaft"
+text = "Straight down from the surface: access, winding, and a way for the air."
+[working.adit]
+name = "Adit"
+text = "Into the hill from the slope, level: carriers walk the ore out, and the water above it runs away."
+[working.drain]
+name = "Drainage adit"
+text = "An adit low on the slope to drain the workings above it. The code lets it pass anyone's ground, and the pits it drains pay their part."
+[working.drift]
+name = "Drift"
+text = "A level gallery from your workings, to follow or reach the vein."
+[working.raise]
+name = "Raise or winze"
+text = "Up or down from your workings, to join levels or sink below them."
+[working.stope]
+name = "Stope"
+text = "Take out a block of ore next to your workings: this is where the ore comes from."
+[working.air]
+name = "Air shaft"
+text = "A shaft from the surface to the workings, for air: two openings at different heights make a draught."
+[working.old]
+name = "Old working"
+text = "The work of earlier miners."
+[working.none]
+name = "Rock"
+text = ""
+
+[machines]
+intro = "Massa's code knows the rope and the windlass, buckets and drainage adits. Horse whims, pumps, fans and bellows are Agricola's, from German mines of 1556: switch them off in the options for a stricter 1310."
+era_1310 = "c. 1310"
+era_1556 = "Agricola, 1556"
+winder_nums = "raises {cap} t a month, to {depth} m"
+pump_nums = "{rate} m³ a month, lifts {lift} m"
+fan_nums = "freshens {reach} m of workings"
+cost = "{cost} lire, {staff} men, {horses} horses, {upkeep} lire a month"
+at_collar = "on a shaft's collar"
+at_shaft = "in a shaft"
+at_open = "in any working"
+at_portal = "at a mouth open to the air"
+place = "Choose where"
+have = "Your machines ({n})"
+running = "working"
+idle = "idle: not enough pump men or horses"
+
+[machine.bailing]
+name = "Bailing buckets"
+text = "Men bail water in buckets and hide bags up to the drain or the surface. Slow, but anywhere."
+[machine.windlass]
+name = "Windlass"
+text = "Two strong men turn it over the shaft: the bucket of ore comes up."
+[machine.whim]
+name = "Horse whim"
+text = "Horses walk a great drum round: it raises far more, from far deeper."
+[machine.suction]
+name = "Suction pump"
+text = "A pump in the shaft lifts water a few metres; set them in stages."
+[machine.ragchain]
+name = "Rag-and-chain pump"
+text = "Balls of rag on a chain draw water up a pipe, turned by men."
+[machine.horsepump]
+name = "Horse rag-and-chain pump"
+text = "The same, driven by horses: much more water, from deeper."
+[machine.wheelpump]
+name = "Water-wheel pumps"
+text = "A stream turns a wheel that works pumps in stages. Strong and tireless, but costly."
+[machine.bellows]
+name = "Bellows"
+text = "Bellows blow fresh air down a conduit to a far face."
+[machine.fan]
+name = "Fan"
+text = "A fan in a drum at the mouth drives air into the workings."
+
+[role.miner]
+name = "Miners"
+text = "Pick-men and fire-setters: they drive the headings and break the ore."
+[role.carrier]
+name = "Carriers"
+text = "They carry ore to the shaft and out of the adits, and work the windlass."
+[role.pumpman]
+name = "Pump and machine men"
+text = "They turn the windlasses, bail and pump, and drive the horses."
+[role.smelter]
+name = "Smelters"
+text = "Sorters, washers and smelters at the surface works."
+
+[people]
+intro = "Massa's code: masters and workers go up to the pits on Monday and stay until Saturday morning; a worker who leaves without the master's leave forfeits his wage."
+wage = "{w} lire a month · {n} hired"
+horses = "Horses"
+horse_cost = "{cost} lire each, {fodder} a month in fodder"
+pay = "Pay"
+pay_low = "Low"
+pay_std = "Usual"
+pay_high = "Generous"
+food = "Food from the pit"
+food_0 = "None"
+food_1 = "Bread"
+food_2 = "Bread and wine"
+shifts = "Shifts"
+shift_1 = "One shift"
+shift_2 = "Two shifts"
+shifts_code = "The code wants every pit worked in two shifts (fine 100 soldi)."
+morale = "Morale: {m}%. Pay, food, safety and good air keep it up; deaths and unpaid wages bring it down."
+roster = "The people of the pit ({n})"
+memorial = "Those who died"
+memorial_line = "{name}, {role}, died {date}: {cause}."
+
+[cause]
+collapse = "a fall of ground"
+air = "overcome by bad air"
+water = "drowned when water broke in"
+rope = "fell from the rope in the shaft"
+accident = "an accident"
+
+[building.house]
+name = "House over the pit"
+text = "Stone and timber, roofed, over the shaft's mouth. The code requires it once a trenta is worth 60 lire, and a pit with a house keeps its rights for ten years unworked."
+[building.sorting]
+name = "Sorting floor"
+text = "Ore sorted by hand at long tables, the waste thrown out: less to smelt, more metal recovered."
+[building.washing]
+name = "Washing floor"
+text = "Crushed ore washed in buddles and sluices: the heavy ore stays, the light waste goes."
+[building.furnace]
+name = "Smelting furnace"
+text = "Charcoal and bellows melt the metal out of the ore. Without it you can only sell raw ore, cheaply."
+[building.cupel]
+name = "Cupel (refining hearth)"
+text = "Refines silver out of the lead. Without it, only half the silver's worth is paid."
+
+[works]
+autosell = "Sell the metal as soon as it is made, whatever the price"
+intro = "Ore comes up as rock with a little metal in it. Sorting and washing it, then smelting and refining, turn it into silver, lead and copper to sell."
+built = "Built."
+build = "Build ({cost} lire, {staff} smelters)"
+stock = "Ore"
+ore_line = "Underground: {under} t · at the surface: {surface} t · smelted last month: {smelted} t"
+sell_ore = "Sell the raw ore to a smelter (cheaply)"
+market = "The market"
+price = "{p} lire a {unit} · you have {have}"
+sell = "Sell all ({v} lire)"
+units = "Silver is counted in marks (about 239 g, the Florentine mark); lead and copper in hundredweights of 100 pounds. Prices are the game's own, in proportion; see the codex."
+
+[product.silver]
+name = "Silver"
+unit = "mark"
+[product.lead]
+name = "Lead"
+unit = "hundredweight"
+[product.copper]
+name = "Copper"
+unit = "hundredweight"
+[product.starsilver]
+name = "Starsilver"
+unit = "mark"
+[product.gems]
+name = "Glowing crystals"
+unit = "stone"
+
+[shares]
+intro = "Massa's pits belonged to partnerships, the partiarii, and a pit was divided into shares called trente; this one into {total}. Each holder pays his part of the costs, and takes his part of the profit."
+mine = "You hold {n} of {total} trente. Your purse: {purse} lire."
+how = "Every {period} months the accounts are drawn up. If the chest is below {reserve} lire, the holders are called to pay. A partner who does not pay within {days} days loses his share to the pit (Rubric XIIII). At the year's end, what is over the reserve is shared out."
+name = "Partner"
+held = "Trente"
+trust = "Pays calls"
+you = "You"
+forfeited = "lost his share"
+offer = "{n} forfeited trente are held by the pit, offered at {price} lire each."
+buy = "Buy a trenta ({price} lire)"
+calls = "Recent calls"
+call_line = "{date}: {per} lire a trenta; failed to pay: {failed}"
+code = "The Ordinamenta, Rubrics XIIII, XVII and XXX: shares are sold with a handshake and God's penny; works are decided by three quarters of the shares."
+
+[book]
+intro = "The code wants the pit's costs written in its book every week, \"not on loose slips\", so that no fraud can be done (Rubric XL). Here is yours."
+month = "Last month"
+month_v = "wages {wages} · food {food} · fodder {fodder} · upkeep {upkeep} · charcoal {charcoal}"
+revenue = "Sales"
+costs = "Costs"
+wages = "Wages"
+dividends = "Dividends to you"
+calls = "Calls you paid"
+fines = "Fines"
+produced = "Produced"
+dug = "Workings"
+dug_v = "{n} cells dug, deepest {deep} m"
+water = "Water last month"
+water_v = "{inflow} m³ came in, {pumped} m³ pumped, {drained} m³ drained away"
+people = "Accidents"
+people_v = "{deaths} deaths, {injuries} injuries"
+
+[news]
+title = "News from the pit, {date}"
+death_note = "Mining has always cost lives. Agricola wrote of falls, bad air, water and dust in 1556 (Book VI); Massa's code punished a death from unlicensed fire-setting as homicide."
+water_note = "Water is the miner's oldest enemy: pumps lift it, a drainage adit lower down carries it away for nothing."
+
+[report]
+lede = "From {from} to {to}: {years} years."
+silver = "Silver produced"
+products = "Other metals"
+profit = "Your profit"
+years = "Years worked"
+deaths = "Deaths"
+injuries = "Injuries"
+score = "Score"
+goals = "Goals"
+parts = "Score: silver {silver}, profit {profit}, years {years}, deaths {deaths}, injuries {injuries}, goals {goals}."
+memorial = "Those who did not come home"
+no_deaths = "Nobody died in this pit."
+deaths_off = "Deaths were switched off for this venture."
+cost_note = "Medieval mining was dangerous work: the skeletons of miners from the mining castles of these hills show the strain of it, and Agricola gave a whole part of his sixth book to miners' ailments and accidents. See the codex and DATA.md for the sources."
+new = "A new mine"
+title = "Title"
+
+[report.end]
+time = "1335: Siena takes Massa"
+closed = "You closed the pit"
+ruin = "The pit is ruined"
+shares = "You lost your shares"
+unworked = "The pit was lost as unworked"
+
+[menu]
+title = "The pit"
+saved = "Your mine is saved after every month and every order."
+home_cam = "Show the whole hill"
+speed = "Speed of Run"
+slow = "Slow"
+normal = "Normal"
+fast = "Fast"
+close_mine = "Close the pit and render accounts"
+close_confirm = "This ends the venture here and draws up the final report."
+close_yes = "Close it"
+to_title = "Save and go to the title"
+preset = "Preset: {preset} · seed {seed}"
+
+[help]
+p1 = "Argentiera is a calm mine manager. The hill is shown cut open: tap it to see what you know of any spot. Drag to turn the view, drag with the right button or two fingers to move it, wheel or pinch to zoom."
+p2 = "Work is planned, not dug by hand: choose Dig, a kind of working, tap where it starts and where it goes, and give it a crew. The months pass when you press Next month, or run on with Run until something needs you."
+p3 = "Every heading below the water table lets water in: pump it, or drive a drainage adit lower down. Far from the openings the air goes bad: open a second way out, or set bellows and fans. Weak rock falls in unless timbered."
+p4 = "Ore comes up by windlass or whim and carriers; the furnace and the cupel turn it into silver, lead and copper; the market buys it at prices that drift."
+p5 = "With shares on, you are one partner among several, under Massa's mining code: pay your calls or lose your shares, and keep the code's rules. Every rule is cited in the codex and in DATA.md."
+
+[ev]
+"share.bought" = "You bought a forfeited trenta for {price} lire."
+"fantasy.warded" = "Lanterns and offerings in the old hall: the knockers are at peace, and will knock before the ground goes."
+"prospect.survey" = "The survey found {n} signs on the hillside."
+"prospect.dowse" = "The dowsing rod twitched {n} times."
+"prospect.pit" = "A trial pit: {found} cells of ore seen."
+"prospect.assay" = "Assay: {ore}."
+"sold.ore" = "Raw ore sold for {lire} lire."
+"sold.product" = "Sold {n} of {product} for {lire} lire."
+"plan.done" = "{kind} {id} is finished."
+"water.rising" = "The water is rising: {cells} cells flooded."
+"death.air" = "{name} was overcome by bad air at {where}."
+"ore.first" = "Ore! The miners have broken into {ore}."
+"ore.pinch" = "The vein pinches out along {kind} {id}: barren rock ahead."
+"old.hall" = "The miners broke into an old hall of worked stone."
+"old.found" = "The miners broke into old workings, older than anyone remembers."
+"death.water" = "Water burst in from the old workings: {name} drowned at {where}."
+"rule.two_shifts" = "The masters fined the pit {lire} lire: the code wants two shifts."
+"death.rope" = "{name} fell from the rope in the shaft at {where}."
+"rule.wage_owed" = "The chest could not pay the wages: {lire} lire are owed to the men."
+"rule.wage_lapsed" = "A claim for {lire} lire of wages lapsed: the code gives six months to claim."
+"rule.drain_share" = "The neighbouring pits your drain keeps dry pay their part: {lire} lire a month."
+"rule.unworked_warn" = "Warning: a pit left unworked for {months} months is lost under the code. Put miners to work."
+"rule.unstarted_warn" = "Warning: a new pit must be worked within a month and three days or it is lost. Plan some work and run the month."
+"rule.unworked" = "The pit was left unworked: under the code it is lost."
+"rule.house_order" = "A trenta of your pit is now worth {worth} lire: the code orders a house of stone and timber over its mouth (Works)."
+"rule.house_fine" = "Still no house over the pit: fined {lire} lire."
+"death.collapse" = "The ground fell at {where}: {name} was killed."
+"ground.fall" = "The ground fell at {where}; nobody was hurt."
+"rule.wages_first" = "Wages unpaid: {lire} lire short."
+"people.quit" = "{n} {role} left the pit."
+"share.lost" = "You could not pay the call: {n} of your trente were forfeited."
+"share.forfeit" = "{name} did not pay within {days} days and lost {n} trente to the pit."
+"share.call" = "The partners were called to pay {per} lire a trenta."
+"share.dividend" = "Dividend: {per} lire a trenta; {mine} lire to you."
+"share.drawing" = "You drew {lire} lire from the pit's profit."
+"rule.timber_fine" = "Fined {lire} lire for untimbered ground."
+"rule.timber_ok" = "The timbering was inspected."
+"goal.met" = "Goal reached: {id}."
+"debt.seized" = "Deep in debt: the creditors sold the metal in store (the chest stands at {lire} lire)."
+"end.time" = "1335: Siena takes Massa, and the venture ends."
+"end.closed" = "You closed the pit."
+"end.ruin" = "The pit's debts are past bearing: the venture is ruined."
+"end.shares" = "You no longer hold any trente."
+"end.unworked" = "The pit is lost as unworked."
+
+[codex]
+intro = "Georgius Agricola's De re metallica (Basel, 1556) is the great book of early mining, and its woodcuts show every machine and method. They are two centuries later than Massa's code, and German, not Tuscan. Quotes are from Herbert and Lou Henry Hoover's translation (1912). Tap a picture."
+credit = "Woodcut from Georgius Agricola, De re metallica (Basel, 1556); scan via Wikimedia Commons (Hoover 1912 edition, Dover 1950 reprint), public domain."
+credit_short = "Agricola 1556, Book {book}"
+quote_cite = "Agricola, De re metallica, Book {book}, tr. H. C. and L. H. Hoover (1912)"
+
+[codex.dowsing]
+title = "The divining rod"
+caption = "Book II: a miner walks with a forked twig; others dig a trench."
+text = "Agricola sets out the arguments for and against the rod, and rejects it: a miner who knows the natural signs has no need of it. In the game the rod costs little and is mostly wrong."
+[codex.shafts]
+title = "Shafts and a tunnel"
+caption = "Book V: three vertical shafts and a tunnel driven into the hill."
+text = "The basic workings of a vein mine: shafts sunk from the surface, tunnels (adits) driven into the hillside, drifts along the vein. Massa's code calls an adit a buctinum."
+[codex.fire]
+title = "Fire-setting"
+caption = "Book V: logs kindled against the face soften hard rock."
+text = "Massa's code allowed fire-setting at will in a pit with no connection to another; a connected pit needed the masters' licence, granted for Saturday afternoon so the smoke cleared over Sunday. A death from unlicensed fire-setting was punished as homicide."
+[codex.timber_shaft]
+title = "Timbering a shaft"
+caption = "Book V: wall plates, dividers, end posts and end plates."
+text = "In the game weak rock (shales, phyllites, soil) falls in unless timbered, and timber rots, faster when wet. Massa's code counts timber among a pit's goods; it has no rule on timbering in the passages read."
+[codex.timber_tunnel]
+title = "Timbering a tunnel"
+caption = "Book V: posts, caps, sills, lagging and drains."
+text = "Posts and caps hold the roof; the drain under the floor carries the water out of the tunnel."
+[codex.windlass]
+title = "The windlass"
+caption = "Book VI: two men turn a windlass over a shaft."
+text = "The windlass and the rope were Massa's winding machine: the code required a broad strap with a buckle on the hoisting rope, so that a man riding it could buckle himself in (Rubric XXXVIII)."
+[codex.whim]
+title = "The horse whim"
+caption = "Book VI: horses turn a great drum that winds the rope."
+text = "One of Agricola's machines (1556): far more ore from far deeper than a windlass."
+[codex.suction]
+title = "Pumps in stages"
+caption = "Book VI: three suction pumps, one above another, driven by a water-wheel."
+text = "A suction pump lifts water only a few metres, so they were set in stages, each emptying into the tank of the next."
+[codex.ragchain_horse]
+title = "The horse rag-and-chain pump"
+caption = "Book VI: horses turn the axle; balls of rag on a chain draw water up a pipe."
+text = "The biggest pumps of Agricola's day, worked by teams of horses in turns."
+[codex.ragchain_hand]
+title = "The rag-and-chain pump"
+caption = "Book VI: men turn the drum of a rag-and-chain pump."
+text = "Agricola notes how hard the work is for men, and that only water-power can drive such pumps without rest."
+[codex.fan]
+title = "A fan"
+caption = "Book VI: a fan in a drum drives air down a conduit into the shaft."
+text = "Bad air: Agricola describes how stagnant air makes breathing hard and puts out the lamps. Massa's code fined a pit that took another's air."
+[codex.bellows]
+title = "Bellows"
+caption = "Book VI: bellows ventilating a shaft through a square conduit."
+text = "In the game, air goes bad far from the openings and low down; two openings at different heights make a draught."
+[codex.assay_furnace]
+title = "The assay furnace"
+caption = "Book VII: an assayer at a rectangular assay furnace."
+text = "Massa's commune elected two sworn assayers of silver ores each January (Rubric LXXV); its copper was assayed and stamped with an M."
+[codex.balances]
+title = "Assay balances"
+caption = "Book VII: three small balances, the finest in a case."
+text = "An assay tells what a tonne of ore holds before it is smelted."
+[codex.sorting]
+title = "Sorting ore"
+caption = "Book VIII: ore sorted at a long table, with trays and tubs."
+text = "Agricola says the sorting was done by men, boys and women. In the game the sorting floor raises what the furnace recovers."
+[codex.washing]
+title = "Washing ore"
+caption = "Book VIII: crushed ore washed in buddles."
+text = "Washing carries off the light waste; the heavy ore stays behind."
+[codex.smelting]
+title = "Smelting furnaces"
+caption = "Book IX: furnaces and forehearths."
+text = "Massa's smelters had to keep their furnaces burning from Monday to Saturday morning; the commune fixed the charcoal measure and registered every load of ore sent to the works."
+
+[codex.ordinamenta]
+title = "The Ordinamenta of Massa"
+text = "The Ordinamenta super arte fossarum rameriae et argenteriae civitatis Massae is the fourth book of Massa Marittima's town statute: 86 rubrics on the silver and copper pits, compiled in the late thirteenth century and amended from 1294 to 1324, in force around 1310. It survives in a parchment codex now in Florence, and was edited by Bonaini in 1850.\n\nIn the game: a new pit must be worked within a month and three days, and a pit left unworked for a year and three days is lost, ten years with a house over it (Rubrics I and XI); pits keep 15 paces apart, 10 deep down (Rubric I); a partner who does not pay his part within 8 days of being summoned loses his share to the pit (Rubric XIIII); works are decided by three quarters of the shares (Rubric XXX); every pit is worked in two shifts (Rubric XLIII), Monday to Saturday morning (Rubric XXXIIII); the hoisting rope carries a buckled strap (Rubric XXXVIII); a pit whose trenta is worth 60 lire gets a house of stone over its mouth (Rubric L); the pits a drainage passage serves pay for it, and it may be driven without anyone's consent (Rubrics LI and LII); wage claims are brought within six months (Rubric XL). DATA.md gives each rubric and how sure we are."
+
+[codex.cost]
+title = "The human cost"
+text = "Agricola gave a part of his sixth book to the ailments and accidents of miners: cold water, dust that \"eats away the lungs\", stagnant air, falls from ladders, collapses. Archaeologists find the strain of the work in the skeletons of the miners of these hills. The game counts deaths soberly, names each one, and remembers them in the report; you can switch deaths off."
+
+[rock.soil]
+name = "soil and scree"
+[rock.flysch]
+name = "Ligurian shales (flysch)"
+[rock.cavernoso]
+name = "cavernous limestone"
+[rock.limestone]
+name = "massive limestone"
+[rock.phyllite]
+name = "phyllites (old schists)"
+[rock.porphyry]
+name = "intrusive porphyry"
+[rock.quartz]
+name = "quartz of the vein"
+[rock.skarn]
+name = "skarn"
+[rock.rubble]
+name = "fallen rubble"
+[rock.hallstone]
+name = "worked stone of the halls"
+[rock.deeprock]
+name = "deep-rock"
+
+[ore.galena]
+name = "silver-bearing galena"
+[ore.cerussite]
+name = "rusty gossan ore (lead and silver)"
+[ore.mixed]
+name = "mixed sulphides (lead, copper, silver)"
+[ore.chalcopyrite]
+name = "copper pyrites"
+[ore.malachite]
+name = "green copper ore"
+[ore.starsilver]
+name = "starsilver"
+[ore.crystal]
+name = "glowing crystals"
+
+[label2]
+outcrop = "rusty outcrop"
+old = "old pit"

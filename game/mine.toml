@@ -1,0 +1,493 @@
+# Argentiera: the game, on OpenStrata's mine engine (vendor/openstrata/src/mining.js).
+# Lengths in metres, money in lire (20 soldi), time in months. Where a number comes from a source,
+# DATA.md says which and how sure it is; the rest are the game's own, chosen for play and marked so.
+include = ["scenarios/massa.toml"]
+
+[game]
+name = { it = "Argentiera", en = "Argentiera", de = "Argentiera" }
+voxel = 2            # a cell of the section: 2 m by 2 m
+strike = 4           # metres of the vein behind the section each cell stands for
+density = 2.7        # tonnes a cubic metre of rock
+section = 3          # the row of the massif the section is cut along (the rows in front are cut away)
+depth = 2            # rows the workings go back from the cut face (as drawn)
+language = "it"
+languages = ["it", "en", "de"]
+max_plan = 64
+hoist = 1.3
+volume = { shaft = 0.35, air = 0.3, raise = 0.3, adit = 0.3, drain = 0.3, drift = 0.3, stope = 1 }
+
+[economy]
+dig = $dig                     # metres a miner drives a month in rock of hardness 1
+workdays = 1
+double_shift = 1.6
+night_pay = 1.3
+timber_cost = $timber          # lire to timber a cell
+timber_age = 1.5               # condition lost a month (twice as fast when wet)
+horse = 12                     # lire a horse
+fodder = 0.6                   # lire a horse a month
+food = [0, 0.4, 0.8]           # lire a person a month: none, bread, bread and wine
+interest = 0.015               # a month, on debt
+debt = 400                     # lire of debt before the partners give up
+raw_ore = 0.3                  # raw ore sells for this share of its metal's worth
+recovery = 0.45                # metal recovered smelting unsorted ore
+inrush_death = 0.3
+fire = 1
+fire_factor = 0.6
+fumes = 0.3
+rope = 0.004
+ward = 6
+max_staff = 120
+quit = 0.3
+haul = { carrier = 30, distance = 60 }          # tonnes a carrier moves a month; metres that halve it
+air = { reach = 20, decay = 14, draught = 1.8, draught_dz = 10, depth = 0.012, stop = 0.25, danger = 0.4, death = 0.05 }
+water = { inflow = $inflow }   # m³ a month per metre of head, for each cell of wall at permeability 1
+collapse = { base = 0.012, span = 0.5, wet = 1.5, hold = 0.95, death = 0.35 }
+prospect = { survey = 3, dowse = 1, pit = 6, pit_depth = 8, assay = 1.5 }
+
+[score]
+silver = 1        # a mark of silver
+profit = 0.05     # a lira of profit
+years = 15        # a year worked
+death = 200
+injury = 20
+goal = 100
+
+# ---------------------------------------------------------------------------------------------
+# Rocks. hardness: how slowly it is dug (1 a middling limestone); strength: how well it stands
+# untimbered (0 to 1); permeability: how much water it lets through (0 to 1). Colours sRGB.
+
+[[rock]]
+id = "soil"
+rgb = [0.45, 0.36, 0.26]
+material = "soil"
+hardness = 0.4
+strength = 0.15
+permeability = 0.6
+
+[[rock]]
+id = "flysch"
+rgb = [0.52, 0.5, 0.44]
+material = "clay"
+hardness = 0.7
+strength = 0.35
+permeability = 0.12
+
+[[rock]]
+id = "cavernoso"
+rgb = [0.72, 0.67, 0.55]
+material = "gravel"
+hardness = 1.1
+strength = 0.55
+permeability = 0.9
+
+[[rock]]
+id = "limestone"
+rgb = [0.8, 0.78, 0.7]
+material = "stone"
+hardness = 1.4
+strength = 0.85
+permeability = 0.35
+
+[[rock]]
+id = "phyllite"
+rgb = [0.38, 0.4, 0.42]
+material = "ash"
+hardness = 0.8
+strength = 0.3
+permeability = 0.08
+
+[[rock]]
+id = "porphyry"
+rgb = [0.6, 0.42, 0.4]
+material = "rubble"
+hardness = 1.8
+strength = 0.8
+permeability = 0.1
+
+[[rock]]
+id = "quartz"
+rgb = [0.84, 0.82, 0.8]
+material = "rubble"
+hardness = 1.6
+strength = 0.75
+permeability = 0.3
+
+[[rock]]
+id = "skarn"
+rgb = [0.4, 0.5, 0.38]
+material = "rubble"
+hardness = 1.5
+strength = 0.7
+permeability = 0.2
+
+[[rock]]
+id = "rubble"
+rgb = [0.5, 0.44, 0.38]
+material = "rubble"
+hardness = 0.4
+strength = 0.1
+permeability = 0.8
+
+# Fantasy: the dwarves' worked stone and the glowing rock of the deep.
+[[rock]]
+id = "hallstone"
+rgb = [0.72, 0.69, 0.79]
+material = "brick"
+hardness = 2.2
+strength = 1.0
+permeability = 0.0
+fantasy = true
+
+[[rock]]
+id = "deeprock"
+rgb = [0.45, 0.42, 0.55]
+material = "stone"
+hardness = 1.7
+strength = 0.75
+permeability = 0.15
+fantasy = true
+
+# ---------------------------------------------------------------------------------------------
+# Ores. yield: grams of each product a tonne at the richest grade (a cell's grade scales it);
+# oxide: what the ore becomes in the weathered zone near the surface, its grades times ox_factor.
+
+[[ore]]
+id = "galena"
+rgb = [0.3, 0.33, 0.4]
+yield = { silver = $ag_galena, lead = 60000 }
+oxide = "cerussite"
+ox_factor = 0.9
+
+[[ore]]
+id = "cerussite"
+rgb = [0.78, 0.55, 0.3]
+yield = { silver = $ag_gossan, lead = 30000 }
+
+[[ore]]
+id = "mixed"
+rgb = [0.55, 0.5, 0.3]
+yield = { silver = $ag_mixed, lead = 20000, copper = 12000 }
+oxide = "cerussite"
+ox_factor = 0.7
+
+[[ore]]
+id = "chalcopyrite"
+rgb = [0.75, 0.62, 0.25]
+yield = { copper = 40000, silver = 10 }
+oxide = "malachite"
+ox_factor = 0.6
+
+[[ore]]
+id = "malachite"
+rgb = [0.25, 0.6, 0.45]
+yield = { copper = 20000 }
+
+[[ore]]
+id = "starsilver"
+rgb = [0.82, 0.9, 1.0]
+yield = { starsilver = 150 }
+fantasy = true
+
+[[ore]]
+id = "crystal"
+rgb = [0.88, 0.35, 0.82]
+yield = { gems = 500 }
+fantasy = true
+
+# ---------------------------------------------------------------------------------------------
+# Products: unit_kg, the weight of the unit they are counted and sold in; price in lire a unit
+# (drifting by `drift` a month, pulled back toward it by `revert`). Silver needs refining
+# (cupellation) to be got out of the lead: without a cupel, `unrefined` of it is paid for.
+
+[[product]]
+id = "silver"
+unit_kg = 0.2386      # the Florentine mark (DATA.md)
+price = $p_silver
+min = 6
+max = 40
+drift = 0.035
+revert = 0.08
+needs = "refine"
+unrefined = 0.5
+
+[[product]]
+id = "lead"
+unit_kg = 33.9        # a hundredweight: 100 Florentine pounds of 339 g
+price = $p_lead
+min = 0.3
+max = 6
+drift = 0.04
+revert = 0.1
+recovery = 0.85
+
+[[product]]
+id = "copper"
+unit_kg = 33.9
+price = $p_copper
+min = 2
+max = 25
+drift = 0.04
+revert = 0.1
+
+[[product]]
+id = "starsilver"
+unit_kg = 0.2386
+price = 60
+min = 20
+max = 150
+drift = 0.05
+revert = 0.1
+fantasy = true
+
+[[product]]
+id = "gems"
+unit_kg = 0.05
+price = 3
+min = 1
+max = 10
+drift = 0.05
+revert = 0.1
+fantasy = true
+
+# ---------------------------------------------------------------------------------------------
+# Machines. at: where one stands (collar: a shaft's top; shaft: in a shaft; open: any working;
+# portal: a mouth open to the air). Winders: capacity (tonnes a month) and depth (m). Pumps: rate
+# (m³ a month) and lift (m). Fans: reach (m of workings). staff: pump men; horses.
+# Agricola describes and draws all of these (De re metallica, Book VI): see the codex.
+
+[[machine]]
+id = "bailing"
+kind = "pump"
+at = "open"
+era = 1310
+staff = 2
+cost = 4
+upkeep = 0.2
+rate = 120
+lift = 40
+
+[[machine]]
+id = "windlass"
+kind = "winder"
+at = "collar"
+staff = 2
+cost = 12
+upkeep = 0.3
+capacity = 80
+depth = 40
+era = 1310
+
+[[machine]]
+id = "whim"
+era = 1556
+toggle = "later_machines"
+kind = "winder"
+at = "collar"
+staff = 1
+horses = 2
+cost = 70
+upkeep = 1
+capacity = 300
+depth = 150
+
+[[machine]]
+id = "suction"
+era = 1556
+toggle = "later_machines"
+kind = "pump"
+at = "shaft"
+staff = 2
+cost = 20
+upkeep = 0.4
+rate = 300
+lift = 8
+
+[[machine]]
+id = "ragchain"
+era = 1556
+toggle = "later_machines"
+kind = "pump"
+at = "shaft"
+staff = 4
+cost = 50
+upkeep = 1
+rate = 900
+lift = 30
+
+[[machine]]
+id = "horsepump"
+era = 1556
+toggle = "later_machines"
+kind = "pump"
+at = "shaft"
+staff = 1
+horses = 4
+cost = 120
+upkeep = 2
+rate = 2200
+lift = 50
+
+[[machine]]
+id = "wheelpump"
+era = 1556
+toggle = "later_machines"
+kind = "pump"
+at = "shaft"
+needs = "stream"
+staff = 1
+cost = 260
+upkeep = 3
+rate = 4500
+lift = 80
+
+[[machine]]
+id = "bellows"
+era = 1556
+toggle = "later_machines"
+kind = "fan"
+at = "open"
+staff = 1
+cost = 8
+upkeep = 0.2
+reach = 20
+
+[[machine]]
+id = "fan"
+era = 1556
+toggle = "later_machines"
+kind = "fan"
+at = "portal"
+staff = 2
+cost = 25
+upkeep = 0.5
+reach = 44
+
+# ---------------------------------------------------------------------------------------------
+# Surface works: dressing (sorting, washing) adds to what smelting recovers and saves charcoal;
+# the furnace smelts (capacity: tonnes of ore a month; charcoal: lire a tonne); the cupel refines
+# silver out of the lead (Agricola, Books VIII to X). staff: smelters.
+
+[[building]]
+id = "house"
+stage = "house"
+cost = 40
+upkeep = 0.3
+staff = 0
+
+[[building]]
+id = "sorting"
+stage = "dress"
+cost = 15
+upkeep = 0.5
+staff = 2
+recovery = 0.15
+charcoal_k = 0.85
+
+[[building]]
+id = "washing"
+stage = "dress"
+needs = "sorting"
+cost = 45
+upkeep = 1
+staff = 2
+recovery = 0.2
+charcoal_k = 0.75
+
+[[building]]
+id = "furnace"
+stage = "smelt"
+cost = 80
+upkeep = 2
+staff = 2
+capacity = 120
+charcoal = 0.4
+
+[[building]]
+id = "cupel"
+stage = "refine"
+needs = "furnace"
+cost = 40
+upkeep = 1
+staff = 1
+
+# ---------------------------------------------------------------------------------------------
+# People: wages in lire a month (DATA.md: the orders of magnitude, and how sure).
+
+[[role]]
+id = "miner"
+wage = $w_miner
+
+[[role]]
+id = "carrier"
+wage = $w_carrier
+
+[[role]]
+id = "pumpman"
+wage = $w_carrier
+
+[[role]]
+id = "smelter"
+wage = $w_smelter
+
+# ---------------------------------------------------------------------------------------------
+# Toggles and presets: every hazard and layer can be switched off, one by one or by a preset.
+
+[[toggle]]
+id = "water"
+default = true
+
+[[toggle]]
+id = "bad_air"
+default = true
+
+[[toggle]]
+id = "collapses"
+default = true
+
+[[toggle]]
+id = "prices"
+default = true
+
+[[toggle]]
+id = "shares"
+default = true
+
+[[toggle]]
+id = "rules"
+default = true
+
+[[toggle]]
+id = "later_machines"
+default = true
+
+[[toggle]]
+id = "fantasy"
+default = false
+
+[[toggle]]
+id = "deaths"
+default = true
+
+[[toggle]]
+id = "guide"
+default = true
+
+[[preset]]
+id = "apprentice"
+toggles = { water = true, bad_air = true, collapses = false, prices = true, shares = false, rules = true, later_machines = true, fantasy = false, deaths = false, guide = true }
+scales = { water = 0.45, air = 0.6, collapse = 0, price = 1.3, volatility = 0.5, wages = 0.9 }
+
+[[preset]]
+id = "master"
+toggles = { water = true, bad_air = true, collapses = true, prices = true, shares = true, rules = true, later_machines = true, fantasy = false, deaths = true, guide = true }
+scales = { water = 1, air = 1, collapse = 1, price = 1, volatility = 1, wages = 1 }
+
+[[preset]]
+id = "agricola"
+toggles = { water = true, bad_air = true, collapses = true, prices = true, shares = true, rules = true, later_machines = true, fantasy = false, deaths = true, guide = false }
+scales = { water = 1.5, air = 1.4, collapse = 1.6, price = 0.9, volatility = 1.6, wages = 1.1 }
+
+[[preset]]
+id = "deep"
+toggles = { water = true, bad_air = true, collapses = true, prices = true, shares = true, rules = true, later_machines = true, fantasy = true, deaths = true, guide = true }
+scales = { water = 0.9, air = 1, collapse = 0.9, price = 1, volatility = 1, wages = 1 }

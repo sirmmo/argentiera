@@ -1,0 +1,757 @@
+# Argentiera: testi italiani. I segnaposto {nome} li riempie il gioco.
+
+[ui]
+tagline = "Una miniera d'argento sulle colline di Massa, intorno al 1310: scava, prosciuga, arma, fondi, e rispondi ai soci e al codice minerario."
+new = "Nuova miniera"
+resume = "Riprendi la tua miniera"
+linked_mines = "Miniere dai tuoi altri giochi"
+codex = "Codice: le xilografie di Agricola"
+achievements = "Traguardi"
+help = "Come si gioca"
+lang = "Italiano · English · Deutsch"
+back = "← Indietro"
+setup_title = "Una nuova miniera"
+choose_preset = "Quanto è dura la montagna?"
+customize = "Accendi o spegni ogni pericolo e ogni livello"
+seed = "Seme"
+reseed = "Un altro"
+start = "Apri la fossa"
+aim_title = "Il tuo scopo"
+aim = "Produrre argento con profitto per te e i tuoi soci, tenere aperta la fossa fino al 1335, e riportare a casa vivi i tuoi uomini."
+log_title = "Notizie dalla fossa"
+loading = "Carico la montagna…"
+close = "Chiudi"
+cancel = "Annulla"
+ok = "Avanti"
+next_month = "Mese seguente ▸"
+run = "Avanza ▸▸"
+pause = "Pausa ❚❚"
+save_unreadable = "Il salvataggio di quella miniera non si leggeva: è stato rimosso."
+no_achievements = "Qui i traguardi non sono disponibili."
+
+[scenario.massa]
+name = "Il colle dell'argento di Massa"
+dates = "Massa Marittima, Toscana · dal 1310 al 1335"
+intro = "Le Colline Metallifere: colli di calcari e scisti, tagliati da filoni di galena argentifera e di minerale di rame, lavorati fin dagli Etruschi. Il comune di Massa governa le sue fosse con un codice minerario scritto, gli Ordinamenta. Tu tieni otto delle trentadue parti (trente) della fossa. Apri una fossa sul colle, segui il minerale, tieni fuori l'acqua e l'aria cattiva, e falla rendere fino al 1335, l'anno in cui Siena prese Massa."
+
+[link]
+resumed = "Di nuovo in questa miniera: era tenuta nel suo spazio di salvataggio."
+
+[link.opendorf]
+short = "OpenDorf"
+note = "Questa montagna viene dal tuo reame di OpenDorf ({realm}): la miniera a {name}, con {mountains} montagne e {peaks} cime innevate intorno, che fanno il massiccio più alto e la roccia più dura. Ha un salvataggio tutto suo; la tua miniera qui non viene toccata."
+back = "← Torna al tuo reame"
+
+[link.opendelve]
+short = "OpenDelve"
+note = "Un turno più profondo dal tuo sotterraneo di OpenDelve: la stanza della miniera {name}, a profondità {depth}. Sotto i lavori antichi ci sono sale dei nani, cristalli che brillano e un filone d'argento stellare (l'opzione fantasy è accesa). Ha un salvataggio tutto suo."
+back = "← Torna al sotterraneo"
+
+[preset.apprentice]
+name = "Apprendista"
+desc = "Acqua mite, niente frane, prezzi buoni, niente morti, niente soci: impara il mestiere."
+
+[preset.master]
+name = "Maestro di fossa"
+desc = "La montagna com'è: acqua, aria cattiva, frane, prezzi che cambiano, soci e il codice."
+
+[preset.agricola]
+name = "Agricola"
+desc = "Tutto acceso e duro: più acqua, aria peggiore, roccia più debole, prezzi più mossi. Senza guida."
+
+[preset.deep]
+name = "Le sale profonde"
+desc = "Fantasy: sale dei nani sotto i lavori antichi, cristalli che brillano, argento stellare, coboldi nel buio."
+
+[toggle.water]
+name = "Acqua"
+desc = "L'acqua di falda entra nei lavori sotto la falda."
+[toggle.bad_air]
+name = "Aria cattiva"
+desc = "L'aria si guasta lontano dalle aperture e in basso."
+[toggle.collapses]
+name = "Frane"
+desc = "I lavori non armati in roccia debole possono crollare."
+[toggle.prices]
+name = "Prezzi mobili"
+desc = "Argento, piombo e rame cambiano prezzo di mese in mese."
+[toggle.shares]
+name = "Trente e soci"
+desc = "La fossa è divisa in trente; i soci pagano le loro parti o le perdono."
+[toggle.rules]
+name = "Gli Ordinamenta"
+desc = "Il codice minerario di Massa: distanze, due poste, la cinghia della fune, fosse abbandonate perse, e altro."
+[toggle.later_machines]
+name = "Le macchine di Agricola (1556)"
+desc = "Argani a cavalli, pompe, ventilatori e mantici dal De re metallica, due secoli dopo il codice di Massa."
+[toggle.fantasy]
+name = "Fantasy: le sale profonde"
+desc = "Sale dei nani, cristalli che brillano, argento stellare e creature nei lavori antichi."
+[toggle.deaths]
+name = "Morti"
+desc = "Gli incidenti possono uccidere. Spenti, feriscono soltanto."
+[toggle.guide]
+name = "Guida a passi"
+desc = "Una guida per ogni fase del lavoro."
+
+[unit]
+lire = "lire"
+per_mark = "lire/marco"
+g_t = "g/t"
+
+[month]
+0 = "Gennaio"
+1 = "Febbraio"
+2 = "Marzo"
+3 = "Aprile"
+4 = "Maggio"
+5 = "Giugno"
+6 = "Luglio"
+7 = "Agosto"
+8 = "Settembre"
+9 = "Ottobre"
+10 = "Novembre"
+11 = "Dicembre"
+
+[welcome]
+title = "La tua fossa sul colle"
+p1 = "Questo è il colle tagliato in sezione, come un disegno nel libro di Agricola: la roccia che conosci è chiara, quella che nessuno ha ancora visto è scura. La linea azzurra è la falda: sotto di essa l'acqua entrerà nei tuoi lavori."
+p2 = "La guida a sinistra (o dietro la barra gialla sul telefono) ti dice cosa fare dopo, passo per passo. Gli indicatori in alto sono la cassa, la tua borsa e le tue trente, il prezzo dell'argento, l'acqua, l'aria, le armature e la tua gente."
+p3 = "Prima, cerca: Cerca ▸ Esplora il pendio per trovare i segni, poi tocca l'affioramento color ruggine o una bandierina gialla e fanne il saggio. Il tempo passa solo quando premi Mese seguente o Avanza."
+go = "Comincia"
+
+[g]
+treasury = "Cassa della fossa"
+purse = "La tua borsa"
+trente = "trente"
+silver = "Argento"
+water = "Acqua"
+air = "Aria ai fronti"
+timber = "Armature"
+people = "Gente"
+morale = "morale"
+off = "spento"
+flooded = "{n} celle allagate"
+dry = "asciutto"
+none = "nessuna"
+month_of = "mese {n} di {of}"
+treasury_help = "Il denaro della società: salari, macchine e opere si pagano da qui. Sotto zero prende in prestito a interesse e chiama i soci."
+purse_help = "Il tuo denaro, e quante parti (trente) della fossa tieni. Le chiamate si pagano da qui; i dividendi entrano qui."
+silver_help = "Il prezzo di un marco d'argento fino. Cambia: vendi quando è buono."
+water_help = "Celle allagate nei lavori. La barra è la parte asciutta."
+air_help = "L'aria peggiore a un fronte di lavoro. Sotto il 25% gli uomini non ci lavorano."
+timber_help = "Celle armate, e il loro stato medio. Il legname marcisce, prima se bagnato."
+people_help = "Persone a salario, e il loro morale."
+
+[guide]
+title = "Passo {n} di {of}"
+chip = "Passo {n}:"
+attention = "Cosa ti aspetta"
+
+[guide.prospect]
+name = "Cerca"
+text = "Cerca ▸ Esplora il pendio per i segni (bandierine gialle), poi tocca l'affioramento color ruggine o un punto segnato e fanne il Saggio per sapere cosa contiene il minerale."
+[guide.open]
+name = "Apri la miniera"
+text = "Scava ▸ Pozzo: tocca la superficie sopra il minerale, poi tocca quanto scendere. Oppure Scava ▸ Galleria: tocca il pendio e avanza nel colle. Una galleria di scolo bassa sul pendio porta via l'acqua."
+[guide.months]
+name = "Lascia passare i mesi"
+text = "Premi Mese seguente (o Avanza) e guarda i minatori scavare. Le celle gialle sono quelle ancora da scavare."
+[guide.ore]
+name = "Raggiungi il minerale"
+text = "Continua a scavare finché entri nel minerale (roccia colorata). Poi Scava ▸ Coltivazione: tocca il minerale accanto ai tuoi lavori e l'angolo opposto, per cavarlo."
+[guide.haul]
+name = "Tira su il minerale"
+text = "Il minerale deve salire: un argano a mano sulla bocca del pozzo (tocca la cella in cima al pozzo, o Macchine ▸ Argano) e i portatori (Gente). Da una galleria i portatori lo portano fuori a piedi."
+[guide.smelt]
+name = "Fondilo"
+text = "Opere ▸ costruisci il forno (e la cernita, il lavaggio e la coppella che affina l'argento), e prendi fonditori in Gente."
+[guide.sell]
+name = "Vendi l'argento"
+text = "Opere ▸ il mercato: vendi argento, piombo o rame quando il prezzo è buono. L'indicatore dell'argento mostra l'andamento."
+[guide.keep]
+name = "Tieni viva la fossa"
+text = "Ora governa la miniera: segui il minerale, arma la roccia debole, pompa o scola l'acqua, aera i fronti lontani, paga le chiamate e tieni al sicuro gli uomini fino al 1335."
+
+[why]
+flooded = "{kind} {id} è allagato: metti una pompa dove sta l'acqua (secchi ovunque, pompe più grandi in un pozzo), o scava una galleria di scolo più in basso."
+bad-air = "L'aria a {kind} {id} è troppo cattiva per lavorare: apri una seconda via verso la superficie, o metti mantici o un ventilatore."
+no-crew = "{kind} {id} non ha minatori: dagli una squadra in Scava, o prendi minatori in Gente."
+creatures = "Qualcosa si muove vicino a {kind} {id}: gli uomini non vanno avanti. Placa la sala antica (toccala)."
+haul_winding = "Il minerale aspetta sottoterra: l'estrazione non lo tira su abbastanza in fretta. Metti un argano o un argano a cavalli sulla bocca di un pozzo."
+haul_carriers = "Il minerale aspetta sottoterra: troppo pochi portatori. Prendine in Gente."
+no_plans = "Nessun lavoro in programma: scava qualcosa, o la fossa sarà persa come abbandonata."
+purse = "La tua borsa è leggera: una chiamata dei soci può costarti delle trente."
+owed = "Si devono salari: gli uomini non resteranno a lungo senza paga."
+
+[whyshort]
+flooded = "allagato"
+bad-air = "aria cattiva"
+no-crew = "senza squadra"
+creatures = "creature"
+
+[goal]
+silver = "Produci 400 marchi d'argento"
+drain = "Scava una galleria di scolo di 40 m"
+safe = "Dieci anni senza morti"
+years = "Lavora la fossa per vent'anni"
+partner = "Tieni metà delle trente"
+failed = "mancato"
+
+[label]
+table = "falda"
+claim = "{name} (concessione vicina)"
+sign = "segno"
+
+[tool]
+look = "Guarda"
+prospect = "Cerca"
+dig = "Scava"
+machines = "Macchine"
+people = "Gente"
+works = "Opere e mercato"
+shares = "Trente"
+book = "Il libro della fossa"
+codex = "Codice"
+home = "Tutto il colle"
+
+[hint]
+look = "Tocca un punto qualsiasi del colle per sapere cosa se ne conosce."
+dig_from_shaft = "Pozzo: tocca la superficie dove comincia."
+dig_from_air = "Pozzo d'aria: tocca la superficie sopra i lavori da raggiungere."
+dig_from_adit = "Galleria: tocca il pendio dove sarà la bocca."
+dig_from_drain = "Galleria di scolo: tocca il pendio, in basso, dove sarà la bocca."
+dig_from_drift = "Traversa: tocca un lavoro aperto (o la roccia accanto) dove comincia."
+dig_from_raise = "Rimonta o discenderia: tocca un lavoro aperto da cui salire o scendere."
+dig_from_stope = "Coltivazione: tocca il minerale accanto ai tuoi lavori."
+dig_to_shaft = "Ora tocca fin dove scendere."
+dig_to_stope = "Ora tocca l'angolo opposto del blocco da cavare."
+dig_to_other = "Ora tocca dove deve arrivare."
+pit = "Saggio a pozzetto: tocca la superficie dove scavarlo."
+assay = "Saggio: tocca una cella che hai visto."
+machine = "{name}: tocca dove va ({at})."
+
+[err]
+ended = "L'impresa è finita."
+kind = "Non è un tipo di lavoro."
+no-plan = "Questo lavoro non c'è."
+nothing = "Lì non c'è niente da fare."
+type = "Questa macchina non è disponibile."
+not-open = "Le macchine stanno nei lavori aperti."
+taken = "Lì ce n'è già una uguale."
+vote = "I soci votano contro: ti servono {need} trente a favore e ne hai {have}. Prima riempi la cassa."
+role = "Mestiere sconosciuto."
+too-many = "Non c'è posto per altra gente."
+nobody = "Non c'è nessuno da licenziare."
+level = "Non è una scelta."
+building = "Non è un'opera."
+built = "Già costruito."
+needs = "Prima costruisci: {needs}."
+product = "Niente da vendere."
+no-share = "Non c'è nessuna trenta da comprare."
+purse = "La tua borsa è troppo leggera."
+fantasy = "Solo nelle sale profonde."
+no-creatures = "Qui non c'è niente da placare."
+command = "Comando sconosciuto."
+collar = "Va sulla bocca di un pozzo: tocca la cella in cima al pozzo."
+shaft = "Va dentro un pozzo."
+portal = "Va a una bocca aperta all'aria: la cima di un pozzo o l'imbocco di una galleria."
+stream = "Le serve un torrente che la muova."
+not-rock = "Quella non è roccia."
+adit-mouth = "Una galleria comincia sul pendio: tocca roccia che dà sull'aria aperta."
+not-connected = "Non parte dai tuoi lavori: comincia accanto a un lavoro aperto."
+too-big = "Blocco troppo grande: coltivane uno più piccolo."
+too-long = "Troppo lungo per un solo lavoro: dividilo."
+boundary = "Troppo vicino a {neighbour}: gli Ordinamenta vogliono 15 passi fra le fosse (10 sotto i 12 passi di profondità)."
+done = "Già fatto."
+unknown = "Quella roccia non l'hai ancora vista."
+machine = "Quella macchina non può stare lì."
+
+[ok]
+machine = "{name} montato."
+pit = "Pozzetto scavato: {n} celle di minerale viste."
+survey = "Esplorazione fatta: {n} segni sul pendio (bandierine gialle)."
+dowse = "La bacchetta ha vibrato {n} volte (bandierine viola). Agricola non le darebbe fede."
+plan = "Lavoro in programma: i minatori cominciano il mese prossimo."
+
+[act]
+assay = "Saggio ({cost} lire)"
+pit = "Pozzetto qui ({cost} lire)"
+timber = "Arma ({cost} lire)"
+machine = "{name} qui ({cost} lire)"
+unmachine = "Togli: {name}"
+ward = "Placa la sala ({cost} lire)"
+do = "Fallo ({cost} lire)"
+choose_place = "Scegli dove ({cost} lire)"
+
+[cell]
+place = "{east} m a est, {depth} m sotto"
+rock = "Roccia"
+unknown = "Non ancora vista (si crede {rock})"
+ore = "Minerale"
+not_assayed = "senza saggio"
+taken = "cavato"
+barren = "nessuno visto"
+assay = "Saggio"
+ground = "Terreno"
+ground_v = "durezza {hard}, sta su {stand}, {wet}"
+weak = "male: armalo"
+fair = "abbastanza"
+sound = "bene"
+wet = "molto bagnato"
+damp = "umido"
+tight = "asciutto"
+table = "Falda"
+below_table = "{m} m sotto: qui l'acqua entra"
+working = "Lavoro"
+machines = "Macchine"
+
+[prospect]
+intro = "Cercare costa poco e dice dove scavare. I segni di un filone, come li elenca Agricola: roccia macchiata e pezzi del filone in superficie, sorgenti, piante e brina."
+[prospect.survey]
+name = "Esplora il pendio"
+text = "Percorri il colle in cerca dei segni naturali. Bandierine gialle segnano quel che trovi."
+[prospect.dowse]
+name = "La bacchetta da rabdomante"
+text = "Un ramo biforcuto di nocciolo, come usano alcuni minatori. Agricola dice al buon minatore di non fidarsene (Libro II). Bandierine viola segnano dove vibra."
+[prospect.pit]
+name = "Pozzetto di saggio"
+text = "Un pozzetto poco profondo mostra la roccia qualche metro sotto."
+[prospect.assay]
+name = "Saggio"
+text = "Un saggiatore prova un campione: quanto argento, piombo o rame contiene una tonnellata di quel minerale. Il comune di Massa aveva due saggiatori giurati dei minerali d'argento."
+
+[dig]
+intro = "Scegli un tipo di lavoro, poi tocca dove comincia e dove arriva. I lavori di avanzamento (pozzi, gallerie, traverse) sono stretti e veloci; le coltivazioni cavano tutto il blocco di minerale."
+plans = "Lavori in corso ({n})"
+none = "Ancora nessun lavoro."
+miners = "Minatori a salario: {n}; chiesti dai lavori: {want}."
+left = "{n} celle su {of} da scavare"
+crew = "{n} minatori"
+timber = "arma man mano"
+fire = "abbattimento col fuoco"
+cancel = "Ferma questo lavoro"
+
+[plan]
+title = "Lavoro: {kind}"
+estimate = "{cells} celle ({m} m) · circa {months} mesi con questa squadra · armature {timber} lire"
+timber = "Arma ogni cella appena scavata (serve nella roccia debole)"
+fire = "Abbattimento col fuoco nella roccia dura: più veloce, ma i fumi guastano l'aria"
+fire_code = "Abbattimento col fuoco nella roccia dura, acceso il sabato pomeriggio come vuole il codice: più veloce, i fumi passano per lunedì"
+few_miners = "Hai meno minatori di quanti ne chiedono i lavori: prendine altri in Gente."
+start = "Comincia a scavare"
+
+[working.shaft]
+name = "Pozzo"
+text = "Dritto giù dalla superficie: accesso, estrazione, e una via per l'aria."
+[working.adit]
+name = "Galleria"
+text = "Nel colle dal pendio, in piano: i portatori portano fuori il minerale, e l'acqua sopra di essa se ne va."
+[working.drain]
+name = "Galleria di scolo"
+text = "Una galleria bassa sul pendio per scolare i lavori che le stanno sopra. Il codice le lascia passare sotto i fondi di chiunque, e le fosse che prosciuga pagano la loro parte."
+[working.drift]
+name = "Traversa"
+text = "Una galleria in piano dai tuoi lavori, per seguire o raggiungere il filone."
+[working.raise]
+name = "Rimonta o discenderia"
+text = "Su o giù dai tuoi lavori, per unire i livelli o scendere sotto."
+[working.stope]
+name = "Coltivazione"
+text = "Cava un blocco di minerale accanto ai tuoi lavori: è da qui che viene il minerale."
+[working.air]
+name = "Pozzo d'aria"
+text = "Un pozzo dalla superficie ai lavori, per l'aria: due aperture a quote diverse fanno tiraggio."
+[working.old]
+name = "Lavoro antico"
+text = "Il lavoro di minatori di un tempo."
+[working.none]
+name = "Roccia"
+text = ""
+
+[machines]
+intro = "Il codice di Massa conosce la fune e l'argano, i secchi e le gallerie di scolo. Argani a cavalli, pompe, ventilatori e mantici sono di Agricola, dalle miniere tedesche del 1556: spegnili nelle opzioni per un 1310 più rigoroso."
+era_1310 = "c. 1310"
+era_1556 = "Agricola, 1556"
+winder_nums = "tira su {cap} t al mese, fino a {depth} m"
+pump_nums = "{rate} m³ al mese, solleva {lift} m"
+fan_nums = "rinfresca {reach} m di lavori"
+cost = "{cost} lire, {staff} uomini, {horses} cavalli, {upkeep} lire al mese"
+at_collar = "sulla bocca di un pozzo"
+at_shaft = "in un pozzo"
+at_open = "in qualsiasi lavoro"
+at_portal = "a una bocca aperta all'aria"
+place = "Scegli dove"
+have = "Le tue macchine ({n})"
+running = "in funzione"
+idle = "ferma: mancano uomini alle macchine o cavalli"
+
+[machine.bailing]
+name = "Secchi"
+text = "Gli uomini tirano su l'acqua in secchi e otri fino allo scolo o in superficie. Lento, ma ovunque."
+[machine.windlass]
+name = "Argano a mano"
+text = "Due uomini robusti lo girano sopra il pozzo: il secchio del minerale sale."
+[machine.whim]
+name = "Argano a cavalli"
+text = "Cavalli in giro fanno girare un grande tamburo: tira su molto di più, da molto più in fondo."
+[machine.suction]
+name = "Pompa aspirante"
+text = "Una pompa nel pozzo solleva l'acqua di pochi metri; si mettono a stadi."
+[machine.ragchain]
+name = "Pompa a palle"
+text = "Palle di stracci su una catena tirano l'acqua su per un tubo, girata dagli uomini."
+[machine.horsepump]
+name = "Pompa a palle con cavalli"
+text = "La stessa, mossa dai cavalli: molta più acqua, da più in fondo."
+[machine.wheelpump]
+name = "Pompe a ruota idraulica"
+text = "Un torrente gira una ruota che muove pompe a stadi. Forte e instancabile, ma cara."
+[machine.bellows]
+name = "Mantici"
+text = "I mantici soffiano aria fresca lungo un condotto fino a un fronte lontano."
+[machine.fan]
+name = "Ventilatore"
+text = "Un ventilatore in un tamburo alla bocca spinge aria nei lavori."
+
+[role.miner]
+name = "Minatori"
+text = "Picconieri e fuochini: avanzano nei lavori e abbattono il minerale."
+[role.carrier]
+name = "Portatori"
+text = "Portano il minerale al pozzo e fuori dalle gallerie, e girano l'argano."
+[role.pumpman]
+name = "Uomini alle macchine"
+text = "Girano gli argani, tirano l'acqua, guidano i cavalli."
+[role.smelter]
+name = "Fonditori"
+text = "Cernitori, lavatori e fonditori alle opere in superficie."
+
+[people]
+intro = "Il codice di Massa: maestri e lavoratori salgono alle fosse il lunedì e ci restano fino al sabato mattina; chi lascia il lavoro senza licenza del maestro perde il salario."
+wage = "{w} lire al mese · {n} presi"
+horses = "Cavalli"
+horse_cost = "{cost} lire l'uno, {fodder} al mese di foraggio"
+pay = "Paga"
+pay_low = "Bassa"
+pay_std = "Solita"
+pay_high = "Generosa"
+food = "Vitto dalla fossa"
+food_0 = "Niente"
+food_1 = "Pane"
+food_2 = "Pane e vino"
+shifts = "Poste"
+shift_1 = "Una posta"
+shift_2 = "Due poste"
+shifts_code = "Il codice vuole ogni fossa lavorata a due poste (multa di 100 soldi)."
+morale = "Morale: {m}%. Paga, vitto, sicurezza e aria buona lo tengono su; morti e salari non pagati lo fanno scendere."
+roster = "La gente della fossa ({n})"
+memorial = "Chi è morto"
+memorial_line = "{name}, {role}, morto {date}: {cause}."
+
+[cause]
+collapse = "una frana"
+air = "vinto dall'aria cattiva"
+water = "annegato quando l'acqua è irrotta"
+rope = "caduto dalla fune nel pozzo"
+accident = "un incidente"
+
+[building.house]
+name = "Casa sopra la fossa"
+text = "Pietra e legname, coperta, sopra la bocca del pozzo. Il codice la vuole quando una trenta vale 60 lire, e una fossa con la casa conserva i suoi diritti per dieci anni anche se non lavorata."
+[building.sorting]
+name = "Cernita"
+text = "Il minerale scelto a mano su lunghi tavoli, lo sterile buttato: meno da fondere, più metallo recuperato."
+[building.washing]
+name = "Lavaggio"
+text = "Il minerale frantumato lavato in vasche e canali: il pesante resta, lo sterile leggero se ne va."
+[building.furnace]
+name = "Forno fusorio"
+text = "Carbone e mantici fondono il metallo dal minerale. Senza, puoi solo vendere minerale grezzo, a poco."
+[building.cupel]
+name = "Coppella (forno d'affinazione)"
+text = "Separa l'argento dal piombo. Senza, ti pagano solo metà del valore dell'argento."
+
+[works]
+autosell = "Vendi il metallo appena fatto, a qualsiasi prezzo"
+intro = "Il minerale sale come roccia con un po' di metallo dentro. Cernita e lavaggio, poi fusione e affinazione, lo fanno diventare argento, piombo e rame da vendere."
+built = "Costruito."
+build = "Costruisci ({cost} lire, {staff} fonditori)"
+stock = "Minerale"
+ore_line = "Sottoterra: {under} t · in superficie: {surface} t · fuso il mese scorso: {smelted} t"
+sell_ore = "Vendi il minerale grezzo a un fonditore (a poco)"
+market = "Il mercato"
+price = "{p} lire al {unit} · ne hai {have}"
+sell = "Vendi tutto ({v} lire)"
+units = "L'argento si conta in marchi (circa 239 g, il marco fiorentino); piombo e rame in centinaia di libbre. I prezzi sono del gioco, in proporzione; vedi il codice."
+
+[product.silver]
+name = "Argento"
+unit = "marco"
+[product.lead]
+name = "Piombo"
+unit = "centinaio"
+[product.copper]
+name = "Rame"
+unit = "centinaio"
+[product.starsilver]
+name = "Argento stellare"
+unit = "marco"
+[product.gems]
+name = "Cristalli lucenti"
+unit = "pietra"
+
+[shares]
+intro = "Le fosse di Massa erano di società, i partiarii, e una fossa era divisa in parti chiamate trente; questa in {total}. Ogni socio paga la sua parte delle spese e prende la sua parte del guadagno."
+mine = "Tieni {n} trente su {total}. La tua borsa: {purse} lire."
+how = "Ogni {period} mesi si fanno i conti. Se la cassa è sotto {reserve} lire, i soci sono chiamati a pagare. Chi non paga entro {days} giorni perde la sua parte, che resta alla comunità della fossa (Rubrica XIIII). A fine anno, quel che supera la riserva si divide."
+name = "Socio"
+held = "Trente"
+trust = "Paga le chiamate"
+you = "Tu"
+forfeited = "ha perso la parte"
+offer = "La fossa tiene {n} trente perse, offerte a {price} lire l'una."
+buy = "Compra una trenta ({price} lire)"
+calls = "Chiamate recenti"
+call_line = "{date}: {per} lire a trenta; non hanno pagato: {failed}"
+code = "Gli Ordinamenta, Rubriche XIIII, XVII e XXX: le parti si vendono con una stretta di mano e il denaro di Dio; i lavori si decidono con tre quarti delle parti."
+
+[book]
+intro = "Il codice vuole le spese della fossa scritte nel suo libro ogni settimana, \"non in cedole\", perché non si possa fare frode (Rubrica XL). Ecco il tuo."
+month = "Il mese scorso"
+month_v = "salari {wages} · vitto {food} · foraggio {fodder} · manutenzione {upkeep} · carbone {charcoal}"
+revenue = "Vendite"
+costs = "Spese"
+wages = "Salari"
+dividends = "Dividendi a te"
+calls = "Chiamate che hai pagato"
+fines = "Multe"
+produced = "Prodotto"
+dug = "Lavori"
+dug_v = "{n} celle scavate, la più profonda a {deep} m"
+water = "Acqua il mese scorso"
+water_v = "entrati {inflow} m³, pompati {pumped} m³, scolati {drained} m³"
+people = "Incidenti"
+people_v = "{deaths} morti, {injuries} feriti"
+
+[news]
+title = "Notizie dalla fossa, {date}"
+death_note = "La miniera è sempre costata vite. Agricola scriveva di cadute, aria cattiva, acqua e polvere nel 1556 (Libro VI); il codice di Massa puniva come omicidio una morte per fuoco acceso senza licenza."
+water_note = "L'acqua è il nemico più antico del minatore: le pompe la sollevano, una galleria di scolo più in basso la porta via gratis."
+
+[report]
+lede = "Da {from} a {to}: {years} anni."
+silver = "Argento prodotto"
+products = "Altri metalli"
+profit = "Il tuo guadagno"
+years = "Anni di lavoro"
+deaths = "Morti"
+injuries = "Feriti"
+score = "Punteggio"
+goals = "Obiettivi"
+parts = "Punteggio: argento {silver}, guadagno {profit}, anni {years}, morti {deaths}, feriti {injuries}, obiettivi {goals}."
+memorial = "Chi non è tornato a casa"
+no_deaths = "In questa fossa non è morto nessuno."
+deaths_off = "In questa impresa i morti erano spenti."
+cost_note = "La miniera medievale era un lavoro pericoloso: gli scheletri dei minatori dei castelli minerari di queste colline ne mostrano la fatica, e Agricola dedicò una parte del suo sesto libro alle malattie e agli incidenti dei minatori. Vedi il codice e DATA.md per le fonti."
+new = "Una nuova miniera"
+title = "Al titolo"
+
+[report.end]
+time = "1335: Siena prende Massa"
+closed = "Hai chiuso la fossa"
+ruin = "La fossa è in rovina"
+shares = "Hai perso le tue trente"
+unworked = "La fossa è persa come abbandonata"
+
+[menu]
+title = "La fossa"
+saved = "La tua miniera si salva dopo ogni mese e ogni ordine."
+home_cam = "Mostra tutto il colle"
+speed = "Velocità di Avanza"
+slow = "Lenta"
+normal = "Normale"
+fast = "Veloce"
+close_mine = "Chiudi la fossa e rendi i conti"
+close_confirm = "Così l'impresa finisce qui e si scrive il resoconto finale."
+close_yes = "Chiudila"
+to_title = "Salva e torna al titolo"
+preset = "Livello: {preset} · seme {seed}"
+
+[help]
+p1 = "Argentiera è un gestionale di miniera tranquillo. Il colle è mostrato in sezione: toccalo per sapere cosa conosci di ogni punto. Trascina per girare la vista, trascina col tasto destro o con due dita per spostarla, rotella o pizzico per lo zoom."
+p2 = "Il lavoro si programma, non si scava a mano: scegli Scava, un tipo di lavoro, tocca dove comincia e dove arriva, e dagli una squadra. I mesi passano quando premi Mese seguente, o vanno avanti con Avanza finché qualcosa non ha bisogno di te."
+p3 = "Ogni lavoro sotto la falda lascia entrare acqua: pompala, o scava una galleria di scolo più in basso. Lontano dalle aperture l'aria si guasta: apri una seconda via, o metti mantici e ventilatori. La roccia debole crolla se non è armata."
+p4 = "Il minerale sale con l'argano e i portatori; il forno e la coppella lo fanno diventare argento, piombo e rame; il mercato lo compra a prezzi che cambiano."
+p5 = "Con le trente accese sei un socio fra altri, sotto il codice minerario di Massa: paga le chiamate o perdi le tue parti, e rispetta le sue regole. Ogni regola è citata nel codice e in DATA.md."
+
+[ev]
+"share.bought" = "Hai comprato una trenta persa per {price} lire."
+"fantasy.warded" = "Lanterne e offerte nella sala antica: i coboldi sono in pace, e busseranno prima che la roccia ceda."
+"prospect.survey" = "L'esplorazione ha trovato {n} segni sul pendio."
+"prospect.dowse" = "La bacchetta ha vibrato {n} volte."
+"prospect.pit" = "Un pozzetto: {found} celle di minerale viste."
+"prospect.assay" = "Saggio: {ore}."
+"sold.ore" = "Minerale grezzo venduto per {lire} lire."
+"sold.product" = "Venduti {n} di {product} per {lire} lire."
+"plan.done" = "{kind} {id} è finito."
+"water.rising" = "L'acqua sale: {cells} celle allagate."
+"death.air" = "{name} è stato vinto dall'aria cattiva a {where}."
+"ore.first" = "Minerale! I minatori sono entrati in {ore}."
+"ore.pinch" = "Il filone si stringe lungo {kind} {id}: avanti c'è roccia sterile."
+"old.hall" = "I minatori sono sbucati in una sala antica di pietra lavorata."
+"old.found" = "I minatori sono sbucati in lavori antichi, più vecchi di ogni memoria."
+"death.water" = "L'acqua è irrotta dai lavori antichi: {name} è annegato a {where}."
+"rule.two_shifts" = "I maestri hanno multato la fossa di {lire} lire: il codice vuole due poste."
+"death.rope" = "{name} è caduto dalla fune nel pozzo a {where}."
+"rule.wage_owed" = "La cassa non ha potuto pagare i salari: si devono {lire} lire agli uomini."
+"rule.wage_lapsed" = "Un credito di {lire} lire di salari è scaduto: il codice dà sei mesi per reclamarlo."
+"rule.drain_share" = "Le fosse vicine che il tuo scolo tiene asciutte pagano la loro parte: {lire} lire al mese."
+"rule.unworked_warn" = "Attenzione: una fossa non lavorata per {months} mesi si perde secondo il codice. Metti al lavoro i minatori."
+"rule.unstarted_warn" = "Attenzione: una fossa nuova va lavorata entro un mese e tre giorni o si perde. Programma un lavoro e fai passare il mese."
+"rule.unworked" = "La fossa è stata lasciata senza lavoro: secondo il codice è persa."
+"rule.house_order" = "Una trenta della tua fossa ora vale {worth} lire: il codice ordina una casa di pietra e legname sopra la bocca (Opere)."
+"rule.house_fine" = "Ancora nessuna casa sopra la fossa: multa di {lire} lire."
+"death.collapse" = "La roccia è franata a {where}: {name} è morto."
+"ground.fall" = "La roccia è franata a {where}; nessuno si è fatto male."
+"rule.wages_first" = "Salari non pagati: mancano {lire} lire."
+"people.quit" = "{n} {role} hanno lasciato la fossa."
+"share.lost" = "Non hai potuto pagare la chiamata: hai perso {n} delle tue trente."
+"share.forfeit" = "{name} non ha pagato entro {days} giorni e ha perso {n} trente, che restano alla fossa."
+"share.call" = "I soci sono stati chiamati a pagare {per} lire a trenta."
+"share.dividend" = "Dividendo: {per} lire a trenta; {mine} lire a te."
+"share.drawing" = "Hai preso {lire} lire dal guadagno della fossa."
+"rule.timber_fine" = "Multa di {lire} lire per roccia non armata."
+"rule.timber_ok" = "Le armature sono state ispezionate."
+"goal.met" = "Obiettivo raggiunto: {id}."
+"debt.seized" = "Debiti fino al collo: i creditori hanno venduto il metallo in magazzino (la cassa è a {lire} lire)."
+"end.time" = "1335: Siena prende Massa, e l'impresa finisce."
+"end.closed" = "Hai chiuso la fossa."
+"end.ruin" = "I debiti della fossa non si possono più portare: l'impresa è in rovina."
+"end.shares" = "Non tieni più nessuna trenta."
+"end.unworked" = "La fossa è persa come abbandonata."
+
+[codex]
+intro = "Il De re metallica di Georg Agricola (Basilea, 1556) è il grande libro della miniera antica, e le sue xilografie mostrano ogni macchina e ogni metodo. Sono di due secoli dopo il codice di Massa, e tedesche, non toscane. Le citazioni sono dalla traduzione inglese di Herbert e Lou Henry Hoover (1912). Tocca un'immagine."
+credit = "Xilografia da Georgius Agricola, De re metallica (Basilea, 1556); scansione via Wikimedia Commons (edizione Hoover 1912, ristampa Dover 1950), pubblico dominio."
+credit_short = "Agricola 1556, Libro {book}"
+quote_cite = "Agricola, De re metallica, Libro {book}, trad. H. C. e L. H. Hoover (1912)"
+
+[codex.dowsing]
+title = "La bacchetta divinatoria"
+caption = "Libro II: un minatore cammina con un ramo biforcuto; altri scavano una trincea."
+text = "Agricola espone le ragioni a favore e contro la bacchetta, e la respinge: un minatore che conosce i segni naturali non ne ha bisogno. Nel gioco la bacchetta costa poco e sbaglia quasi sempre."
+[codex.shafts]
+title = "Pozzi e una galleria"
+caption = "Libro V: tre pozzi verticali e una galleria scavata nel colle."
+text = "I lavori fondamentali di una miniera di filone: pozzi scesi dalla superficie, gallerie aperte nel pendio, traverse lungo il filone. Il codice di Massa chiama la galleria buctinum (bottino)."
+[codex.fire]
+title = "L'abbattimento col fuoco"
+caption = "Libro V: ceppi accesi contro il fronte ammorbidiscono la roccia dura."
+text = "Il codice di Massa permetteva il fuoco a volontà in una fossa senza comunicazione con altre; una fossa comunicante doveva avere la licenza dei maestri, data per il sabato pomeriggio perché il fumo passasse la domenica. Una morte per fuoco senza licenza si puniva come omicidio."
+[codex.timber_shaft]
+title = "Armare un pozzo"
+caption = "Libro V: telai, divisori, montanti e traverse."
+text = "Nel gioco la roccia debole (argilliti, filladi, terreno) crolla se non è armata, e il legname marcisce, prima se bagnato. Il codice di Massa conta il legname fra i beni della fossa; nei passi letti non ha regole sull'armatura."
+[codex.timber_tunnel]
+title = "Armare una galleria"
+caption = "Libro V: montanti, cappelli, soglie, rivestimento e canalette."
+text = "Montanti e cappelli reggono la volta; la canaletta sotto il piano porta l'acqua fuori dalla galleria."
+[codex.windlass]
+title = "L'argano a mano"
+caption = "Libro VI: due uomini girano un argano sopra il pozzo."
+text = "L'argano e la fune erano la macchina d'estrazione di Massa: il codice voleva sulla fune una cinghia larga con la fibbia, perché chi vi saliva potesse legarvisi (Rubrica XXXVIII)."
+[codex.whim]
+title = "L'argano a cavalli"
+caption = "Libro VI: cavalli girano un grande tamburo che avvolge la fune."
+text = "Una delle macchine di Agricola (1556): molto più minerale da molto più in fondo di un argano a mano."
+[codex.suction]
+title = "Pompe a stadi"
+caption = "Libro VI: tre pompe aspiranti, una sopra l'altra, mosse da una ruota idraulica."
+text = "Una pompa aspirante solleva l'acqua solo di pochi metri, perciò si mettevano a stadi, ognuna versando nella vasca della successiva."
+[codex.ragchain_horse]
+title = "La pompa a palle con cavalli"
+caption = "Libro VI: i cavalli girano l'asse; palle di stracci su una catena tirano l'acqua su per un tubo."
+text = "Le pompe più grandi del tempo di Agricola, mosse da squadre di cavalli a turno."
+[codex.ragchain_hand]
+title = "La pompa a palle"
+caption = "Libro VI: uomini girano il tamburo di una pompa a palle."
+text = "Agricola nota quanto il lavoro sia duro per gli uomini, e che solo la forza dell'acqua può muovere senza sosta queste pompe."
+[codex.fan]
+title = "Un ventilatore"
+caption = "Libro VI: un ventilatore in un tamburo spinge aria lungo un condotto nel pozzo."
+text = "Aria cattiva: Agricola descrive come l'aria ferma faccia respirare a fatica e spenga le lucerne. Il codice di Massa multava la fossa che toglieva l'aria a un'altra."
+[codex.bellows]
+title = "Mantici"
+caption = "Libro VI: mantici che aerano un pozzo attraverso un condotto quadrato."
+text = "Nel gioco l'aria si guasta lontano dalle aperture e in basso; due aperture a quote diverse fanno tiraggio."
+[codex.assay_furnace]
+title = "Il fornello da saggio"
+caption = "Libro VII: un saggiatore a un fornello rettangolare."
+text = "Il comune di Massa eleggeva ogni gennaio due saggiatori giurati dei minerali d'argento (Rubrica LXXV); il suo rame era saggiato e bollato con una M."
+[codex.balances]
+title = "Bilance da saggio"
+caption = "Libro VII: tre piccole bilance, la più fine in una custodia."
+text = "Il saggio dice cosa contiene una tonnellata di minerale prima di fonderla."
+[codex.sorting]
+title = "La cernita"
+caption = "Libro VIII: il minerale scelto su un lungo tavolo, con vassoi e tinozze."
+text = "Agricola dice che la cernita la facevano uomini, ragazzi e donne. Nel gioco la cernita aumenta quel che il forno recupera."
+[codex.washing]
+title = "Il lavaggio"
+caption = "Libro VIII: minerale frantumato lavato nelle vasche."
+text = "Il lavaggio porta via lo sterile leggero; il minerale pesante resta."
+[codex.smelting]
+title = "Forni fusori"
+caption = "Libro IX: forni e avanforni."
+text = "I fonditori di Massa dovevano tenere acceso il forno dal lunedì al sabato mattina; il comune fissava la misura del carbone e registrava ogni carico di minerale mandato ai forni."
+
+[codex.ordinamenta]
+title = "Gli Ordinamenta di Massa"
+text = "Gli Ordinamenta super arte fossarum rameriae et argenteriae civitatis Massae sono il quarto libro dello statuto di Massa Marittima: 86 rubriche sulle fosse d'argento e di rame, compilate alla fine del Duecento e aggiornate dal 1294 al 1324, in vigore intorno al 1310. Restano in un codice di pergamena oggi a Firenze, pubblicato da Bonaini nel 1850.\n\nNel gioco: una fossa nuova va lavorata entro un mese e tre giorni, e una fossa lasciata un anno e tre giorni senza lavoro si perde, dieci anni se ha una casa sopra (Rubriche I e XI); le fosse stanno a 15 passi l'una dall'altra, 10 in profondità (Rubrica I); il socio che non paga la sua parte entro 8 giorni dalla citazione perde la parte, che resta alla fossa (Rubrica XIIII); i lavori si decidono con tre quarti delle parti (Rubrica XXX); ogni fossa si lavora a due poste (Rubrica XLIII), dal lunedì al sabato mattina (Rubrica XXXIIII); la fune ha una cinghia con la fibbia (Rubrica XXXVIII); la fossa la cui trenta vale 60 lire ha una casa di pietra sopra la bocca (Rubrica L); le fosse servite da un passaggio di scolo lo pagano, ed esso si può scavare senza il consenso di nessuno (Rubriche LI e LII); i crediti dei salari si reclamano entro sei mesi (Rubrica XL). DATA.md dà ogni rubrica e quanto ne siamo sicuri."
+
+[codex.cost]
+title = "Il costo umano"
+text = "Agricola dedicò una parte del suo sesto libro alle malattie e agli incidenti dei minatori: acqua fredda, polvere che \"corrode i polmoni\", aria ferma, cadute dalle scale, frane. Gli archeologi trovano la fatica del lavoro negli scheletri dei minatori di queste colline. Il gioco conta i morti con sobrietà, nomina ciascuno, e li ricorda nel resoconto; puoi spegnere i morti."
+
+[rock.soil]
+name = "terra e detrito"
+[rock.flysch]
+name = "argilliti liguri (flysch)"
+[rock.cavernoso]
+name = "calcare cavernoso"
+[rock.limestone]
+name = "calcare massiccio"
+[rock.phyllite]
+name = "filladi (scisti antichi)"
+[rock.porphyry]
+name = "porfido intrusivo"
+[rock.quartz]
+name = "quarzo del filone"
+[rock.skarn]
+name = "skarn"
+[rock.rubble]
+name = "frana"
+[rock.hallstone]
+name = "pietra lavorata delle sale"
+[rock.deeprock]
+name = "roccia profonda"
+
+[ore.galena]
+name = "galena argentifera"
+[ore.cerussite]
+name = "cappellaccio ferruginoso (piombo e argento)"
+[ore.mixed]
+name = "solfuri misti (piombo, rame, argento)"
+[ore.chalcopyrite]
+name = "calcopirite"
+[ore.malachite]
+name = "minerale verde di rame"
+[ore.starsilver]
+name = "argento stellare"
+[ore.crystal]
+name = "cristalli lucenti"
+
+[label2]
+outcrop = "affioramento color ruggine"
+old = "pozzo antico"

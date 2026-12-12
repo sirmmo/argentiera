@@ -1,0 +1,177 @@
+# Argentiera: deutsche Texte (die wichtigsten; was fehlt, erscheint auf Englisch).
+
+[ui]
+tagline = "Ein Silberbergwerk in den Hügeln von Massa um 1310: graben, entwässern, verzimmern, schmelzen, und den Gewerken und der Bergordnung Rechenschaft geben."
+new = "Neues Bergwerk"
+resume = "Dein Bergwerk fortsetzen"
+linked_mines = "Bergwerke aus deinen anderen Spielen"
+codex = "Codex: Agricolas Holzschnitte"
+achievements = "Erfolge"
+help = "Spielanleitung"
+lang = "Italiano · English · Deutsch"
+back = "← Zurück"
+setup_title = "Ein neues Bergwerk"
+choose_preset = "Wie hart ist der Berg?"
+customize = "Jede Gefahr und jede Ebene ein- oder ausschalten"
+seed = "Seed"
+reseed = "Ein anderer"
+start = "Die Grube eröffnen"
+aim_title = "Dein Ziel"
+aim = "Silber mit Gewinn für dich und deine Gewerken fördern, die Grube bis 1335 betreiben und die Männer lebend nach Hause bringen."
+log_title = "Nachrichten aus der Grube"
+loading = "Der Berg wird geladen…"
+close = "Schließen"
+cancel = "Abbrechen"
+ok = "Weiter"
+next_month = "Nächster Monat ▸"
+run = "Laufen ▸▸"
+pause = "Pause ❚❚"
+
+[scenario.massa]
+name = "Der Silberhügel von Massa"
+dates = "Massa Marittima, Toskana · 1310 bis 1335"
+intro = "Die Colline Metallifere: Hügel aus Kalk und Schiefer, durchzogen von Gängen silberhaltigen Bleiglanzes und Kupfererzes, abgebaut seit den Etruskern. Die Kommune Massa regiert ihre Gruben mit einer geschriebenen Bergordnung, den Ordinamenta. Du hältst acht der zweiunddreißig Anteile (trente) der Grube."
+
+[preset.apprentice]
+name = "Lehrling"
+desc = "Sanftes Wasser, keine Brüche, gute Preise, keine Toten, keine Gewerken: lerne das Handwerk."
+[preset.master]
+name = "Steiger"
+desc = "Der Berg, wie er ist: Wasser, böse Wetter, Brüche, schwankende Preise, Gewerken und die Ordnung."
+[preset.agricola]
+name = "Agricola"
+desc = "Alles an und hart: mehr Wasser, schlechtere Wetter, schwächeres Gebirge, wildere Preise. Ohne Anleitung."
+[preset.deep]
+name = "Die tiefen Hallen"
+desc = "Fantasy: Zwergenhallen unter den alten Bauen, leuchtende Kristalle, Sternsilber, Kobolde im Dunkeln."
+
+[toggle.water]
+name = "Wasser"
+desc = "Grundwasser dringt in Baue unter dem Wasserspiegel."
+[toggle.bad_air]
+name = "Böse Wetter"
+desc = "Die Luft verdirbt fern der Öffnungen und in der Tiefe."
+[toggle.collapses]
+name = "Brüche"
+desc = "Unverzimmerte Baue in schwachem Gestein können einbrechen."
+[toggle.prices]
+name = "Schwankende Preise"
+desc = "Silber, Blei und Kupfer ändern ihren Preis von Monat zu Monat."
+[toggle.shares]
+name = "Anteile und Gewerken"
+desc = "Die Grube ist in trente geteilt; Gewerken zahlen ihre Zubuße oder verlieren sie."
+[toggle.rules]
+name = "Die Ordinamenta"
+desc = "Die Bergordnung von Massa: Abstände, zwei Schichten, der Gurt am Seil, verlassene Gruben verfallen."
+[toggle.later_machines]
+name = "Agricolas Maschinen (1556)"
+desc = "Pferdegöpel, Pumpen, Ventilatoren und Blasebälge aus De re metallica."
+[toggle.fantasy]
+name = "Fantasy: die tiefen Hallen"
+desc = "Zwergenhallen, leuchtende Kristalle, Sternsilber und Wesen in alten Bauen."
+[toggle.deaths]
+name = "Tote"
+desc = "Unfälle können töten. Aus, verletzen sie nur."
+[toggle.guide]
+name = "Schritt-Anleitung"
+desc = "Eine Anleitung für jeden Arbeitsschritt."
+
+[unit]
+lire = "Lire"
+per_mark = "Lire/Mark"
+
+[month]
+0 = "Januar"
+1 = "Februar"
+2 = "März"
+3 = "April"
+4 = "Mai"
+5 = "Juni"
+6 = "Juli"
+7 = "August"
+8 = "September"
+9 = "Oktober"
+10 = "November"
+11 = "Dezember"
+
+[g]
+treasury = "Grubenkasse"
+purse = "Deine Börse"
+silver = "Silber"
+water = "Wasser"
+air = "Wetter vor Ort"
+timber = "Zimmerung"
+people = "Leute"
+morale = "Moral"
+off = "aus"
+flooded = "{n} Felder geflutet"
+dry = "trocken"
+none = "keine"
+month_of = "Monat {n} von {of}"
+
+[guide]
+title = "Schritt {n} von {of}"
+chip = "Schritt {n}:"
+attention = "Was dich braucht"
+[guide.prospect]
+name = "Schürfen"
+[guide.open]
+name = "Die Grube öffnen"
+[guide.months]
+name = "Monate vergehen lassen"
+[guide.ore]
+name = "Das Erz erreichen"
+[guide.haul]
+name = "Das Erz fördern"
+[guide.smelt]
+name = "Schmelzen"
+[guide.sell]
+name = "Das Silber verkaufen"
+[guide.keep]
+name = "Die Grube am Leben halten"
+
+[tool]
+look = "Ansehen"
+prospect = "Schürfen"
+dig = "Graben"
+machines = "Maschinen"
+people = "Leute"
+works = "Hütte & Markt"
+shares = "Anteile"
+book = "Das Grubenbuch"
+codex = "Codex"
+home = "Ganzer Hügel"
+
+[working.shaft]
+name = "Schacht"
+[working.adit]
+name = "Stollen"
+[working.drain]
+name = "Erbstollen"
+[working.drift]
+name = "Strecke"
+[working.raise]
+name = "Aufbruch oder Gesenk"
+[working.stope]
+name = "Abbau"
+[working.air]
+name = "Wetterschacht"
+
+[report.end]
+time = "1335: Siena nimmt Massa"
+closed = "Du hast die Grube geschlossen"
+ruin = "Die Grube ist ruiniert"
+shares = "Du hast deine Anteile verloren"
+unworked = "Die Grube verfiel als unbebaut"
+
+[rock.flysch]
+name = "ligurische Tonschiefer (Flysch)"
+[rock.limestone]
+name = "Massenkalk"
+[ore.galena]
+name = "silberhaltiger Bleiglanz"
+[ore.cerussite]
+name = "Eiserner Hut (Blei und Silber)"
+[label2]
+outcrop = "rostiger Ausbiss"
+old = "alter Schacht"

@@ -1,0 +1,168 @@
+# The Colline Metallifere around Massa Marittima, in the early fourteenth century: a hill of
+# Ligurian shales over limestones and phyllites, cut by a fault that carries a vein of
+# argentiferous galena, with a copper-bearing skarn against a later intrusion. The geology is a
+# simplified sketch of the district's (DATA.md), not a survey of a real hill.
+
+[[scenario]]
+id = "massa"
+start_year = 1310
+end = 1335
+stream = true
+# How much more water the rock lets in, month by month (a Mediterranean year: wet winters).
+rain = [1.3, 1.2, 1.1, 1.0, 0.8, 0.6, 0.45, 0.5, 0.8, 1.2, 1.4, 1.4]
+neighbours = [ { name = "Fossa di Lapo", from = 0.0, to = 0.03 }, { name = "Fossa del Poggio", from = 0.97, to = 1.0 } ]
+start = { staff = { miner = 4, carrier = 2 }, horses = 0 }
+economy = { treasury = 300, purse = 400 }
+
+[scenario.massif]
+size = [140, 16, 110]
+voxel = 2
+event = [
+  { do = "bed", rock = "phyllite", thickness = [22, 28], dip = 5, wave = 2 },
+  { do = "bed", rock = "cavernoso", thickness = [12, 18], dip = 5, wave = 2 },
+  { do = "bed", rock = "limestone", thickness = [12, 16], dip = 5, wave = 1.5 },
+  { do = "bed", rock = "flysch", thickness = [40, 50], dip = 3, wave = 3 },
+  { do = "intrusion", rock = "porphyry", at = [0.86, 0.2], radius = [14, 22] },
+  { do = "fault", id = "f1", at = 0.42, dip = 72, throw = 8, toward = "east" },
+  { do = "vein", ore = "galena", rock = "quartz", along = "f1", width = [2, 4.5], grade = [0.35, 1.0], pinch = 0.3, from = 0.04, to = 1.0 },
+  { do = "vein", ore = "mixed", rock = "quartz", at = 0.62, dip = 66, toward = "west", width = [1.5, 3], grade = [0.3, 0.9], pinch = 0.42, from = 0.08, to = 0.85 },
+  { do = "lens", ore = "chalcopyrite", rock = "skarn", host = "cavernoso", at = [0.74, 0.3], radius = [12, 7], grade = [0.3, 0.85] },
+  { do = "lens", ore = "chalcopyrite", rock = "skarn", host = "limestone", at = [0.72, 0.38], radius = [8, 5], grade = [0.3, 0.8] },
+  { do = "surface", peak = 0.46, height = 100, base = 16, west = 1.5, east = 1.25, rough = 2, cover = "soil", cover_depth = 1.5 },
+  { do = "weather", depth = 10 },
+  { do = "water", level = 0.5, valley = 0.12 },
+  { do = "old", kind = "pits", count = [1, 2.4], depth = [6, 12], flooded = 0.5, fantasy = false },
+  { do = "old", kind = "drift", count = 1, depth = [8, 14], length = [8, 14], flooded = 0.6, fantasy = false },
+  # The fantasy massif: deeper halls of the dwarves, glowing crystals, a vein of starsilver.
+  { do = "intrusion", rock = "deeprock", at = [0.5, 0.06], radius = [60, 10], fantasy = true },
+  { do = "vein", ore = "starsilver", rock = "quartz", at = 0.3, dip = 80, width = [1.5, 2.5], grade = [0.4, 1.0], pinch = 0.35, from = 0.02, to = 0.32, fantasy = true },
+  { do = "crystals", ore = "crystal", count = 9, from = 0.04, to = 0.45, fantasy = true },
+  { do = "old", kind = "hall", count = 2, size = [18, 6], rock = "hallstone", flooded = 0.25, creatures = 0.7, fantasy = true },
+  { do = "old", kind = "pits", count = 1, depth = [6, 10], flooded = 0.3, creatures = 0.4, fantasy = true },
+]
+
+# The partnership in the pit (the Ordinamenta's shares: DATA.md). total: the pit's shares; mine:
+# the player's; every `period` months the accounts are drawn up: a call when the chest is below
+# `reserve`, a dividend at the year's end when it is `margin` above it.
+[scenario.shares]
+total = 32
+mine = 8
+most = 4
+price = 12
+period = 3
+reserve = 120
+margin = 60
+payout = 0.6
+partners = ["Neri di Bindo", "Cione di Tura", "Vanni di Puccio", "Meo di Lando", "Ghino di Nuccio", "Tano di Feo", "Bartolo di Ciuto"]
+
+[scenario.names]
+format = "{given} di {father}"
+given = ["Bindo", "Lapo", "Puccio", "Cecco", "Vanni", "Nuccio", "Guccio", "Duccio", "Meo", "Nello", "Tura", "Ghino", "Mino", "Cione", "Feo", "Tano", "Vieri", "Ciuto", "Neri", "Bartolo", "Donato", "Iacopo", "Giovanni", "Piero", "Andrea", "Matteo", "Ugolino", "Ranieri", "Lando", "Betto"]
+fathers = ["Bindo", "Lapo", "Puccio", "Cecco", "Vanni", "Nuccio", "Guccio", "Meo", "Tura", "Ghino", "Mino", "Feo", "Neri", "Bartolo", "Donato", "Iacopo", "Giovanni", "Piero", "Lando", "Betto", "Cino", "Dino"]
+
+# The mining code's rules, as the engine's rule kinds (OpenStrata src/minegame.js RULE_KINDS) with
+# their numbers. `cite` is the anchor in DATA.md where the rubric, its words and how sure we are
+# are given. Numbers marked "game" are the game's own where the rubric gives none.
+[[scenario.rule]]
+id = "shares"
+kind = "shares"
+cite = "ord-shares"              # partiarii and trente (Rubrics XIIII, XVII, XXXI)
+
+[[scenario.rule]]
+id = "call_deadline"
+kind = "call_deadline"
+days = 8
+cite = "ord-contributions"       # Rubric XIIII: 8 days to pay, or the share stays with the pit
+
+[[scenario.rule]]
+id = "forfeit_unworked"
+kind = "forfeit_unworked"
+start = 2                        # Rubric I: a month and three days (the game counts whole months)
+months = 13                      # Rubric XI: a year and three days
+house = 120                      # Rubric XI: ten years and three days with a house over it
+cite = "ord-unworked"
+
+[[scenario.rule]]
+id = "boundary"
+kind = "boundary"
+metres = 22                      # Rubric I: 15 paces (a pace taken as about 1.48 m)
+deep = 15                        # 10 paces where the workings run below 12 paces
+below = 18
+cite = "ord-boundary"
+
+[[scenario.rule]]
+id = "majority"
+kind = "majority"
+share = 0.75                     # Rubric XXX: three parts in four
+cost = 50                        # game: works costing this much go to the partners
+cite = "ord-majority"
+
+[[scenario.rule]]
+id = "two_shifts"
+kind = "two_shifts"
+fine = 5                         # Rubric XLIII: 100 soldi
+cite = "ord-shifts"
+
+[[scenario.rule]]
+id = "holidays"
+kind = "holidays"
+share = 0.15                     # Rubric XXXIIII: Monday before nones to Saturday morning
+cite = "ord-week"
+
+[[scenario.rule]]
+id = "hoist_strap"
+kind = "hoist_strap"
+cost = 0.5                       # game: a strap's price (the rubric's fine is 10 soldi a pit without one)
+cite = "ord-strap"
+
+[[scenario.rule]]
+id = "pit_house"
+kind = "pit_house"
+worth = 60                       # Rubric L: a trenta worth 60 lire or more
+months = 6                       # game
+fine = 5                         # game: the rubric's penalty is not in the passages read
+cite = "ord-house"
+
+[[scenario.rule]]
+id = "wage_claims"
+kind = "wage_claims"
+months = 6                       # Rubric XL: claims brought within six months
+cite = "ord-wages"
+
+[[scenario.rule]]
+id = "drain_share"
+kind = "drain_share"
+metres = 20                      # game
+lire = 1.5                       # game: each neighbouring pit's part a month
+cite = "ord-water"               # Rubrics LI-LII: the pits that benefit pay; a drain needs no one's consent
+
+[[scenario.rule]]
+id = "fire_setting"
+kind = "fire_setting"
+factor = 0.75                    # game: fires lit on Saturday afternoon only (Rubric VI), so less of them
+cite = "ord-fire"
+
+[[scenario.goal]]
+id = "silver"
+kind = "silver"
+target = 400
+
+[[scenario.goal]]
+id = "drain"
+kind = "drain_adit"
+target = 40
+
+[[scenario.goal]]
+id = "safe"
+kind = "no_deaths"
+target = 10
+
+[[scenario.goal]]
+id = "years"
+kind = "years"
+target = 20
+
+[[scenario.goal]]
+id = "partner"
+kind = "shares"
+target = 0.5
