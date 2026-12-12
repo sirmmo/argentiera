@@ -90,7 +90,8 @@ const cands = await p.evaluate(() => { const a = window.__argentiera; const st =
 let outcrop = cands[cands.length - 1];
 for (const c of cands) if (await seen(c[0], c[1] - 1)) { outcrop = c; break; }
 await tapCell(...outcrop);
-await p.waitForSelector('#cellcard:not([hidden])');
+for (let k = 0; k < 3 && !await p.waitForSelector('#cellcard:not([hidden])', { timeout: 3000 }).catch(() => null); k++) await tapCell(outcrop[0], outcrop[1] - 1 - k);
+await p.waitForSelector('#cellcard:not([hidden])', { timeout: 5000 });
 await shot('cell-card');
 const assay = await p.$('#cellcard .card-acts button');
 if (assay) { await assay.click(); await p.waitForTimeout(250); }
