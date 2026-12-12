@@ -50,7 +50,7 @@ back = "← Torna al tuo reame"
 
 [link.opendelve]
 short = "OpenDelve"
-note = "Un turno più profondo dal tuo sotterraneo di OpenDelve: la stanza della miniera {name}, a profondità {depth}. Sotto i lavori antichi ci sono sale dei nani, cristalli che brillano e un filone d'argento stellare (l'opzione fantasy è accesa). Ha un salvataggio tutto suo."
+note = "Un turno più profondo dal tuo sotterraneo di OpenDelve: la stanza della miniera {name}, a profondità {depth}, apre la modalità fantasy, la Montagna Cava, più profonda quanto più profonda è la stanza. Ha un salvataggio tutto suo."
 back = "← Torna al sotterraneo"
 
 [preset.apprentice]
@@ -64,10 +64,6 @@ desc = "La montagna com'è: acqua, aria cattiva, frane, prezzi che cambiano, soc
 [preset.agricola]
 name = "Agricola"
 desc = "Tutto acceso e duro: più acqua, aria peggiore, roccia più debole, prezzi più mossi. Senza guida."
-
-[preset.deep]
-name = "Le sale profonde"
-desc = "Fantasy: sale dei nani sotto i lavori antichi, cristalli che brillano, argento stellare, coboldi nel buio."
 
 [toggle.water]
 name = "Acqua"
@@ -90,9 +86,6 @@ desc = "Il codice minerario di Massa: distanze, due poste, la cinghia della fune
 [toggle.later_machines]
 name = "Le macchine di Agricola (1556)"
 desc = "Argani a cavalli, pompe, ventilatori e mantici dal De re metallica, due secoli dopo il codice di Massa."
-[toggle.fantasy]
-name = "Fantasy: le sale profonde"
-desc = "Sale dei nani, cristalli che brillano, argento stellare e creature nei lavori antichi."
 [toggle.deaths]
 name = "Morti"
 desc = "Gli incidenti possono uccidere. Spenti, feriscono soltanto."
@@ -523,9 +516,6 @@ unit = "centinaio"
 units = "centinaia"
 name = "Rame"
 unit = "centinaio"
-[product.starsilver]
-name = "Argento stellare"
-unit = "marco"
 [product.gems]
 units = "pietre"
 name = "Cristalli"
@@ -799,8 +789,6 @@ name = "solfuri misti (piombo, rame, argento)"
 name = "calcopirite"
 [ore.malachite]
 name = "minerale verde di rame"
-[ore.starsilver]
-name = "argento stellare"
 [ore.crystal]
 name = "geodi di cristalli lucenti"
 

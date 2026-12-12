@@ -78,7 +78,7 @@ Newsreader and Barlow Condensed (SIL OFL). three.js (MIT). Built on OpenStrata.
 ## Classification
 
 - **Genre:** strategy, simulation (management)
-- **Tags:** mining, medieval, history, Tuscany, management, voxel, educational, calm, fantasy option
+- **Tags:** mining, medieval, history, Tuscany, management, voxel, educational, calm, fantasy mode
 - **Languages:** Italian, English, German (partial)
 - **Platforms:** browser (desktop and phone), installable as an app
 - **Wavedash:** cover `cover.png`; screenshots 1 to 8 in order.

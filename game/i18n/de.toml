@@ -47,10 +47,6 @@ desc = "Der Berg, wie er ist: Wasser, böse Wetter, Brüche, schwankende Preise,
 [preset.agricola]
 name = "Agricola"
 desc = "Alles an und hart: mehr Wasser, schlechtere Wetter, schwächeres Gebirge, wildere Preise. Ohne Anleitung."
-[preset.deep]
-name = "Die tiefen Hallen"
-desc = "Fantasy: Zwergenhallen unter den alten Bauen, leuchtende Kristalle, Sternsilber, Kobolde im Dunkeln."
-
 [toggle.water]
 name = "Wasser"
 desc = "Grundwasser dringt in Baue unter dem Wasserspiegel."
@@ -72,9 +68,6 @@ desc = "Die Bergordnung von Massa: Abstände, zwei Schichten, der Gurt am Seil, 
 [toggle.later_machines]
 name = "Agricolas Maschinen (1556)"
 desc = "Pferdegöpel, Pumpen, Ventilatoren und Blasebälge aus De re metallica."
-[toggle.fantasy]
-name = "Fantasy: die tiefen Hallen"
-desc = "Zwergenhallen, leuchtende Kristalle, Sternsilber und Wesen in alten Bauen."
 [toggle.deaths]
 name = "Tote"
 desc = "Unfälle können töten. Aus, verletzen sie nur."

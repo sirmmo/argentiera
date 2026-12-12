@@ -50,7 +50,7 @@ back = "← Back to your realm"
 
 [link.opendelve]
 short = "OpenDelve"
-note = "A deeper shift from your OpenDelve dungeon: the mine room {name}, at depth {depth}. Under the old workings lie dwarven halls, glowing crystals and a vein of starsilver (the fantasy option is on). It is kept in a save slot of its own."
+note = "A deeper shift from your OpenDelve dungeon: the mine room {name}, at depth {depth}, opens the fantasy mode, the Hollow Mountain, deeper the deeper the room. It is kept in a save slot of its own."
 back = "← Back to the dungeon"
 
 [preset.apprentice]
@@ -64,10 +64,6 @@ desc = "The mountain as it is: water, bad air, falls of ground, drifting prices,
 [preset.agricola]
 name = "Agricola"
 desc = "Everything on and harsh: more water, worse air, weaker ground, wilder prices. No guide."
-
-[preset.deep]
-name = "The deep halls"
-desc = "Fantasy: dwarven halls under the old workings, glowing crystals, starsilver, knockers in the dark."
 
 [toggle.water]
 name = "Water"
@@ -90,9 +86,6 @@ desc = "Massa's mining code: distances, two shifts, the rope strap, unworked pit
 [toggle.later_machines]
 name = "Agricola's machines (1556)"
 desc = "Horse whims, pumps, fans and bellows from De re metallica, two centuries later than Massa's code."
-[toggle.fantasy]
-name = "Fantasy: the deep halls"
-desc = "Dwarven halls, glowing crystals, starsilver and creatures in old workings."
 [toggle.deaths]
 name = "Deaths"
 desc = "Accidents can kill. Off, they only injure."
@@ -523,9 +516,6 @@ unit = "hundredweight"
 units = "hundredweights"
 name = "Copper"
 unit = "hundredweight"
-[product.starsilver]
-name = "Starsilver"
-unit = "mark"
 [product.gems]
 units = "stones"
 name = "Crystals"
@@ -799,8 +789,6 @@ name = "mixed sulphides (lead, copper, silver)"
 name = "copper pyrites"
 [ore.malachite]
 name = "green copper ore"
-[ore.starsilver]
-name = "starsilver"
 [ore.crystal]
 name = "glowing crystal geodes"
 
