@@ -1,4 +1,4 @@
-// Store art: the cover, the itch.io cover and banner, and screenshots, made with Playwright against a
+// Store art: the cover, the itch.io cover and header image, and screenshots, made with Playwright against a
 // local server of the game (python3 -m http.server 8000), in the Playwright image:
 //   URL=http://127.0.0.1:8000/ OUT=store node tools/store/art.mjs
 // A venture is played by the bot (js/bot.js) in the page for some years, then shot. (After
@@ -42,7 +42,7 @@ async function mine(p, preset, seed, months) {
 }
 const tool = async (p, id) => { await p.click(`[data-tool="${id}"]`); await p.waitForTimeout(500); };
 const close = async (p) => { for (let k = 0; k < 4 && await p.$('.veil'); k++) await p.click('.veil:last-child .sheet-head .close'); };
-const banner = (p, sub) => p.evaluate((sub) => {
+const titleOver = (p, sub) => p.evaluate((sub) => {
   const d = document.createElement('div');
   d.style.cssText = 'position:fixed;left:0;right:0;top:0;padding:4vh 4vw;background:linear-gradient(#1d1712f2,#1d171200);z-index:50;pointer-events:none';
   d.innerHTML = `<div style="font-family:Newsreader,serif;font-weight:700;font-size:min(10vh,9vw);color:#c9ced4;text-shadow:0 3px 0 #000">Argentiera</div><div style="font-family:Newsreader,serif;font-style:italic;font-size:min(3.6vh,3.2vw);color:#f3ead6">${sub}</div>`;
@@ -64,7 +64,7 @@ const banner = (p, sub) => p.evaluate((sub) => {
   await tool(p, 'codex'); await p.click('[data-codex="ragchain_horse"]'); await p.waitForTimeout(600); await p.screenshot({ path: `${out}/screenshot-6-codex.png` }); await close(p);
   // The cover: the workings under the title.
   await tool(p, 'focus');
-  await banner(p, 'A silver mine of 1310, under the mining code of Massa');
+  await titleOver(p, 'A silver mine of 1310, under the mining code of Massa');
   await p.screenshot({ path: `${out}/cover.png` });
   await p.close();
 }
@@ -91,11 +91,11 @@ const banner = (p, sub) => p.evaluate((sub) => {
   await p.close();
 }
 {
-  for (const [w, h, name] of [[630, 500, 'itch-cover.png'], [1920, 600, 'itch-banner.png'], [960, 300, 'itch-banner-960.png']]) {
+  for (const [w, h, name] of [[630, 500, 'itch-cover.png'], [1920, 600, 'itch-header.png'], [960, 300, 'itch-header-960.png']]) {
     const p = await open(w, h);
     await mine(p, 'master', 'store-1', 30);
     await tool(p, 'focus');
-    await banner(p, w < 700 ? 'A silver mine of 1310' : 'A silver mine of 1310, under the mining code of Massa');
+    await titleOver(p, w < 700 ? 'A silver mine of 1310' : 'A silver mine of 1310, under the mining code of Massa');
     await p.screenshot({ path: `${out}/${name}` });
     await p.close();
   }

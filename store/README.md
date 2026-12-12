@@ -8,7 +8,7 @@ builds (`tools/assemble.sh` copies only the game's own folders). Made by `tools/
 |---|---|---|
 | `cover.png` | 1920 × 1080 | The title over the workings of a mine of Massa, cut open. |
 | `itch-cover.png` | 630 × 500 | The same, closer. |
-| `itch-banner.png` | 1920 × 600 | The title over the same. `itch-banner-960.png` is 960 × 300. |
+| `itch-header.png` | 1920 × 600 | The title over the same. `itch-header-960.png` is 960 × 300. |
 | `screenshot-1-title.png` | 1920 × 1080 | The title, over Agricola's woodcut of shafts and a tunnel. |
 | `screenshot-2-hill.png` | 1920 × 1080 | The whole hill cut open after some years: the beds, the vein, the water table, the guide and gauges. |
 | `screenshot-3-workings.png` | 1920 × 1080 | The workings close up: the shaft and its windlass, stopes, timber, water. |
@@ -25,6 +25,6 @@ builds (`tools/assemble.sh` copies only the game's own folders). Made by `tools/
 tags from `listing.md`. The game id goes in `wavedash.toml` (empty now) or the repository variable
 `WAVEDASH_GAME_ID_ARGENTIERA`.
 
-**itch.io** (a new HTML project named `argentiera`): cover `itch-cover.png`, banner
-`itch-banner.png`, the screenshots, the text from `listing.md`; embed at 1280 × 720 with a
+**itch.io** (a new HTML project named `argentiera`): cover `itch-cover.png`, header image
+`itch-header.png`, the screenshots, the text from `listing.md`; embed at 1280 × 720 with a
 fullscreen button, "mobile friendly" on.

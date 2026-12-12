@@ -82,5 +82,5 @@ Newsreader and Barlow Condensed (SIL OFL). three.js (MIT). Built on OpenStrata.
 - **Languages:** Italian, English, German (partial)
 - **Platforms:** browser (desktop and phone), installable as an app
 - **Wavedash:** cover `cover.png`; screenshots 1 to 8 in order.
-- **itch.io:** cover `itch-cover.png` (630 × 500); banner `itch-banner.png`; kind HTML, embedded
+- **itch.io:** cover `itch-cover.png` (630 × 500); header image `itch-header.png`; kind HTML, embedded
   at 1280 × 720 with a fullscreen button, mobile friendly.
