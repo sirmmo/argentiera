@@ -16,7 +16,7 @@ const CODEX = ['book2-divining-rod-prospecting.jpg', 'book5-fire-setting.jpg', '
 const ACHIEVEMENTS = ['agricola.png', 'codex.png', 'deep.png', 'dowser.png', 'drain.png', 'first-ore.png', 'first-silver.png', 'from-delve.png', 'from-realm.png', 'knockers.png', 'partner.png', 'safe.png', 'to-1335.png'].map((a) => `icons/achievements/${a}`);
 const CORE = [
   './', 'index.html', 'style.css', 'manifest.webmanifest', 'achievements.json',
-  'js/achievements.js', 'js/codex.js', 'js/gauges.js', 'js/install.js', 'js/links.js', 'js/main.js', 'js/view.js', 'js/wavedash.js',
+  'js/achievements.js', 'js/codex.js', 'js/gauges.js', 'js/install.js', 'js/links.js', 'js/main.js', 'js/view.js', 'js/wavedash.js', 'js/foundry.js', 'js/ofm-scene.js',
   'textures/atlas.png', 'fonts/newsreader.woff2', 'fonts/newsreader-italic.woff2',
   'fonts/barlow-condensed-500.woff2', 'fonts/barlow-condensed-600.woff2', 'fonts/barlow-condensed-700.woff2',
   'vendor/three/three.module.min.js', 'vendor/jsm/loaders/GLTFLoader.js', 'vendor/jsm/utils/BufferGeometryUtils.js',

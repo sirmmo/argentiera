@@ -10,6 +10,8 @@ import * as L from './links.js';
 import { CODEX, MACHINE_CODEX } from './codex.js';
 import { trackAchievements } from './achievements.js';
 import { floodState } from './gauges.js';
+import { toFoundryScene, FOUNDRY_EXPORT } from './foundry.js';
+import { sceneCode, sceneFile, sceneFileName, sceneSummary } from './ofm-scene.js';
 
 const $ = (id) => document.getElementById(id);
 const store = (() => { try { const k = '__t'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return localStorage; } catch { return null; } })();
@@ -798,10 +800,80 @@ function menu() {
   b.append(button(T('ui.help'), '', () => { closeAll(); help(); }));
   b.append(button(T('ui.lang'), '', () => { closeAll(); cycleLang(); }));
   const sp = el('div', 'choice'); sp.append(el('h4', '', T('menu.speed'))); for (const [v, k] of [[900, 'menu.slow'], [450, 'menu.normal'], [150, 'menu.fast']]) sp.append(button(T(k), (app.speed || 450) === v ? 'on' : '', () => { app.speed = v; closeAll(); })); b.append(sp);
+  if (FOUNDRY_EXPORT && new URLSearchParams(location.search).get('foundry') !== 'off') b.append(button(T('foundry.menu'), '', () => { closeAll(); foundryPanel(); }));
   b.append(button(T('menu.close_mine'), 'danger', () => { closeAll(); const close = sheet({ title: T('menu.close_mine'), body: el('p', '', T('menu.close_confirm')), foot: [button(T('ui.cancel'), 'ghost', () => close()), button(T('menu.close_yes'), 'danger', () => { close(); act({ t: 'close' }); })] }); }));
   b.append(button(T('menu.to_title'), 'ghost', () => { closeAll(); saveNow(); renderTitle(); }));
   b.append(el('p', 'muted', T('menu.preset', { preset: T(`preset.${st.preset || 'master'}.name`), seed: st.seed })));
   sheet({ title: T('menu.title'), body: b });
+}
+// ---------------------------------------------------------------------------------------------
+// Export to Foundry: the section as a Foundry VTT scene (js/foundry.js). Can be switched off:
+// FOUNDRY_EXPORT in js/foundry.js, or ?foundry=off.
+function foundryLabel(kind, id) {
+  if (kind === 'machine') return T(`machine.${id}.name`);
+  if (kind === 'portal') return T(id === 'shaft' ? 'foundry.collar' : 'foundry.mouth');
+  return id;
+}
+/** The section as the game draws it, seen straight on (no perspective), framed as the scene. */
+function sectionPicture(desc, px = 40) {
+  const V = app.mv.view;
+  const v = app.E.M.game.voxel || 2;
+  const [cols, rows] = desc.size;
+  const k = Math.max(4, Math.min(px, 4096 / cols, 4096 / rows));
+  const w = Math.round(cols * k);
+  const h = Math.round(rows * k);
+  const top = desc.frame.zMax * v;
+  const cx = (cols * v) / 2;
+  const cy = top - (rows * v) / 2;
+  const face = -app.st.Y * v; // the section's face (three's z is south)
+  const cam = new THREE.OrthographicCamera((-cols * v) / 2, (cols * v) / 2, (rows * v) / 2, (-rows * v) / 2, 1, 4000);
+  cam.position.set(cx, cy, face + 600);
+  cam.lookAt(cx, cy, face);
+  const fog = V.scene.fog;
+  const ratio = V.renderer.getPixelRatio();
+  try {
+    V.scene.fog = null;
+    V.renderer.setPixelRatio(1);
+    V.renderer.setSize(w, h, false);
+    V.renderer.render(V.scene, cam);
+    return V.renderer.domElement.toDataURL('image/jpeg', 0.86);
+  } catch (err) {
+    console.warn('section picture', err);
+    return null;
+  } finally {
+    V.scene.fog = fog;
+    V.renderer.setPixelRatio(ratio);
+    V.resize();
+  }
+}
+async function foundryPanel() {
+  const st = app.st;
+  let d;
+  try {
+    d = toFoundryScene(app.E, st, { title: st.meta?.name || `Argentiera ${st.seed}`, link: location.origin + location.pathname, label: foundryLabel });
+  } catch (err) { toast(String(err.message || err)); return; }
+  const n = sceneSummary(d);
+  const b = el('div', 'panel');
+  b.append(el('p', '', T('foundry.intro')));
+  b.append(el('p', 'muted', T('foundry.summary', { size: n.size, walls: n.walls, lights: n.lights })));
+  const code = el('textarea', 'scene-code'); code.readOnly = true; code.rows = 3; code.value = '…'; code.setAttribute('aria-label', T('foundry.code_label'));
+  const file = button(T('foundry.file'), '', () => {
+    const picture = sectionPicture(d);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([sceneFile(d, picture)], { type: 'application/json' }));
+    a.download = sceneFileName(d);
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  file.id = 'foundryFile';
+  const copy = button(T('foundry.copy'), 'ghost', async () => {
+    try { await navigator.clipboard.writeText(code.value); toast(T('foundry.copied')); } catch { code.select(); toast(T('foundry.select')); }
+  });
+  copy.id = 'foundryCopy';
+  code.id = 'foundryCode';
+  b.append(file, copy, code, el('p', 'muted', T('foundry.how')));
+  sheet({ title: T('foundry.title'), body: b });
+  code.value = await sceneCode(d);
 }
 function help() {
   const b = el('div', 'panel');

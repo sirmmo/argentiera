@@ -225,3 +225,16 @@ name = "Verfluchte Adern"
 
 [toggle.regrowth]
 name = "Lebender Fels"
+[foundry]
+menu = "Nach Foundry exportieren…"
+title = "Nach Foundry exportieren"
+intro = "Spiel das Bergwerk an einem virtuellen Spieltisch: der Schnitt, wie das Spiel ihn zeigt, von der Seite, ein Feld für jede Zelle von 2 Metern. Die Ränder des Gesteins werden Wände; die Laternen an den Maschinen, die Fackeln an den Mundlöchern und die Grubenlampen vor Ort werden Lichter."
+summary = "{size} Felder · {walls} Wände · {lights} Lichter"
+file = "Szenendatei herunterladen (mit dieser Ansicht)"
+copy = "Szenencode kopieren"
+copied = "Szenencode kopiert"
+select = "Code markieren und kopieren"
+code_label = "Szenencode"
+how = "In Foundry VTT mit dem Modul FantasyMaps Map Canvas (ab 2.1): Szene erstellen → Aus einem unserer Spiele, dann die Datei ablegen oder den Code einfügen. Die Datei enthält den Schnitt, wie du ihn siehst; der Code ist kürzer und bekommt einen gezeichneten."
+mouth = "Stollenmundloch"
+collar = "Schachtmündung"

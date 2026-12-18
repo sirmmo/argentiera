@@ -1164,3 +1164,16 @@ water_note = "Mana floods the workings: set a water-spirit or a pump-golem where
 
 [scn.kingdom.guide.ore]
 name = "Reach the veins"
+[foundry]
+menu = "Export to Foundry…"
+title = "Export to Foundry"
+intro = "Play the mine on a virtual tabletop: the section as the game shows it, seen from the side, a square for every 2-metre cell. The rock's edges come as walls; the lanterns at the machines, the torches at the openings and the lamps at the faces as lights."
+summary = "{size} squares · {walls} walls · {lights} lights"
+file = "Download the scene file (with this view)"
+copy = "Copy the scene code"
+copied = "Scene code copied"
+select = "Select the code and copy it"
+code_label = "Scene code"
+how = "In Foundry VTT, with the FantasyMaps Map Canvas module (2.1 or later): Create Scene → From one of our games, then drop the file or paste the code. The file carries the section as you see it; the code is shorter and gets a drawn one."
+mouth = "Adit mouth"
+collar = "Shaft collar"

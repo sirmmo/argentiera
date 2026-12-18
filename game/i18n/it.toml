@@ -1163,3 +1163,16 @@ water_note = "Il mana allaga i lavori: metti uno spirito delle acque o un golem 
 
 [scn.kingdom.guide.ore]
 name = "Raggiungi i filoni"
+[foundry]
+menu = "Esporta per Foundry…"
+title = "Esporta per Foundry"
+intro = "Gioca la miniera su un tavolo virtuale: la sezione come la mostra il gioco, vista di fianco, un quadretto per ogni cella di 2 metri. I bordi della roccia diventano muri; le lanterne alle macchine, le torce agli imbocchi e le lucerne ai fronti di scavo diventano luci."
+summary = "{size} quadretti · {walls} muri · {lights} luci"
+file = "Scarica il file della scena (con questa vista)"
+copy = "Copia il codice della scena"
+copied = "Codice della scena copiato"
+select = "Seleziona il codice e copialo"
+code_label = "Codice della scena"
+how = "In Foundry VTT, con il modulo FantasyMaps Map Canvas (2.1 o successivo): Crea scena → Da uno dei nostri giochi, poi trascina il file o incolla il codice. Il file porta la sezione come la vedi; il codice è più corto e ne ha una disegnata."
+mouth = "Imbocco della galleria"
+collar = "Bocca del pozzo"
